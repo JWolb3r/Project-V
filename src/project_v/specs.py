@@ -49,6 +49,11 @@ class LocalTrainerSpec(TrainerSpec):
     party: int
 
 
+def party_trainer(trainer, party, holder):
+    arm = "label_holder_local" if party == holder else "party_local"
+    return LocalTrainerSpec(trainer.family, arm, trainer.C, trainer.max_iter, party)
+
+
 @dataclass(frozen=True)
 class ExperimentProfile:
     dataset: DatasetSpec

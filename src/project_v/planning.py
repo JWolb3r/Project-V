@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .artifacts import digest, read_json, write_json
 from .config import check_keys, parse_profile
-from .specs import LocalTrainerSpec, PartitionSpec, RunSpec
+from .specs import PartitionSpec, RunSpec, party_trainer
 
 
 def environment():
@@ -30,11 +30,17 @@ def expand(profile):
         if "central" in arms:
             runs.append(replace(base, trainer=replace(profile.trainer, arm="central")))
         for partition in profile.partitions:
-            parties = range(partition.parties) if "party_local" in arms else (partition.label_holder,)
+            joint_search = "party_local" in arms and isinstance(profile.trainer.C, tuple)
+            if joint_search:
+                runs.append(replace(base, trainer=replace(profile.trainer, arm="party_local"),
+                                    partition=partition))
+                if "label_holder_local" not in arms:
+                    continue
+            parties = (partition.label_holder,)
+            if "party_local" in arms and not joint_search:
+                parties = range(partition.parties)
             for party in parties:
-                arm = "label_holder_local" if party == partition.label_holder else "party_local"
-                trainer = LocalTrainerSpec(profile.trainer.family, arm, profile.trainer.C,
-                                           profile.trainer.max_iter, party)
+                trainer = party_trainer(profile.trainer, party, partition.label_holder)
                 runs.append(replace(base, trainer=trainer, partition=partition))
     return runs
 

@@ -94,8 +94,6 @@ def parse_profile(raw):
         candidates = tuple(positive_number(value, "trainer.C") for value in regularization)
         if not candidates or len(candidates) != len(set(candidates)):
             raise ValueError("trainer.C: expected a nonempty ordered list of distinct candidates")
-        if "party_local" in arms:
-            raise ValueError("Joint candidate selection for party_local fusion is not implemented")
         trainer["C"] = candidates
     else:
         trainer["C"] = positive_number(regularization, "trainer.C")

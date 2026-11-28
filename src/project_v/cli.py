@@ -44,7 +44,8 @@ def main(argv=None):
                 if all(expected is None or expected == actual for expected, actual in filters):
                     print(f"{key}\t{spec.dataset.id}\t{spec.trainer.family}\t{spec.trainer.arm}"
                           f"\trepeat={spec.repeat}\tC={spec.trainer.C}\tmax_iter={spec.trainer.max_iter}"
-                          + (f"\tparty={party}\tunit={unit}" if unit is not None else ""))
+                          + (f"\tparty={party if party is not None else 'all'}\tunit={unit}"
+                             if unit is not None else ""))
         else:
             if args.run_id not in runs:
                 raise ValueError(f"Unknown run ID {args.run_id}")

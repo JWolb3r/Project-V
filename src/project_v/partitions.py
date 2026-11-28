@@ -55,8 +55,13 @@ def fit_partition(prepared_fit, origins, spec, seed):
     return PartitionMap(spec, seed, columns, sources, tuple(owners[u] for u in units))
 
 
-def prepare_party_fit(adapter, features, spec, party, seed):
+def prepare_partition(adapter, features, spec, seed):
     scaler, prepared, origins = adapter.fit_preparation(features)
     mapping = fit_partition(prepared, origins, spec, seed)
-    block = party_blocks(prepared, mapping)[party]
+    return mapping, party_blocks(prepared, mapping), scaler
+
+
+def prepare_party_fit(adapter, features, spec, party, seed):
+    mapping, blocks, scaler = prepare_partition(adapter, features, spec, seed)
+    block = blocks[party]
     return mapping, block, adapter.local_preparation(scaler, block.columns)

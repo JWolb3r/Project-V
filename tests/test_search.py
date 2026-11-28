@@ -12,7 +12,7 @@ from project_v.artifacts import digest, file_hash, read_json
 from project_v.config import load_profile, parse_profile
 from project_v.datasets import load_dataset
 from project_v.evaluation import evaluate
-from project_v.planning import read_manifest, write_manifest
+from project_v.planning import expand, read_manifest, write_manifest
 from project_v.runner import execute
 from project_v.search import select_candidate
 from project_v.trainers import sklearn as adapter
@@ -29,8 +29,10 @@ class ReferenceSearch(unittest.TestCase):
             with self.subTest(values=values), self.assertRaises(ValueError):
                 parse_profile({**raw, "trainer": {**raw["trainer"], "C": values}})
         raw["trainer"]["arms"].append("party_local")
-        with self.assertRaisesRegex(ValueError, "Joint candidate selection"):
-            parse_profile(raw)
+        runs = expand(parse_profile(raw))
+        self.assertCountEqual([run.trainer.arm for run in runs],
+                              ["central", "label_holder_local", "party_local",
+                               "label_holder_local", "party_local"])
 
     def test_ordering_uses_full_precision_then_profile_order(self):
         first = {"mean_macro_f1": 0.50001}

@@ -1,4 +1,4 @@
-"""Fold-wise selection for the central and label-holder logistic references."""
+"""Select a reference model or a shared configuration for local party models."""
 
 import time
 from dataclasses import replace
@@ -6,36 +6,57 @@ from statistics import mean
 
 from .artifacts import digest, write_json
 from .evaluation import evaluate
-from .partitions import prepare_party_fit
-from .specs import LocalTrainerSpec
+from .partitions import prepare_partition
+from .specs import LocalTrainerSpec, party_trainer
+
+
+def _score_model(adapter, trainer, seed, features, labels, validation, truth, classes, scaler=None):
+    start = time.perf_counter()
+    columns = features.columns.tolist()
+    record = {"features": columns}
+    try:
+        if scaler is None:
+            model = adapter.fit_model(trainer, seed, features, labels)
+        else:
+            local_scaler = adapter.local_preparation(scaler, columns)
+            model = adapter.fit_local_model(trainer, seed, features, labels, local_scaler)
+    except ValueError as exc:
+        record.update(status="failed", error=f"{type(exc).__name__}: {exc}")
+    else:
+        scores = adapter.predict_scores(model, validation.loc[:, columns], classes)
+        metrics, _ = evaluate(scores, truth, classes)
+        record.update(status="ok", macro_f1=metrics["macro_f1"])
+    record["wall_seconds"] = time.perf_counter() - start
+    return record
 
 
 def score_fold(adapter, trainer, partition, seeds, X, y, fold, number, classes):
     start = time.perf_counter()
-    train, validation = fold["fit"], fold["validation"]
+    train, valid = fold["fit"], fold["validation"]
     features, labels = X.loc[train], y.loc[train]
+    validation, truth = X.loc[valid], y.loc[valid]
     record = {"fold": number, "fit_ids_sha256": digest(train),
-              "validation_ids_sha256": digest(validation)}
-    if isinstance(trainer, LocalTrainerSpec):
-        mapping, features, scaler = prepare_party_fit(
-            adapter, features, partition, trainer.party, seeds["partition"],
-        )
+              "validation_ids_sha256": digest(valid)}
+    if trainer.arm == "central":
+        record.update(_score_model(adapter, trainer, seeds["model"], features, labels,
+                                   validation, truth, classes))
+    else:
+        mapping, blocks, scaler = prepare_partition(adapter, features, partition, seeds["partition"])
         record["assignment_sha256"] = mapping.manifest()["assignment_sha256"]
-        fit = adapter.fit_local_model
-        extra_args = (scaler,)
-    else:
-        fit = adapter.fit_model
-        extra_args = ()
-    columns = features.columns.tolist()
-    record["features"] = columns
-    try:
-        model = fit(trainer, seeds["model"], features, labels, *extra_args)
-    except ValueError as exc:
-        record.update(status="failed", error=f"{type(exc).__name__}: {exc}")
-    else:
-        scores = adapter.predict_scores(model, X.loc[validation, columns], classes)
-        metrics, _ = evaluate(scores, y.loc[validation], classes)
-        record.update(status="ok", macro_f1=metrics["macro_f1"])
+        individual = isinstance(trainer, LocalTrainerSpec)
+        parties = [trainer.party] if individual else range(partition.parties)
+        results = []
+        for party in parties:
+            spec = party_trainer(trainer, party, partition.label_holder)
+            score = _score_model(adapter, spec, seeds["model"], blocks[party], labels,
+                                 validation, truth, classes, scaler)
+            results.append({"party": party, **score})
+        if individual:
+            record.update(results[0])
+        else:
+            record.update(parties=results, status="failed")
+            if all(result["status"] == "ok" for result in results):
+                record.update(status="ok", macro_f1=mean(result["macro_f1"] for result in results))
     record["wall_seconds"] = time.perf_counter() - start
     return record
 
@@ -60,6 +81,8 @@ def search_reference(run, adapter, seeds, X_fit, y_fit, folds, directory, run_id
         rows.append({"index": index, "C": strength, "folds": results, "mean_macro_f1": average})
 
     rule = "highest_unrounded_mean_macro_f1_then_first_in_profile_order"
+    if run.trainer.arm == "party_local":
+        rule = "mean_party_macro_f1_per_fold_then_" + rule
     write_json(directory / "candidates.json", {"rule": rule, "candidates": rows})
     winner = select_candidate(rows)
     if winner is None:
