@@ -28,6 +28,15 @@ class PartitionSpec:
 
 
 @dataclass(frozen=True)
+class RandomPartitionSpec:
+    parties: int
+    label_holder: int
+    unit: str
+    strategy: str = "RANDOM"
+    information_distribution: str = "UNCONTROLLED"
+
+
+@dataclass(frozen=True)
 class TrainerSpec:
     family: str
     arm: str
@@ -36,11 +45,18 @@ class TrainerSpec:
 
 
 @dataclass(frozen=True)
+class LocalTrainerSpec(TrainerSpec):
+    party: int
+
+
+@dataclass(frozen=True)
 class ExperimentProfile:
     dataset: DatasetSpec
     split: SplitSpec
     trainer: TrainerSpec
     repeats: tuple[int, ...]
+    additional_arms: tuple[str, ...] = ()
+    partitions: tuple[RandomPartitionSpec, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -49,4 +65,4 @@ class RunSpec:
     split: SplitSpec
     trainer: TrainerSpec
     repeat: int
-    partition: PartitionSpec = PartitionSpec()
+    partition: PartitionSpec | RandomPartitionSpec = PartitionSpec()

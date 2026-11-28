@@ -4,14 +4,15 @@ import tomllib
 from dataclasses import fields
 from pathlib import Path, PureWindowsPath
 
-from .specs import DatasetSpec, ExperimentProfile, SplitSpec, TrainerSpec
+from .registry import validate_arms
+from .specs import DatasetSpec, ExperimentProfile, RandomPartitionSpec, SplitSpec, TrainerSpec
 
 
-def check_keys(table, required, context):
+def check_keys(table, required, context, optional=()):
     if not isinstance(table, dict):
         raise ValueError(f"{context}: expected a table")
     missing = set(required) - table.keys()
-    extra = table.keys() - set(required)
+    extra = table.keys() - set(required) - set(optional)
     if missing or extra:
         raise ValueError(f"{context}: missing {sorted(missing)}, unknown {sorted(extra)}")
 
@@ -32,11 +33,27 @@ def positive_number(value, name):
     return float(value)
 
 
+def parse_partitions(table, feature_count):
+    check_keys(table, ("parties", "label_holder", "strategy", "information_distribution"),
+               "partition", ("partition_units",))
+    parties, holder = table["parties"], table["label_holder"]
+    if type(parties) is not int or parties not in (1, 2, 3, 5, 10) or parties > feature_count:
+        raise ValueError("Invalid party count for this numeric dataset")
+    if type(holder) is not int or not 0 <= holder < parties:
+        raise ValueError("label_holder must be a zero-based party index")
+    if (table["strategy"], table["information_distribution"]) != ("RANDOM", "UNCONTROLLED"):
+        raise ValueError("Development profiles support RANDOM with UNCONTROLLED")
+    units = string_list(table.get("partition_units", ["encoded_column"]), "partition_units")
+    if set(units) - {"encoded_column", "raw_feature_group"}:
+        raise ValueError("Unsupported partition unit")
+    return tuple(RandomPartitionSpec(parties, holder, unit) for unit in units)
+
+
 def parse_profile(raw):
-    check_keys(raw, ("schema_version", "dataset", "split", "trainer", "repeats"), "profile")
+    check_keys(raw, ("schema_version", "dataset", "split", "trainer", "repeats"), "profile", ("partition",))
     if type(raw["schema_version"]) is not int or raw["schema_version"] != 1:
         raise ValueError("Unsupported profile schema")
-    for name, spec in (("dataset", DatasetSpec), ("split", SplitSpec), ("trainer", TrainerSpec)):
+    for name, spec in (("dataset", DatasetSpec), ("split", SplitSpec)):
         check_keys(raw[name], [f.name for f in fields(spec)], name)
 
     data = raw["dataset"].copy()
@@ -62,9 +79,16 @@ def parse_profile(raw):
     if type(split["inner_folds"]) is not int or split["inner_folds"] < 2:
         raise ValueError("inner_folds must be an integer >= 2")
 
+    check_keys(raw["trainer"], ("family", "C", "max_iter"), "trainer", ("arm", "arms"))
     trainer = raw["trainer"].copy()
-    if (trainer["family"], trainer["arm"]) != ("logistic", "central"):
-        raise ValueError("This development runner supports central logistic regression")
+    if ("arm" in trainer) == ("arms" in trainer):
+        raise ValueError("Select exactly one of trainer.arm and trainer.arms")
+    arms = string_list(trainer.pop("arms") if "arms" in trainer else [trainer.pop("arm")], "trainer arms")
+    validate_arms(trainer["family"], arms)
+    trainer["arm"] = arms[0]
+    if ("partition" in raw) != any(arm != "central" for arm in arms):
+        raise ValueError("A partition is required exactly when local arms are selected")
+    partitions = parse_partitions(raw["partition"], len(data["features"])) if "partition" in raw else ()
     trainer["C"] = positive_number(trainer["C"], "trainer.C")
     if type(trainer["max_iter"]) is not int or trainer["max_iter"] < 1:
         raise ValueError("trainer.max_iter must be a positive integer")
@@ -73,7 +97,8 @@ def parse_profile(raw):
         type(seed) is int and 0 <= seed < 2**32 for seed in repeats
     ) or len(repeats) != len(set(repeats)):
         raise ValueError("repeats: expected distinct unsigned 32-bit integers")
-    return ExperimentProfile(DatasetSpec(**data), SplitSpec(**split), TrainerSpec(**trainer), tuple(repeats))
+    return ExperimentProfile(DatasetSpec(**data), SplitSpec(**split), TrainerSpec(**trainer),
+                             tuple(repeats), arms[1:], partitions)
 
 
 def load_profile(path: Path) -> ExperimentProfile:

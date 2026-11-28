@@ -1,11 +1,11 @@
 import platform
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from importlib.metadata import version
 from pathlib import Path
 
 from .artifacts import digest, read_json, write_json
 from .config import check_keys, parse_profile
-from .specs import RunSpec
+from .specs import LocalTrainerSpec, PartitionSpec, RunSpec
 
 
 def environment():
@@ -23,7 +23,20 @@ def environment():
 
 
 def expand(profile):
-    return [RunSpec(profile.dataset, profile.split, profile.trainer, seed) for seed in profile.repeats]
+    runs = []
+    arms = (profile.trainer.arm, *profile.additional_arms)
+    for seed in profile.repeats:
+        base = RunSpec(profile.dataset, profile.split, profile.trainer, seed)
+        if "central" in arms:
+            runs.append(replace(base, trainer=replace(profile.trainer, arm="central")))
+        for partition in profile.partitions:
+            parties = range(partition.parties) if "party_local" in arms else (partition.label_holder,)
+            for party in parties:
+                arm = "label_holder_local" if party == partition.label_holder else "party_local"
+                trainer = LocalTrainerSpec(profile.trainer.family, arm, profile.trainer.C,
+                                           profile.trainer.max_iter, party)
+                runs.append(replace(base, trainer=trainer, partition=partition))
+    return runs
 
 
 def run_id(run, identity):
@@ -49,12 +62,24 @@ def read_manifest(path):
     runs = {}
     for key, item in raw["runs"].items():
         check_keys(item, ("dataset", "split", "trainer", "repeat", "partition"), "run")
-        profile = parse_profile({
+        trainer = item["trainer"]
+        if not isinstance(trainer, dict):
+            raise ValueError("Invalid trainer in manifest")
+        profile_data = {
             "schema_version": 1, "repeats": [item["repeat"]],
-            **{k: item[k] for k in ("dataset", "split", "trainer")},
-        })
-        run, = expand(profile)
-        if item["partition"] != asdict(run.partition) or key != run_id(run, identity):
+            "dataset": item["dataset"], "split": item["split"], "trainer": trainer.copy(),
+        }
+        if item["partition"] != asdict(PartitionSpec()):
+            partition = item["partition"]
+            check_keys(partition, ("parties", "unit", "label_holder", "strategy", "information_distribution"),
+                       "manifest partition")
+            profile_data["partition"] = {k: v for k, v in partition.items() if k != "unit"}
+            profile_data["partition"]["partition_units"] = [partition["unit"]]
+            profile_data["trainer"].pop("party", None)
+        if key != digest({"schema_version": 1, "environment": identity, "spec": item}):
+            raise ValueError(f"Invalid run digest: {key}")
+        matches = [run for run in expand(parse_profile(profile_data)) if run_id(run, identity) == key]
+        if len(matches) != 1:
             raise ValueError(f"Invalid partition or run digest: {key}")
-        runs[key] = run
+        runs[key], = matches
     return runs, identity

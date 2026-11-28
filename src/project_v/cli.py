@@ -18,8 +18,11 @@ def main(argv=None):
     listing.add_argument("--manifest", type=Path, required=True)
     listing.add_argument("--dataset")
     listing.add_argument("--family")
+    listing.add_argument("--arm")
+    listing.add_argument("--partition-unit")
+    listing.add_argument("--party", type=int)
     listing.add_argument("--repeat", type=int)
-    run = commands.add_parser("run", help="Execute one central reference run")
+    run = commands.add_parser("run", help="Execute one planned training run")
     run.add_argument("--manifest", type=Path, required=True)
     run.add_argument("--run-id", required=True)
     run.add_argument("--data-root", type=Path, required=True)
@@ -33,11 +36,15 @@ def main(argv=None):
         runs, identity = read_manifest(args.manifest)
         if args.command == "list":
             for key, spec in sorted(runs.items()):
+                party = getattr(spec.trainer, "party", None)
+                unit = getattr(spec.partition, "unit", None)
                 filters = ((args.family, spec.trainer.family), (args.repeat, spec.repeat),
+                           (args.arm, spec.trainer.arm), (args.party, party), (args.partition_unit, unit),
                            (args.dataset, spec.dataset.id))
                 if all(expected is None or expected == actual for expected, actual in filters):
                     print(f"{key}\t{spec.dataset.id}\t{spec.trainer.family}\t{spec.trainer.arm}"
-                          f"\trepeat={spec.repeat}\tC={spec.trainer.C}\tmax_iter={spec.trainer.max_iter}")
+                          f"\trepeat={spec.repeat}\tC={spec.trainer.C}\tmax_iter={spec.trainer.max_iter}"
+                          + (f"\tparty={party}\tunit={unit}" if unit is not None else ""))
         else:
             if args.run_id not in runs:
                 raise ValueError(f"Unknown run ID {args.run_id}")

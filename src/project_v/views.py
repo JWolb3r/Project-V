@@ -17,3 +17,25 @@ def labels_for(dataset, ids):
 
 def training_rows(dataset, ids):
     return feature_rows(dataset, ids), labels_for(dataset, ids)
+
+
+def align_party_blocks(blocks, mapping, ids):
+    """Validate ownership and align each complete party table to the requested IDs."""
+    if set(blocks) != set(range(mapping.spec.parties)):
+        raise ValueError("Party blocks differ from the partition")
+    aligned = {}
+    for party, frame in blocks.items():
+        expected = mapping.party_columns(party)
+        if not expected or not frame.columns.is_unique or set(frame.columns) != set(expected):
+            raise ValueError(f"Invalid column ownership for party {party}")
+        if len(frame) != len(ids):
+            raise ValueError(f"Unexpected sample count for party {party}")
+        aligned[party] = _aligned_rows(frame, ids).loc[:, expected]
+    return aligned
+
+
+def party_blocks(prepared_rows, mapping):
+    if tuple(prepared_rows.columns) != mapping.columns:
+        raise ValueError("Prepared feature schema differs from the fitted partition")
+    blocks = {p: prepared_rows.loc[:, mapping.party_columns(p)] for p in range(mapping.spec.parties)}
+    return align_party_blocks(blocks, mapping, prepared_rows.index)

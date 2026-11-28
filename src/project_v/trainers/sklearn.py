@@ -1,4 +1,5 @@
 import warnings
+from copy import copy
 
 import joblib
 import pandas as pd
@@ -8,16 +9,18 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 
+def make_estimator(spec, seed):
+    return LogisticRegression(C=spec.C, solver="lbfgs", fit_intercept=True,
+                              max_iter=spec.max_iter, tol=1e-4, random_state=seed)
+
+
 def make_logistic_pipeline(spec, seed):
-    return make_pipeline(
-        StandardScaler(),
-        LogisticRegression(C=spec.C, solver="lbfgs", fit_intercept=True,
-                           max_iter=spec.max_iter, tol=1e-4, random_state=seed),
-    )
+    return make_pipeline(StandardScaler(), make_estimator(spec, seed))
 
 
-def fit_model(spec, seed, features, labels):
-    model = make_logistic_pipeline(spec, seed)
+def _fit(model, features, labels):
+    if not features.index.is_unique or not features.index.equals(labels.index):
+        raise ValueError("Fit features and labels must have identical, unique IDs in order")
     with warnings.catch_warnings():
         warnings.simplefilter("error", ConvergenceWarning)
         try:
@@ -25,6 +28,34 @@ def fit_model(spec, seed, features, labels):
         except ConvergenceWarning as exc:
             raise ValueError(f"Logistic regression did not converge: {exc}") from exc
     return model
+
+
+def fit_model(spec, seed, features, labels):
+    return _fit(make_logistic_pipeline(spec, seed), features, labels)
+
+
+def fit_preparation(raw_fit):
+    scaler = StandardScaler().set_output(transform="pandas")
+    prepared = scaler.fit_transform(raw_fit)
+    # Scaling has a one-to-one lineage in this finite numeric development adapter.
+    return scaler, prepared, dict(zip(prepared.columns, raw_fit.columns))
+
+
+def local_preparation(scaler, columns):
+    # Dense finite input gives one common n_samples_seen_ and independent column moments.
+    indices = pd.Index(scaler.feature_names_in_).get_indexer(columns)
+    if (indices < 0).any():
+        raise ValueError("Unknown local column in fitted numeric scaler")
+    local = copy(scaler)
+    for name in ("feature_names_in_", "mean_", "scale_", "var_"):
+        setattr(local, name, getattr(scaler, name)[indices].copy())
+    local.n_features_in_ = len(indices)
+    return local
+
+
+def fit_local_model(spec, seed, features, labels, local_scaler):
+    estimator = _fit(make_estimator(spec, seed), features, labels)
+    return make_pipeline(local_scaler, estimator)
 
 
 def predict_scores(model, features, classes):

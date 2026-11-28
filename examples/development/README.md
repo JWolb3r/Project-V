@@ -1,4 +1,4 @@
-# Central logistic regression on synthetic data
+# Central and local logistic regression on synthetic data
 
 The [profile](profile.toml) trains a central logistic regression on 80 records in [synthetic.csv](synthetic.csv). It exercises the same planning, execution and persistence path intended for the vertical comparisons. The scientific pilot is specified in the [implementation plan](../../docs/IMPLEMENTIERUNGSPLAN.md).
 
@@ -45,3 +45,25 @@ scores = predict_scores(model, dataset.X.loc[ids], classes)
 saved = pd.read_csv(attempt / "predictions.csv", dtype={"sample_id": str}).set_index("sample_id")
 np.testing.assert_allclose(scores, saved.loc[ids, ["score_" + c for c in classes]], rtol=0, atol=1e-12)
 ```
+
+## Compare the parties with the central reference
+
+[comparison.toml](comparison.toml) requests both assignment units for two parties. Run it from the repository root in the same environment:
+
+```powershell
+$out = "outputs/step4"
+$manifest = "$out/manifest.json"
+python -m project_v plan --profile examples/development/comparison.toml --out $manifest
+$jobs = python -m project_v list --manifest $manifest
+foreach ($job in $jobs) {
+    $id = ($job -split "\s+")[0]
+    python -m project_v run --manifest $manifest --run-id $id --data-root examples/development --output $out
+    if ($LASTEXITCODE -ne 0) { throw "Failed run $id" }
+}
+```
+
+The manifest contains one central job and four local jobs. `label_holder_local` trains only the label holder. Requesting `party_local` makes one fit available per party. The holder's fit appears once under `label_holder_local`. Other parties receive aligned fit labels explicitly for this local-model comparison. All arms use the same fit, selection and test IDs. The runner performs local training and inference in one process per job.
+
+RANDOM shuffles the assignment units using the partition seed and assigns them round-robin. Omitting `partition_units` selects `encoded_column` (B). Under `raw_feature_group` (A), derived columns from the same raw feature stay together. Scaling the two numeric CSV columns gives each raw feature exactly one output, so A and B produce identical owners here. A separate test uses two one-hot columns from one raw feature to exercise the distinction.
+
+For each local attempt, `partition.json` records column origin, owner, strategy version, fit-ID digest and assignment hash. `fit.json` records the local fit ID, label access, model inputs and cache reuse. Identical fit specifications share a checksum-verified model under `fits/`; each attempt includes a standalone `model.joblib`. To replay a local model with the snippet above, read `columns = read_json(attempt / "fit.json")["spec"]["features"]` and pass `dataset.X.loc[ids, columns]` to `predict_scores`. Use `list --arm label_holder_local --party 0 --partition-unit encoded_column` with the manifest to select the default-unit holder job.

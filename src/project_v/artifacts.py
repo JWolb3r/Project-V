@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -31,3 +32,35 @@ def write_json(path, value):
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def cached_local_model(store, fit_id, destination):
+    directory = store / "fits"
+    reference = directory / f"{fit_id}.json"
+    if not reference.exists():
+        return False
+    record = read_json(reference)
+    checksum = record["sha256"]
+    if (record["fit_id"] != fit_id or not isinstance(checksum, str) or len(checksum) != 64
+            or any(char not in "0123456789abcdef" for char in checksum)):
+        raise ValueError("Invalid local fit reference")
+    shutil.copyfile(directory / "objects" / f"{checksum}.joblib", destination)
+    if file_hash(destination) != checksum:
+        raise ValueError("Cached local model digest mismatch")
+    return True
+
+
+def publish_local_model(store, fit_id, source):
+    directory = store / "fits"
+    objects = directory / "objects"
+    objects.mkdir(parents=True, exist_ok=True)
+    checksum = file_hash(source)
+    # Concurrent writers can publish complete blobs without replacing another fit's bytes.
+    with tempfile.NamedTemporaryFile(dir=objects, delete=False) as stream:
+        temp = Path(stream.name)
+    try:
+        shutil.copyfile(source, temp)
+        os.replace(temp, objects / f"{checksum}.joblib")
+        write_json(directory / f"{fit_id}.json", {"fit_id": fit_id, "sha256": checksum})
+    finally:
+        temp.unlink(missing_ok=True)

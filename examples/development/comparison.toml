@@ -1,0 +1,33 @@
+# Fixed-parameter smoke run using the versioned synthetic fixture.
+schema_version = 1
+repeats = [42]
+
+[dataset]
+id = "synthetic-binary"
+version = "1"
+filename = "synthetic.csv"
+sha256 = "0cc9dcdc50e8b63484aee1e3c1013b9b5ad6789c7dbbc6c89506f62ce76f7733"
+id_column = "sample_id"
+target = "class"
+features = ["signal", "noise"]
+classes = ["negative", "positive"]
+
+[split]
+strategy = "stratified"
+selection_fraction = 0.2
+test_fraction = 0.2
+inner_folds = 3
+
+[trainer]
+family = "logistic"
+arms = ["central", "label_holder_local", "party_local"]
+C = 1.0
+max_iter = 500
+
+[partition]
+strategy = "RANDOM"
+information_distribution = "UNCONTROLLED"
+parties = 2
+label_holder = 0
+# Omit partition_units for the default ["encoded_column"].
+partition_units = ["encoded_column", "raw_feature_group"]

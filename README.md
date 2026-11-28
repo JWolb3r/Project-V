@@ -1,6 +1,6 @@
 # Project V
 
-Project V untersucht, wie sich vertikale Featurepartitionierung auf Modellqualität, Hyperparameter und Rechenaufwand auswirkt. Der erste ausführbare Versuch trainiert eine zentrale logistische Regression auf 80 künstlichen Beobachtungen.
+Project V untersucht, wie sich vertikale Featurepartitionierung auf Modellqualität, Hyperparameter und Rechenaufwand auswirkt. Das Entwicklungsbeispiel trainiert eine zentrale logistische Regression und lokale Vergleichsmodelle für zwei Parteien auf denselben 80 künstlichen Beobachtungen.
 
 **[Entwicklungsbeispiel ausführen](examples/development/README.md)** · **[Implementierungsplan und Abnahmestand](docs/IMPLEMENTIERUNGSPLAN.md)**
 

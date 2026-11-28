@@ -12,13 +12,15 @@ from uuid import uuid4
 
 from threadpoolctl import threadpool_info
 
-from .artifacts import file_hash, write_json
+from .artifacts import cached_local_model, digest, file_hash, publish_local_model, write_json
 from .datasets import load_dataset
 from .evaluation import evaluate
 from .planning import environment
+from .partitions import fit_partition
+from .registry import adapter_for
+from .specs import LocalTrainerSpec
 from .splits import derive_seeds, get_or_create_split
-from .trainers.sklearn import fit_model, predict_scores, save_model
-from .views import feature_rows, labels_for, training_rows
+from .views import feature_rows, labels_for, party_blocks, training_rows
 
 
 def git_commit():
@@ -57,12 +59,15 @@ def execute(run_id, run, identity, data_root, output):
     directory = output / "runs" / run_id / uuid4().hex
     directory.mkdir(parents=True)
     seeds = derive_seeds(run.repeat)
+    local = isinstance(run.trainer, LocalTrainerSpec)
+    adapter = adapter_for(run.trainer.family)
+    model_path = directory / "model.joblib"
     write_json(directory / "run.json", {
         "run_id": run_id, "attempt_id": directory.name, "spec": asdict(run),
         "seeds": seeds, "environment": identity, "git_commit": git_commit(),
         "host": socket.gethostname(), "platform": platform.platform(), "cpu": platform.processor(),
         "logical_cpus": os.cpu_count(), "threadpools": threadpool_info(),
-        "protocol": None, "communication": "not_applicable_central",
+        "protocol": None, "communication": "not_measured_local_simulation" if local else "not_applicable_central",
     })
     with phase(directory, run_id, "preparation"):
         dataset = load_dataset(run.dataset, data_root)
@@ -70,17 +75,51 @@ def execute(run_id, run, identity, data_root, output):
         write_json(directory / "split.json", split)
         parts = split["parts"]
         X_fit, y_fit = training_rows(dataset, parts["fit"])
+        if local:
+            scaler, prepared, origins = adapter.fit_preparation(X_fit)
+            mapping = fit_partition(prepared, origins, run.partition, seeds["partition"])
+            manifest = mapping.manifest()
+            manifest.update(dataset_id=run.dataset.id, dataset_version=run.dataset.version,
+                            data_sha256=run.dataset.sha256, fit_ids_sha256=digest(parts["fit"]))
+            write_json(directory / "partition.json", manifest)
+            block = party_blocks(prepared, mapping)[run.trainer.party]
+            local_scaler = adapter.local_preparation(scaler, block.columns)
+            fit_spec = {
+                "version": 1, "dataset": asdict(run.dataset), "fit_ids_sha256": manifest["fit_ids_sha256"],
+                "environment": identity, "trainer": asdict(run.trainer), "model_seed": seeds["model"],
+                "features": block.columns.tolist(), "label_holder": run.partition.label_holder,
+            }
+            fit_id = digest(fit_spec)
     with phase(directory, run_id, "fit"):
-        model = fit_model(run.trainer, seeds["model"], X_fit, y_fit)
+        if local:
+            reused = cached_local_model(output, fit_id, model_path)
+            if reused:
+                model, _ = adapter.load_model(model_path)
+            else:
+                model = adapter.fit_local_model(run.trainer, seeds["model"], block, y_fit, local_scaler)
+                adapter.save_model(model, run.dataset.classes, model_path)
+                publish_local_model(output, fit_id, model_path)
+            write_json(directory / "fit.json", {
+                "fit_id": fit_id, "spec": fit_spec, "reused": reused,
+                "label_access": "holder" if run.trainer.arm == "label_holder_local" else "released_fit_labels",
+            })
+        else:
+            model = adapter.fit_model(run.trainer, seeds["model"], X_fit, y_fit)
     with phase(directory, run_id, "inference"):
-        scores = predict_scores(model, feature_rows(dataset, parts["test"]), run.dataset.classes)
+        features = feature_rows(dataset, parts["test"])
+        if local:
+            features = features.loc[:, mapping.party_columns(run.trainer.party)]
+        scores = adapter.predict_scores(model, features, run.dataset.classes)
     with phase(directory, run_id, "evaluation"):
         metrics, predictions = evaluate(scores, labels_for(dataset, parts["test"]), run.dataset.classes)
     with phase(directory, run_id, "persistence"):
-        save_model(model, run.dataset.classes, directory / "model.joblib")
+        if not local:
+            adapter.save_model(model, run.dataset.classes, model_path)
         write_json(directory / "metrics.json", metrics)
         predictions.to_csv(directory / "predictions.csv", index_label="sample_id")
     filenames = ("run.json", "split.json", "events.jsonl", "metrics.json", "model.joblib", "predictions.csv")
+    if local:
+        filenames += ("partition.json", "fit.json")
     write_json(directory / "complete.json", {
         "run_id": run_id, "attempt_id": directory.name,
         "sha256": {name: file_hash(directory / name) for name in filenames},
