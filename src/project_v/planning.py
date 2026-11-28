@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .artifacts import digest, read_json, write_json
 from .config import check_keys, parse_profile
+from .registry import PAIRED_ARMS, VERTICAL_ARMS
 from .specs import PartitionSpec, RunSpec, party_trainer
 
 
@@ -27,12 +28,12 @@ def expand(profile):
     arms = (profile.trainer.arm, *profile.additional_arms)
     for seed in profile.repeats:
         base = RunSpec(profile.dataset, profile.split, profile.trainer, seed)
-        if "central" in arms:
+        if "central" in arms or set(PAIRED_ARMS).intersection(arms):
             runs.append(replace(base, trainer=replace(profile.trainer, arm="central")))
         for partition in profile.partitions:
-            if "vertical_plaintext" in arms:
-                runs.append(replace(base, trainer=replace(profile.trainer, arm="vertical_plaintext"),
-                                    partition=partition))
+            for arm in VERTICAL_ARMS:
+                if arm in arms:
+                    runs.append(replace(base, trainer=replace(profile.trainer, arm=arm), partition=partition))
             if not {"party_local", "label_holder_local"}.intersection(arms):
                 continue
             joint_search = "party_local" in arms and isinstance(profile.trainer.C, tuple)

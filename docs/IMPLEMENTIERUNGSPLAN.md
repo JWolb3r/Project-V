@@ -1,6 +1,6 @@
 # Implementierungsplan für den Python-Benchmark
 
-Stand 28.11.2026 – Etappe 4, Aufgaben 14 und 15 – Arbeitsplan für Teil 1 bis 3
+Stand 28.11.2026 – Etappe 4, Aufgaben 14 bis 16 – Arbeitsplan für Teil 1 bis 3
 
 ## Technischer Entwicklungsplan
 
@@ -240,11 +240,11 @@ Bei gemeinsam genutzten Artefakten sowohl die tatsächlich aufgewandte Gesamtrec
 | 5 – Tower-Pilot | Fünf gepaarte Wiederholungen mit Transfer und eigener HPO, Export, Resume, Sammlung und Kostenbericht. | Einen Lauf unterbrechen und neu starten, einen doppelt einsammeln, einen absichtlich auslassen. Bericht erkennt alle drei Fälle. Ergebnisse bleiben bis zur einzelnen Prognose nachvollziehbar. |
 | 6 – Hauptstudie | Gemeinsam Datensätze, Partitionen, HPO- und Rechenbudget freigeben. Weitere Familien einzeln anbinden, dann Parteienzahlen und Protokolle erweitern. | Pro neuem Adapter zentrale Paarung und Beispieltest, Mehrklassenfähigkeit, Labelrollen, Modell-Replay und Kostenmessung nachweisen. Vor dem Vollstart Laufzahl und Ressourcenbedarf aus Pilotwerten schätzen. |
 
-**Nächste Schritte.** Transfer und eigene HPO für den Klartextarm aus Aufgabe 16 anbinden. Für den wissenschaftlichen Piloten bleiben die Vereinbarungen aus Aufgaben 01 und 02 offen.
+**Nächste Schritte.** Den Wiederanlauf aus Aufgabe 17 implementieren und prüfen. Für den wissenschaftlichen Piloten bleiben die Vereinbarungen aus Aufgaben 01 und 02 offen.
 
 ## 8. Arbeitsliste für die Umsetzung
 
-Stand 28.11.2026. Aufgaben 03, 06 und 09 bis 13 sind für die Entwicklungsdaten abgenommen. Die folgende Arbeitsliste führt die offenen Abnahmen je Aufgabe auf. Der jüngste Teilstand zu Aufgaben 14 und 15 steht am Ende der Liste.
+Stand 28.11.2026. Aufgaben 03, 06, 09 bis 13, 15 und 16 sind für die Entwicklungsdaten abgenommen. Die folgende Arbeitsliste führt die offenen Abnahmen je Aufgabe auf. Der jüngste Teilstand zu Aufgaben 14 bis 16 steht am Ende der Liste.
 
 ### Etappe 1 · Vom Datenkatalog zum auswählbaren Auftrag
 
@@ -272,7 +272,7 @@ Stand 28.11.2026. Aufgaben 03, 06 und 09 bis 13 sind für die Entwicklungsdaten 
 
 - [ ] **14 · Backend und zentrale Paarung prüfen.** Für die konkrete SSHE-LR-Version einen kleinen Zweiparteienlauf mit dokumentierten Rollen versuchen. Verlust, Regularisierung, Intercept, Sigmoid-Auswertung, unterstützte Parameter, Installation und Modellpersistenz mit der Referenz aus Schritt 09 abgleichen. **Ergebnis:** Ein ausführbarer Backend-Eintrag mit Beleg oder ein begründeter offener Eintrag. Bei fehlendem Backend die folgenden Funktionsprüfungen mit einer gesondert gekennzeichneten Klartextrechnung ausführen. Der geschützte Vergleich bleibt als fehlend sichtbar.
 - [x] **15 · Gemeinsame Rechnung am Beispiel prüfen.** Das LR-Beispiel aus Abschnitt 4.1 der Teil-3-Unterlage mit gleicher Beobachtung, Startgewichten und Lernrate zentral und auf zwei Featureblöcken rechnen. Erst lokale Scorebeiträge addieren, dann Wahrscheinlichkeit, Fehlerterm und Gewichtsänderung vergleichen. Den Adapter anschließend an Fit, Vorhersage und Persistenz anbinden. **Prüfung:** Zwischenwerte der Kontrollrechnung und Endvorhersage stimmen im vorab festgelegten Toleranzbereich überein. Beim geschützten Backend nur vom Protokoll freigegebene Ausgaben vergleichen. Messwerte als Transportbytes, simulierte Nutzdaten oder nicht verfügbar ausweisen.
-- [ ] **16 · Transfer und eigene Suche verdrahten.** Die zentrale Gewinnerkonfiguration aus Schritt 10 für denselben Split laden und auf dem vertikalen Paar ausführen. Anschließend die vertikale Suche mit dem vereinbarten Budget einschließlich Transferkandidat ausführen. Beide Varianten getrennt speichern. **Prüfung:** Aus den Artefakten sind die Herkunft der Transferparameter, dieselben inneren Folds, die Zahl ausgewerteter Kandidaten und die unveränderten Protokollparameter ersichtlich. Beide vertikalen Varianten mit zentraler Gewinner-ID, Partition und Auswahltabelle verknüpfen, damit der Bericht das HPO-Paar eindeutig findet.
+- [x] **16 · Transfer und eigene Suche verdrahten.** Die zentrale Gewinnerkonfiguration aus Schritt 10 für denselben Split laden und auf dem vertikalen Paar ausführen. Anschließend die vertikale Suche mit dem vereinbarten Budget einschließlich Transferkandidat ausführen. Beide Varianten getrennt speichern. **Prüfung:** Aus den Artefakten sind die Herkunft der Transferparameter, dieselben inneren Folds, die Zahl ausgewerteter Kandidaten und die unveränderten Protokollparameter ersichtlich. Beide vertikalen Varianten mit zentraler Gewinner-ID, Partition und Auswahltabelle verknüpfen, damit der Bericht das HPO-Paar eindeutig findet.
 
 ### Etappe 5 · Unterbrechbarer Tower-Pilot und Auswertung
 
@@ -297,7 +297,9 @@ Die zentrale Entwicklungsreferenz standardisiert die Fitdaten und nutzt L-BFGS, 
 
 **Aufgabe 15 – Manifestlauf und Replay abgenommen (28.11.2026).** Das Entwicklungsprofil `examples/development/plaintext.toml` paart die zentrale LR mit einem gemeinsamen binären Klartextmodell auf zwei Parteien. Beide verwenden dieselben 48 Fit-IDs, Fit-Standardisierung, C = 1 und einen frei trainierbaren Intercept. Der vertikale Adapter addiert lokale Scores und berechnet aus dem gemeinsamen Residuum die Gradienten je Block. L-BFGS minimiert den mittleren Log-Loss mit dem Strafterm ‖w‖²/(2·C·n_fit). Das Modellbündel enthält Spaltenzuordnung, Skalierungen, Gewichte, Intercept und Klassenfolge. Die Abnahme vergleicht beide Klassenscores auf 16 Test-IDs mit absoluter Toleranz 1e-8 sowie das Replay bei umsortiertem Block mit 1e-12. Der Lauf erfolgt in einem Prozess ohne Transportmessung.
 
-**Nächster Implementierungsschritt.** Aufgabe 16 für dieselbe Klartextpaarung umsetzen. Zentralen Gewinner je Split übernehmen und mit einer eigenen vertikalen Suche auf denselben inneren Folds vergleichen.
+**Aufgabe 16 – Transfer und vertikale HPO im Klartextlauf (28.11.2026).** Das Entwicklungsprofil `examples/development/vertical-search.toml` erzeugt für Seed 42 eine zentrale Suche, einen vertikalen Transferlauf und eine vertikale Suche. Beide Suchen bewerten dieselben vier C-Werte auf denselben drei inneren Folds. Jeder vertikale Fold fittet Skalierung, Partition und gemeinsames Modell auf seinem Trainingsanteil. Der Transferlauf übernimmt C und Iterationslimit aus dem zentralen Gewinnerartefakt. Die Datei `pairing.json` je vertikalem Versuch dokumentiert Paar-ID, zentralen Lauf und Versuch, Gewinner-Prüfsumme, Auswahltabelle, Transferkandidat, Fold- und Partitionshash, Suchumfang und Protokoll. Im synthetischen Beispiel wählen beide Suchen C = 0,1. Beide vertikalen Modelle erreichen auf den 16 Testfällen Macro-F1 = 1,0, die gepaarte Differenz beträgt 0. Eine Prüfung mit dem geschützten Backend steht weiterhin aus.
+
+**Nächster Implementierungsschritt.** Aufgabe 17 umsetzen. Ein unterbrochener Lauf soll sich per `--resume` als neuer Versuch ausführen lassen. Bei vollständig verifizierten Artefakten soll ein weiterer Aufruf den vorhandenen Versuch erkennen.
 
 ## Quellen und Belegstand
 

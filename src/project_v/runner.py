@@ -5,7 +5,7 @@ import socket
 import subprocess
 import time
 from contextlib import contextmanager
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
@@ -16,11 +16,12 @@ from .artifacts import cached_local_model, digest, file_hash, publish_local_mode
 from .datasets import load_dataset
 from .evaluation import evaluate, validate_probabilities
 from .fusion import fit_fusion
-from .planning import environment
+from .planning import environment, run_id as planned_id
+from .transfer import load_central_selection
 from .partitions import prepare_partition
-from .registry import adapter_for
+from .registry import PAIRED_ARMS, VERTICAL_ARMS, adapter_for
 from .search import search_reference
-from .specs import LocalTrainerSpec, party_trainer
+from .specs import PartitionSpec, LocalTrainerSpec, party_trainer
 from .splits import derive_seeds, get_or_create_split
 from .trainers.vertical import fit_vertical
 from .views import party_blocks, feature_rows, labels_for, training_rows
@@ -98,7 +99,7 @@ def execute(run_id, run, identity, data_root, output):
     directory.mkdir(parents=True)
     seeds = derive_seeds(run.repeat)
     local = run.trainer.arm != "central"
-    vertical = run.trainer.arm == "vertical_plaintext"
+    vertical = run.trainer.arm in VERTICAL_ARMS
     joint = local and not vertical and not isinstance(run.trainer, LocalTrainerSpec)
     adapter = adapter_for(run.trainer.family)
     model_path = directory / "model.joblib"
@@ -116,6 +117,18 @@ def execute(run_id, run, identity, data_root, output):
         parts = split["parts"]
         X_fit, y_fit = training_rows(dataset, parts["fit"])
     trainer = run.trainer
+    pairing = None
+    if trainer.arm in PAIRED_ARMS:
+        reference = replace(run, trainer=replace(trainer, arm="central"), partition=PartitionSpec())
+        reference_id = planned_id(reference, identity)
+        with phase(directory, run_id, "central_selection"):
+            pairing = load_central_selection(output, reference_id, split, trainer)
+            paired_run = replace(run, trainer=replace(trainer, arm="vertical_hpo"))
+            pairing.update(pair_id=planned_id(paired_run, identity), variant=trainer.arm,
+                           folds_sha256=digest(parts["folds"]), protocol="vertical_lr_plaintext",
+                           protocol_parameters={})
+            if trainer.arm == "vertical_transfer":
+                trainer = replace(trainer, **pairing["central_model_parameters"])
     searching = isinstance(trainer.C, tuple)
     if searching:
         with phase(directory, run_id, "search"):
@@ -131,6 +144,13 @@ def execute(run_id, run, identity, data_root, output):
                             data_sha256=run.dataset.sha256, fit_ids_sha256=digest(parts["fit"]))
             write_json(directory / "partition.json", manifest)
             filenames.append("partition.json")
+            if pairing is not None:
+                pairing.update(assignment_sha256=manifest["assignment_sha256"],
+                               evaluated_candidates=len(run.trainer.C) if searching else 0,
+                               model_parameters={"C": trainer.C, "max_iter": trainer.max_iter},
+                               selection_table="candidates.json" if searching else pairing["central_selection_table"])
+                write_json(directory / "pairing.json", pairing)
+                filenames.append("pairing.json")
     with phase(directory, run_id, "fit"):
         if vertical:
             model = fit_vertical(trainer, blocks, y_fit, run.dataset.classes, mapping, scaler)

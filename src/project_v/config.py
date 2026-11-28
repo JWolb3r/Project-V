@@ -4,7 +4,7 @@ import tomllib
 from dataclasses import fields
 from pathlib import Path, PureWindowsPath
 
-from .registry import validate_arms
+from .registry import PAIRED_ARMS, VERTICAL_ARMS, validate_arms
 from .specs import DatasetSpec, ExperimentProfile, RandomPartitionSpec, SplitSpec, TrainerSpec
 
 
@@ -99,10 +99,12 @@ def parse_profile(raw):
         trainer["C"] = positive_number(regularization, "trainer.C")
     if type(trainer["max_iter"]) is not int or trainer["max_iter"] < 1:
         raise ValueError("trainer.max_iter must be a positive integer")
-    if "vertical_plaintext" in arms:
+    if set(VERTICAL_ARMS).intersection(arms):
         if len(data["classes"]) != 2 or any(p.parties != 2 for p in partitions):
             raise ValueError("Plaintext control requires binary classification and two parties")
-        if isinstance(trainer["C"], tuple):
+        if set(PAIRED_ARMS).intersection(arms) and not isinstance(trainer["C"], tuple):
+            raise ValueError("Transfer and vertical HPO require a list of central candidates")
+        if "vertical_plaintext" in arms and isinstance(trainer["C"], tuple):
             raise ValueError("Plaintext control requires a fixed C")
     repeats = raw["repeats"]
     if not isinstance(repeats, list) or not repeats or not all(

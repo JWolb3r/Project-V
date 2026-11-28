@@ -3,8 +3,11 @@
 from importlib import import_module
 
 
+PAIRED_ARMS = ("vertical_transfer", "vertical_hpo")
+VERTICAL_ARMS = ("vertical_plaintext", *PAIRED_ARMS)
+
 TRAINERS = {
-    "logistic": ("project_v.trainers.sklearn", ("central", "label_holder_local", "party_local", "vertical_plaintext")),
+    "logistic": ("project_v.trainers.sklearn", ("central", "label_holder_local", "party_local", *VERTICAL_ARMS)),
 }
 
 

@@ -124,3 +124,21 @@ from project_v.trainers.sklearn import load_model
 model, classes = load_model(attempt / "model.joblib")
 scores = model.predict_blocks({0: raw_party_a, 1: raw_party_b})
 ```
+
+## Compare transferred and independently selected hyperparameters
+
+[vertical-search.toml](vertical-search.toml) selects the central winner first. Both vertical arms load that completed selection from the same output directory. Run all three arms in order.
+
+```powershell
+$output = "outputs/vertical-search"
+$manifest = "$output/manifest.json"
+python -m project_v plan --profile examples/development/vertical-search.toml --out $manifest
+foreach ($arm in "central", "vertical_transfer", "vertical_hpo") {
+    $entry = python -m project_v list --manifest $manifest --arm $arm
+    $runId = ($entry -split "\s+")[0]
+    python -m project_v run --manifest $manifest --run-id $runId --data-root examples/development --output $output
+    if ($LASTEXITCODE) { break }
+}
+```
+
+Each vertical attempt records its effective parameters and central winner in `pairing.json`. Match the two attempts by `pair_id` and align their `predictions.csv` files by sample ID. Subtract the transfer Macro-F1 from the vertical HPO Macro-F1. The transfer arm performs one final fit. Independent vertical selection evaluates all four candidates, including the transfer candidate, on three inner folds before its final fit.

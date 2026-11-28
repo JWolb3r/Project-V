@@ -7,6 +7,8 @@ from statistics import mean
 from .artifacts import digest, write_json
 from .evaluation import evaluate
 from .partitions import prepare_partition
+from .trainers.vertical import fit_vertical
+from .views import party_blocks
 from .specs import LocalTrainerSpec, party_trainer
 
 
@@ -43,6 +45,16 @@ def score_fold(adapter, trainer, partition, seeds, X, y, fold, number, classes):
     else:
         mapping, blocks, scaler = prepare_partition(adapter, features, partition, seeds["partition"])
         record["assignment_sha256"] = mapping.manifest()["assignment_sha256"]
+        if trainer.arm == "vertical_hpo":
+            try:
+                model = fit_vertical(trainer, blocks, labels, classes, mapping, scaler)
+                scores = model.predict_blocks(party_blocks(validation, mapping))
+                metrics, _ = evaluate(scores, truth, classes)
+                record.update(status="ok", macro_f1=metrics["macro_f1"])
+            except ValueError as exc:
+                record.update(status="failed", error=f"{type(exc).__name__}: {exc}")
+            record["wall_seconds"] = time.perf_counter() - start
+            return record
         individual = isinstance(trainer, LocalTrainerSpec)
         parties = [trainer.party] if individual else range(partition.parties)
         results = []
