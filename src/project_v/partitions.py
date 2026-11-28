@@ -6,6 +6,7 @@ import numpy as np
 
 from .artifacts import digest
 from .specs import RandomPartitionSpec
+from .views import party_blocks
 
 
 @dataclass(frozen=True)
@@ -52,3 +53,10 @@ def fit_partition(prepared_fit, origins, spec, seed):
     order = np.random.default_rng(seed).permutation(len(distinct))
     owners = {distinct[i]: rank % spec.parties for rank, i in enumerate(order)}
     return PartitionMap(spec, seed, columns, sources, tuple(owners[u] for u in units))
+
+
+def prepare_party_fit(adapter, features, spec, party, seed):
+    scaler, prepared, origins = adapter.fit_preparation(features)
+    mapping = fit_partition(prepared, origins, spec, seed)
+    block = party_blocks(prepared, mapping)[party]
+    return mapping, block, adapter.local_preparation(scaler, block.columns)

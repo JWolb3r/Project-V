@@ -40,7 +40,7 @@ class RandomPartitionSpec:
 class TrainerSpec:
     family: str
     arm: str
-    C: float
+    C: float | tuple[float, ...]
     max_iter: int
 
 

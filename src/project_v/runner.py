@@ -16,11 +16,12 @@ from .artifacts import cached_local_model, digest, file_hash, publish_local_mode
 from .datasets import load_dataset
 from .evaluation import evaluate
 from .planning import environment
-from .partitions import fit_partition
+from .partitions import prepare_party_fit
 from .registry import adapter_for
+from .search import search_reference
 from .specs import LocalTrainerSpec
 from .splits import derive_seeds, get_or_create_split
-from .views import feature_rows, labels_for, party_blocks, training_rows
+from .views import feature_rows, labels_for, training_rows
 
 
 def git_commit():
@@ -75,18 +76,23 @@ def execute(run_id, run, identity, data_root, output):
         write_json(directory / "split.json", split)
         parts = split["parts"]
         X_fit, y_fit = training_rows(dataset, parts["fit"])
-        if local:
-            scaler, prepared, origins = adapter.fit_preparation(X_fit)
-            mapping = fit_partition(prepared, origins, run.partition, seeds["partition"])
+    trainer = run.trainer
+    searching = isinstance(trainer.C, tuple)
+    if searching:
+        with phase(directory, run_id, "search"):
+            trainer = search_reference(run, adapter, seeds, X_fit, y_fit, parts["folds"], directory, run_id)
+    if local:
+        with phase(directory, run_id, "partition"):
+            mapping, block, local_scaler = prepare_party_fit(
+                adapter, X_fit, run.partition, trainer.party, seeds["partition"],
+            )
             manifest = mapping.manifest()
             manifest.update(dataset_id=run.dataset.id, dataset_version=run.dataset.version,
                             data_sha256=run.dataset.sha256, fit_ids_sha256=digest(parts["fit"]))
             write_json(directory / "partition.json", manifest)
-            block = party_blocks(prepared, mapping)[run.trainer.party]
-            local_scaler = adapter.local_preparation(scaler, block.columns)
             fit_spec = {
                 "version": 1, "dataset": asdict(run.dataset), "fit_ids_sha256": manifest["fit_ids_sha256"],
-                "environment": identity, "trainer": asdict(run.trainer), "model_seed": seeds["model"],
+                "environment": identity, "trainer": asdict(trainer), "model_seed": seeds["model"],
                 "features": block.columns.tolist(), "label_holder": run.partition.label_holder,
             }
             fit_id = digest(fit_spec)
@@ -96,7 +102,7 @@ def execute(run_id, run, identity, data_root, output):
             if reused:
                 model, _ = adapter.load_model(model_path)
             else:
-                model = adapter.fit_local_model(run.trainer, seeds["model"], block, y_fit, local_scaler)
+                model = adapter.fit_local_model(trainer, seeds["model"], block, y_fit, local_scaler)
                 adapter.save_model(model, run.dataset.classes, model_path)
                 publish_local_model(output, fit_id, model_path)
             write_json(directory / "fit.json", {
@@ -104,7 +110,7 @@ def execute(run_id, run, identity, data_root, output):
                 "label_access": "holder" if run.trainer.arm == "label_holder_local" else "released_fit_labels",
             })
         else:
-            model = adapter.fit_model(run.trainer, seeds["model"], X_fit, y_fit)
+            model = adapter.fit_model(trainer, seeds["model"], X_fit, y_fit)
     with phase(directory, run_id, "inference"):
         features = feature_rows(dataset, parts["test"])
         if local:
@@ -120,6 +126,8 @@ def execute(run_id, run, identity, data_root, output):
     filenames = ("run.json", "split.json", "events.jsonl", "metrics.json", "model.joblib", "predictions.csv")
     if local:
         filenames += ("partition.json", "fit.json")
+    if searching:
+        filenames += ("candidates.json", "winner.json")
     write_json(directory / "complete.json", {
         "run_id": run_id, "attempt_id": directory.name,
         "sha256": {name: file_hash(directory / name) for name in filenames},

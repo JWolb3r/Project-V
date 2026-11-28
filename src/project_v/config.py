@@ -89,7 +89,16 @@ def parse_profile(raw):
     if ("partition" in raw) != any(arm != "central" for arm in arms):
         raise ValueError("A partition is required exactly when local arms are selected")
     partitions = parse_partitions(raw["partition"], len(data["features"])) if "partition" in raw else ()
-    trainer["C"] = positive_number(trainer["C"], "trainer.C")
+    regularization = trainer["C"]
+    if isinstance(regularization, list):
+        candidates = tuple(positive_number(value, "trainer.C") for value in regularization)
+        if not candidates or len(candidates) != len(set(candidates)):
+            raise ValueError("trainer.C: expected a nonempty ordered list of distinct candidates")
+        if "party_local" in arms:
+            raise ValueError("Joint candidate selection for party_local fusion is not implemented")
+        trainer["C"] = candidates
+    else:
+        trainer["C"] = positive_number(regularization, "trainer.C")
     if type(trainer["max_iter"]) is not int or trainer["max_iter"] < 1:
         raise ValueError("trainer.max_iter must be a positive integer")
     repeats = raw["repeats"]
