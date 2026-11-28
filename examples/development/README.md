@@ -102,3 +102,25 @@ for rule in ("best_party", "equal_weights", "learned_weights"):
 ```
 
 All three rules predict `positive`. In order, its probabilities are 0.892057, 0.635183 and 0.892057. For `best_party` in this example, passing only `{0: blocks[0]}` suffices. For other partitions, read the feature names from each active party's `fit.json`. Supply the same unique sample IDs to all active parties. Row and feature-column order can differ.
+
+## Replay the two-party plaintext control
+
+Plan the paired profile and execute both IDs from the repository root.
+
+```powershell
+$manifest = "outputs/plaintext-control/manifest.json"
+python -m project_v plan --profile examples/development/plaintext.toml --out $manifest
+foreach ($entry in (python -m project_v list --manifest $manifest)) {
+    $runId = ($entry -split "\s+")[0]
+    python -m project_v run --manifest $manifest --run-id $runId --data-root examples/development --output outputs/plaintext-control
+}
+```
+
+For the `vertical_plaintext` attempt, load the trusted bundle and supply raw numeric blocks indexed by sample ID. The partition manifest records the owner of each column. Either party may supply its rows in a different order.
+
+```python
+from project_v.trainers.sklearn import load_model
+
+model, classes = load_model(attempt / "model.joblib")
+scores = model.predict_blocks({0: raw_party_a, 1: raw_party_b})
+```

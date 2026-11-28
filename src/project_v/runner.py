@@ -22,7 +22,8 @@ from .registry import adapter_for
 from .search import search_reference
 from .specs import LocalTrainerSpec, party_trainer
 from .splits import derive_seeds, get_or_create_split
-from .views import feature_rows, labels_for, training_rows
+from .trainers.vertical import fit_vertical
+from .views import party_blocks, feature_rows, labels_for, training_rows
 
 
 def git_commit():
@@ -97,7 +98,8 @@ def execute(run_id, run, identity, data_root, output):
     directory.mkdir(parents=True)
     seeds = derive_seeds(run.repeat)
     local = run.trainer.arm != "central"
-    joint = local and not isinstance(run.trainer, LocalTrainerSpec)
+    vertical = run.trainer.arm == "vertical_plaintext"
+    joint = local and not vertical and not isinstance(run.trainer, LocalTrainerSpec)
     adapter = adapter_for(run.trainer.family)
     model_path = directory / "model.joblib"
     write_json(directory / "run.json", {
@@ -105,7 +107,7 @@ def execute(run_id, run, identity, data_root, output):
         "seeds": seeds, "environment": identity, "git_commit": git_commit(),
         "host": socket.gethostname(), "platform": platform.platform(), "cpu": platform.processor(),
         "logical_cpus": os.cpu_count(), "threadpools": threadpool_info(),
-        "protocol": None, "communication": "not_measured_local_simulation" if local else "not_applicable_central",
+        "protocol": "vertical_lr_plaintext" if vertical else None, "communication": "not_measured_local_simulation" if local else "not_applicable_central",
     })
     with phase(directory, run_id, "preparation"):
         dataset = load_dataset(run.dataset, data_root)
@@ -130,7 +132,9 @@ def execute(run_id, run, identity, data_root, output):
             write_json(directory / "partition.json", manifest)
             filenames.append("partition.json")
     with phase(directory, run_id, "fit"):
-        if local:
+        if vertical:
+            model = fit_vertical(trainer, blocks, y_fit, run.dataset.classes, mapping, scaler)
+        elif local:
             party_models = {}
             for party in (range(run.partition.parties) if joint else [trainer.party]):
                 individual = party_trainer(trainer, party, run.partition.label_holder)
@@ -166,13 +170,16 @@ def execute(run_id, run, identity, data_root, output):
     else:
         with phase(directory, run_id, "inference"):
             features = feature_rows(dataset, parts["test"])
-            if local:
-                features = features.loc[:, mapping.party_columns(trainer.party)]
-            scores = adapter.predict_scores(model, features, run.dataset.classes)
+            if vertical:
+                scores = model.predict_blocks(party_blocks(features, mapping))
+            else:
+                if local:
+                    features = features.loc[:, mapping.party_columns(trainer.party)]
+                scores = adapter.predict_scores(model, features, run.dataset.classes)
         with phase(directory, run_id, "evaluation"):
             metrics, predictions = evaluate(scores, labels_for(dataset, parts["test"]), run.dataset.classes)
         with phase(directory, run_id, "persistence"):
-            if not local:
+            if not local or vertical:
                 adapter.save_model(model, run.dataset.classes, model_path)
                 filenames.append("model.joblib")
             write_json(directory / "metrics.json", metrics)

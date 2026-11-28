@@ -4,7 +4,7 @@ from importlib import import_module
 
 
 TRAINERS = {
-    "logistic": ("project_v.trainers.sklearn", ("central", "label_holder_local", "party_local")),
+    "logistic": ("project_v.trainers.sklearn", ("central", "label_holder_local", "party_local", "vertical_plaintext")),
 }
 
 

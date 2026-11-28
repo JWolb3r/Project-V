@@ -30,6 +30,11 @@ def expand(profile):
         if "central" in arms:
             runs.append(replace(base, trainer=replace(profile.trainer, arm="central")))
         for partition in profile.partitions:
+            if "vertical_plaintext" in arms:
+                runs.append(replace(base, trainer=replace(profile.trainer, arm="vertical_plaintext"),
+                                    partition=partition))
+            if not {"party_local", "label_holder_local"}.intersection(arms):
+                continue
             joint_search = "party_local" in arms and isinstance(profile.trainer.C, tuple)
             if joint_search:
                 runs.append(replace(base, trainer=replace(profile.trainer, arm="party_local"),

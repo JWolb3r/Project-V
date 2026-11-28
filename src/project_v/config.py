@@ -99,6 +99,11 @@ def parse_profile(raw):
         trainer["C"] = positive_number(regularization, "trainer.C")
     if type(trainer["max_iter"]) is not int or trainer["max_iter"] < 1:
         raise ValueError("trainer.max_iter must be a positive integer")
+    if "vertical_plaintext" in arms:
+        if len(data["classes"]) != 2 or any(p.parties != 2 for p in partitions):
+            raise ValueError("Plaintext control requires binary classification and two parties")
+        if isinstance(trainer["C"], tuple):
+            raise ValueError("Plaintext control requires a fixed C")
     repeats = raw["repeats"]
     if not isinstance(repeats, list) or not repeats or not all(
         type(seed) is int and 0 <= seed < 2**32 for seed in repeats
