@@ -142,3 +142,7 @@ foreach ($arm in "central", "vertical_transfer", "vertical_hpo") {
 ```
 
 Each vertical attempt records its effective parameters and central winner in `pairing.json`. Match the two attempts by `pair_id` and align their `predictions.csv` files by sample ID. Subtract the transfer Macro-F1 from the vertical HPO Macro-F1. The transfer arm performs one final fit. Independent vertical selection evaluates all four candidates, including the transfer candidate, on three inner folds before its final fit.
+
+## Resume a single run
+
+Add `--resume` to the same `run` command to reuse an attempt after its required files, checksums and run metadata pass verification. The command prints the selected attempt directory. After an interruption or a failed integrity check, it creates a fresh attempt for the same run ID and preserves the previous files. For a paired vertical run, resume also verifies the referenced central attempt and can reproduce a missing central selection in the same output directory. Running without `--resume` still creates a new attempt.

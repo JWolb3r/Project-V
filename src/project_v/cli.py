@@ -27,6 +27,7 @@ def main(argv=None):
     run.add_argument("--run-id", required=True)
     run.add_argument("--data-root", type=Path, required=True)
     run.add_argument("--output", type=Path, required=True)
+    run.add_argument("--resume", action="store_true", help="Reuse a verified attempt or start a new one")
     args = parser.parse_args(argv)
     try:
         if args.command == "plan":
@@ -50,7 +51,7 @@ def main(argv=None):
             if args.run_id not in runs:
                 raise ValueError(f"Unknown run ID {args.run_id}")
             from .runner import execute
-            print(execute(args.run_id, runs[args.run_id], identity, args.data_root, args.output))
+            print(execute(args.run_id, runs[args.run_id], identity, args.data_root, args.output, resume=args.resume))
         return 0
     except (OSError, ValueError, KeyError, csv.Error, PackageNotFoundError, ImportError) as exc:
         print(f"project_v: {exc}", file=sys.stderr)

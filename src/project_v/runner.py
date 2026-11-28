@@ -12,7 +12,8 @@ from uuid import uuid4
 
 from threadpoolctl import threadpool_info
 
-from .artifacts import cached_local_model, digest, file_hash, publish_local_model, write_json
+from .artifacts import cached_local_model, digest, publish_local_model, write_json
+from .completion import central_reference, find_attempt, publish_completion
 from .datasets import load_dataset
 from .evaluation import evaluate, validate_probabilities
 from .fusion import fit_fusion
@@ -48,7 +49,7 @@ def phase(directory, run_id, name):
     try:
         yield
         event["status"] = "ok"
-    except Exception as exc:
+    except BaseException as exc:
         event.update(status="failed", error=f"{type(exc).__name__}: {exc}")
         raise
     finally:
@@ -92,9 +93,13 @@ def save_selection_scores(adapter, model, features, classes, party, fit_id, path
     return scores
 
 
-def execute(run_id, run, identity, data_root, output):
+def execute(run_id, run, identity, data_root, output, *, resume=False):
     if environment() != identity:
         raise ValueError("Installed code or numerical environment differs from the manifest")
+    if resume:
+        existing = find_attempt(output, run_id, run, identity)
+        if existing is not None:
+            return existing[0]
     directory = output / "runs" / run_id / uuid4().hex
     directory.mkdir(parents=True)
     seeds = derive_seeds(run.repeat)
@@ -119,10 +124,12 @@ def execute(run_id, run, identity, data_root, output):
     trainer = run.trainer
     pairing = None
     if trainer.arm in PAIRED_ARMS:
-        reference = replace(run, trainer=replace(trainer, arm="central"), partition=PartitionSpec())
+        reference = central_reference(run)
         reference_id = planned_id(reference, identity)
         with phase(directory, run_id, "central_selection"):
-            pairing = load_central_selection(output, reference_id, split, trainer)
+            if resume:
+                execute(reference_id, reference, identity, data_root, output, resume=True)
+            pairing = load_central_selection(output, reference_id, reference, identity, split, trainer)
             paired_run = replace(run, trainer=replace(trainer, arm="vertical_hpo"))
             pairing.update(pair_id=planned_id(paired_run, identity), variant=trainer.arm,
                            folds_sha256=digest(parts["folds"]), protocol="vertical_lr_plaintext",
@@ -133,9 +140,6 @@ def execute(run_id, run, identity, data_root, output):
     if searching:
         with phase(directory, run_id, "search"):
             trainer = search_reference(run, adapter, seeds, X_fit, y_fit, parts["folds"], directory, run_id)
-    filenames = ["run.json", "split.json", "events.jsonl"]
-    if searching:
-        filenames.extend(["candidates.json", "winner.json"])
     if local:
         with phase(directory, run_id, "partition"):
             mapping, blocks, scaler = prepare_partition(adapter, X_fit, run.partition, seeds["partition"])
@@ -143,14 +147,12 @@ def execute(run_id, run, identity, data_root, output):
             manifest.update(dataset_id=run.dataset.id, dataset_version=run.dataset.version,
                             data_sha256=run.dataset.sha256, fit_ids_sha256=digest(parts["fit"]))
             write_json(directory / "partition.json", manifest)
-            filenames.append("partition.json")
             if pairing is not None:
                 pairing.update(assignment_sha256=manifest["assignment_sha256"],
                                evaluated_candidates=len(run.trainer.C) if searching else 0,
                                model_parameters={"C": trainer.C, "max_iter": trainer.max_iter},
                                selection_table="candidates.json" if searching else pairing["central_selection_table"])
                 write_json(directory / "pairing.json", pairing)
-                filenames.append("pairing.json")
     with phase(directory, run_id, "fit"):
         if vertical:
             model = fit_vertical(trainer, blocks, y_fit, run.dataset.classes, mapping, scaler)
@@ -164,7 +166,6 @@ def execute(run_id, run, identity, data_root, output):
                 model, fit_id = save_party_fit(output, destination, adapter, individual, blocks[party],
                                                y_fit, scaler, run, identity, seeds["model"])
                 party_models[party] = (model, fit_id, relative)
-                filenames.extend((relative / name).as_posix() for name in ("fit.json", "model.joblib"))
         else:
             model = adapter.fit_model(trainer, seeds["model"], X_fit, y_fit)
     if joint:
@@ -177,7 +178,6 @@ def execute(run_id, run, identity, data_root, output):
                     adapter, model, features.loc[:, mapping.party_columns(party)],
                     run.dataset.classes, party, fit_id, directory / filename,
                 )
-                filenames.append(filename)
         with phase(directory, run_id, "fusion"):
             model_ids = {party: fit_id for party, (_, fit_id, _) in party_models.items()}
             labels = labels_for(dataset, parts["selection"])
@@ -186,7 +186,6 @@ def execute(run_id, run, identity, data_root, output):
                 "version": 1, "run_id": run_id, "selection_ids_sha256": digest(parts["selection"]),
                 "rules": {state["rule"]: state for state in states},
             })
-            filenames.append("fusion.json")
     else:
         with phase(directory, run_id, "inference"):
             features = feature_rows(dataset, parts["test"])
@@ -201,12 +200,7 @@ def execute(run_id, run, identity, data_root, output):
         with phase(directory, run_id, "persistence"):
             if not local or vertical:
                 adapter.save_model(model, run.dataset.classes, model_path)
-                filenames.append("model.joblib")
             write_json(directory / "metrics.json", metrics)
             predictions.to_csv(directory / "predictions.csv", index_label="sample_id")
-            filenames.extend(["metrics.json", "predictions.csv"])
-    write_json(directory / "complete.json", {
-        "run_id": run_id, "attempt_id": directory.name,
-        "sha256": {name: file_hash(directory / name) for name in filenames},
-    })
+    publish_completion(directory, run_id, run)
     return directory
