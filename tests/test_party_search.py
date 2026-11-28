@@ -11,6 +11,7 @@ from project_v.artifacts import digest, file_hash, read_json
 from project_v.config import load_profile
 from project_v.datasets import load_dataset
 from project_v.planning import read_manifest, write_manifest
+from project_v.replay import load_fusion_model
 from project_v.runner import execute
 from project_v.trainers import sklearn as adapter
 from project_v.views import labels_for
@@ -91,6 +92,42 @@ class PartySearch(unittest.TestCase):
             for member in state["members"]:
                 fit = read_json(attempt / "parties" / str(member["party"]) / "fit.json")
                 self.assertEqual(member["model_id"], fit["fit_id"])
+
+    def test_fusion_replay_from_raw_blocks(self):
+        attempt = self.execute_run()
+        data = load_dataset(self.spec.dataset, DATA)
+        ids = read_json(attempt / "split.json")["parts"]["selection"]
+        rules = read_json(attempt / "fusion.json")["rules"]
+        classes = list(self.spec.dataset.classes)
+        columns = ["score_" + c for c in classes]
+        blocks = {}
+        saved = {}
+        for party in range(2):
+            folder = attempt / "parties" / str(party)
+            features = read_json(folder / "fit.json")["spec"]["features"]
+            blocks[party] = data.X.loc[ids, features]
+            saved[party] = pd.read_csv(folder / "scores.csv", dtype={"sample_id": str}).set_index("sample_id")
+        blocks[1] = blocks[1].iloc[::-1]
+        for rule, state in rules.items():
+            members = state["members"]
+            model = load_fusion_model(attempt, rule)
+            active = {m["party"]: blocks[m["party"]] for m in members}
+            replay = model.predict(active).loc[ids]
+            expected = sum(saved[m["party"]].loc[ids, columns] * m["weight"] for m in members)
+            np.testing.assert_allclose(replay[columns], expected, atol=1e-12, rtol=0)
+            self.assertEqual(replay.predicted_label.tolist(),
+                             [col.removeprefix("score_") for col in expected.idxmax(axis=1)])
+        equal = load_fusion_model(attempt, "equal_weights")
+        with self.assertRaisesRegex(ValueError, "IDs differ"):
+            equal.predict({0: blocks[0], 1: blocks[1].iloc[:-1]})
+        winner = rules["best_party"]["members"][0]["party"]
+        other_path = attempt / "parties" / str(1 - winner) / "model.joblib"
+        other_path.write_bytes(b"damaged")
+        single = load_fusion_model(attempt, "best_party")
+        new_case = blocks[winner].iloc[:1].set_axis(["new-id"])
+        self.assertEqual(single.predict({winner: new_case}).index.tolist(), ["new-id"])
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            load_fusion_model(attempt, "equal_weights")
 
     def test_failure_of_one_party_excludes_candidate(self):
         original = adapter.fit_local_model

@@ -83,3 +83,22 @@ Each party trains its final pipeline on its own columns with the shared winner a
 For example, party 0 holds the labels and sees `signal = 11` for selection ID `0004`. Its model assigns probability 0.892057 to the positive class. Party 1 sees `noise = 0` for that same ID. Its model, trained with released fit labels, assigns probability 0.378309. Equal weighting averages these probabilities to 0.635183. On the 16 selection cases, party 0 has the higher Macro-F1. Selecting that party gives 0.892057 for this case. Minimizing selection log-loss yields weights of 1 for party 0 and 0 for party 1, giving the same prediction here.
 
 The joint run writes `fusion.json` beside `split.json`. Each rule records the class order, participating model IDs and weights. The best-party rule also records every selection Macro-F1 and breaks exact ties by the smallest party ID. The learned rule records solver convergence and log-loss for the learned and equal weights. The run uses selection labels for these decisions and leaves the test cases for final evaluation.
+
+## Predict from raw party blocks
+
+Set `attempt` to the completed directory printed by the party-search run. For the Seed 42 example, the following blocks describe one new case. The model applies the saved scaling locally and combines the probabilities in the declared class order.
+
+```python
+import pandas as pd
+from project_v.replay import load_fusion_model
+
+blocks = {
+    0: pd.DataFrame({"signal": [11]}, index=["new-001"]),
+    1: pd.DataFrame({"noise": [0]}, index=["new-001"]),
+}
+for rule in ("best_party", "equal_weights", "learned_weights"):
+    model = load_fusion_model(attempt, rule)
+    print(model.predict(blocks))
+```
+
+All three rules predict `positive`. In order, its probabilities are 0.892057, 0.635183 and 0.892057. For `best_party` in this example, passing only `{0: blocks[0]}` suffices. For other partitions, read the feature names from each active party's `fit.json`. Supply the same unique sample IDs to all active parties. Row and feature-column order can differ.

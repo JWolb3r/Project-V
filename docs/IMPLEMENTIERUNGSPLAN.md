@@ -1,6 +1,6 @@
 # Implementierungsplan für den Python-Benchmark
 
-Stand 28.11.2026 · Schritt 5, Aufgabe 12 · Arbeitsplan für Teil 1 bis 3
+Stand 28.11.2026 – Etappe 4, Aufgaben 14 und 15 – Arbeitsplan für Teil 1 bis 3
 
 ## Technischer Entwicklungsplan
 
@@ -12,7 +12,9 @@ Stand 28.11.2026 · Schritt 5, Aufgabe 12 · Arbeitsplan für Teil 1 bis 3
 
 **Aufgabe 12, technisch geprüft am 28.11.2026.** Die drei Fusionsregeln verwenden dieselben Selektionsscores der lokalen Modelle. Im synthetischen Lauf mit Seed 42 erreichte Partei 0 auf den 16 Selektionsfällen ein Macro-F1 von 0,866667 und Partei 1 von 0,792208. Der SLSQP-Solver wählte die Gewichte 1 und 0. Der Log-Loss auf dem Selektionsanteil betrug 0,253993 gegenüber 0,315376 bei Gleichgewichtung. Die Regeln, Modellreferenzen und Solverdaten stehen in `fusion.json`. Die [Abnahmetests](../tests/test_fusion.py) prüfen die Handrechnung aus Abschnitt 3, ein bekanntes inneres Gewichtsoptimum, Gleichstände und die Ausrichtung nach Sample-ID und Klassenname.
 
-**Nächster Schritt.** In Aufgabe 13 die Fusionsregeln und referenzierten Teilmodelle laden und die Vorhersage aus neuen Merkmalsblöcken reproduzieren. Für die Abnahme von Aufgabe 07 bleibt das externe Übergabeformat mit Teil 1 und 2 abzustimmen. Für den wissenschaftlichen Piloten sind der Wisconsin-Snapshot und die auf das vertikale Backend abgestimmte LR-Kandidatenliste offen.
+**Aufgabe 13, technisch geprüft am 28.11.2026.** Der [Ladeadapter](../src/project_v/replay.py) lädt die für eine Regel benötigten lokalen Pipelines anhand ihrer Modell-IDs und Prüfsummen. Jede Pipeline skaliert ihren Rohdatenblock mit den gespeicherten Fitparametern. Die Fusion ordnet die Scores nach Sample-ID und Klassennamen zu. Der [Replay-Test](../tests/test_party_search.py) vergleicht alle drei Arme mit den gespeicherten Selektionsscores und prüft die Gewinnerinferenz auch bei unlesbarem Modell der anderen Partei.
+
+**Nächster Schritt.** In Aufgabe 14 das SSHE-LR-Backend und die Paarung mit der zentralen LR prüfen. Für die Abnahme von Aufgabe 07 bleibt das externe Übergabeformat mit Teil 1 und 2 abzustimmen. Für den wissenschaftlichen Piloten sind der Wisconsin-Snapshot und die auf das vertikale Backend abgestimmte LR-Kandidatenliste offen.
 
 **Einstieg für die Implementierung (28.11.2026).** Im Repository liegen die Fachunterlagen und dieser Plan. Das Python-Paket wird neu angelegt. Die folgenden acht Entwicklungsschritte bauen aufeinander auf. Ihr erstes ausführbares Ergebnis ist eine zentrale logistische Regression über den späteren regulären Programmeinstieg. Danach kommen vertikale Merkmalsblöcke, lokale Modelle, HPO, Fusion, VFL und die Verteilung der Läufe hinzu. Abschnitt 8 liefert die fachlichen Abnahmekriterien. Die unten vorgeschlagenen Modulnamen, Datenformate und Bibliotheken sind technische Entwurfsentscheidungen.
 
@@ -238,11 +240,11 @@ Bei gemeinsam genutzten Artefakten sowohl die tatsächlich aufgewandte Gesamtrec
 | 5 – Tower-Pilot | Fünf gepaarte Wiederholungen mit Transfer und eigener HPO, Export, Resume, Sammlung und Kostenbericht. | Einen Lauf unterbrechen und neu starten, einen doppelt einsammeln, einen absichtlich auslassen. Bericht erkennt alle drei Fälle. Ergebnisse bleiben bis zur einzelnen Prognose nachvollziehbar. |
 | 6 – Hauptstudie | Gemeinsam Datensätze, Partitionen, HPO- und Rechenbudget freigeben. Weitere Familien einzeln anbinden, dann Parteienzahlen und Protokolle erweitern. | Pro neuem Adapter zentrale Paarung und Beispieltest, Mehrklassenfähigkeit, Labelrollen, Modell-Replay und Kostenmessung nachweisen. Vor dem Vollstart Laufzahl und Ressourcenbedarf aus Pilotwerten schätzen. |
 
-**Nächste Schritte:** Den zentralen Durchstich um Merkmalsblöcke und die labelhalterlokale Referenz gemäß technischem Schritt 4 erweitern. Dazu das Übergabeformat aus Abschnitt 2 abstimmen. Für den wissenschaftlichen Piloten das LR-Profil aus Abschnitt 4 konkretisieren.
+**Nächste Schritte.** Den manifestgesteuerten Klartextlauf und das Replay aus Aufgabe 15 ergänzen. Für den wissenschaftlichen Piloten bleiben die Vereinbarungen aus Aufgaben 01 und 02 offen.
 
 ## 8. Arbeitsliste für die Umsetzung
 
-Stand 28.11.2026. Aufgaben 03 und 06 sind für den Entwicklungsdatensatz abgenommen. Aus 04, 05, 08 und 09 sind die für einen zentralen synthetischen Lauf benötigten Teile umgesetzt. Die vollständigen Abnahmen dieser Aufgaben bleiben offen. Die sechs Etappen entsprechen der Übersicht in Abschnitt 7. Für technische Prüfungen zunächst kleine künstliche Daten verwenden, damit die Testdaten der Studie bis zur eigentlichen Auswertung zurückgehalten werden können.
+Stand 28.11.2026. Aufgaben 03, 06 und 09 bis 13 sind für die Entwicklungsdaten abgenommen. Die folgende Arbeitsliste führt die offenen Abnahmen je Aufgabe auf. Der jüngste Teilstand zu Aufgaben 14 und 15 steht am Ende der Liste.
 
 ### Etappe 1 · Vom Datenkatalog zum auswählbaren Auftrag
 
@@ -264,7 +266,7 @@ Stand 28.11.2026. Aufgaben 03 und 06 sind für den Entwicklungsdatensatz abgenom
 
 - [x] **11 · Lokale Modelle und Scores erzeugen.** Für jeden Kandidaten je Partei mit den freigegebenen Trainingslabels fitten. Die gemeinsame Familienkonfiguration wie in Abschnitt 4 über die inneren Folds wählen. Anschließend pro Partei genau einen finalen Fit für diese Konfiguration ausführen. Selektionsscores mit Sample-ID, Partei, Modell-ID und benannten Klassen speichern. **Prüfung:** Jede Selektions-ID hat je Partei genau einen vollständigen Wahrscheinlichkeitsvektor. Der Fit jedes Modells lässt sich auf seinen eigenen Merkmalsblock zurückführen.
 - [x] **12 · Auswahl, Mittelung und Gewichtung implementieren.** Zuerst die beste Partei nach Selektions-Macro-F1 auswählen, anschließend Gleichgewichtung, dann die Optimierung der Gewichte ergänzen. Dieselben Scoretabellen aus Schritt 11 verwenden. Gewinner bzw. Gewichte zusammen mit den Modell-IDs speichern. **Prüfung:** Mit den vorgegebenen Scores und Gewichten aus Abschnitt 3 ergeben sich 0,30, 0,55 und 0,425 für „bösartig“. Den Gewichtsoptimierer zusätzlich auf einem künstlichen Selektionssatz prüfen. Seine Gewichte müssen zulässig sein und sein Log-Loss darf den einer zulässigen Gleichgewichtung nur innerhalb der numerischen Toleranz überschreiten.
-- [ ] **13 · Fusionsmodelle für neue Fälle laden.** Zu jedem Fusionsarm das Bündel laden und neue, ausgerichtete Rohdaten über die gespeicherten Transformationen und Teilmodelle bis zur Klassenentscheidung führen. **Prüfung:** Alle drei Arme referenzieren dieselben trainierten Teilmodelle. Bei „beste Partei“ genügt zur Inferenz der Gewinnerblock. Eine absichtlich geänderte Klassenspaltenreihenfolge wird korrekt zugeordnet oder ausdrücklich zurückgewiesen. Die optionale Modellreduktion erhält erst bei Aktivierung einen eigenen Arm.
+- [x] **13 · Fusionsmodelle für neue Fälle laden.** Zu jedem Fusionsarm das Bündel laden und neue, ausgerichtete Rohdaten über die gespeicherten Transformationen und Teilmodelle bis zur Klassenentscheidung führen. **Prüfung:** Alle drei Arme referenzieren dieselben trainierten Teilmodelle. Bei „beste Partei“ genügt zur Inferenz der Gewinnerblock. Eine absichtlich geänderte Klassenspaltenreihenfolge wird korrekt zugeordnet oder ausdrücklich zurückgewiesen. Die optionale Modellreduktion erhält erst bei Aktivierung einen eigenen Arm.
 
 ### Etappe 4 · Erster Vergleich mit gemeinsam trainierter vertikaler LR
 
@@ -284,6 +286,16 @@ Stand 28.11.2026. Aufgaben 03 und 06 sind für den Entwicklungsdatensatz abgenom
 - [ ] **21 · Umfang aus Pilotwerten ableiten.** Mit Teil 1 die nächsten Datensätze und mit Teil 2 die reduzierte Methodenliste auswählen. Anhand gemessener Fit-, Such- und Inferenzzeiten sowie Modellgrößen Laufzeit und Speicherbedarf schätzen. **Ergebnis:** Ein versioniertes Hauptstudienprofil mit aktivierten Kombinationen, fünf oder mehr expliziten Wiederholungen gemäß vereinbartem Budget und Begründungen für zurückgestellte Kombinationen.
 - [ ] **22 · Jeweils eine Erweiterung abnehmen.** Einen neuen Datensatz über Schritte 05–07 prüfen, eine neue Partitionsstrategie über Schritt 07, eine neue Modellfamilie über Schritte 09–16 mit ihrem Beispiel und ihrer Paarung aus Abschnitt 3. Für weitere Trainingsprotokolle derselben Familie die bestehende zentrale Referenz auf Passung prüfen. **Prüfung:** Pro Erweiterung besteht zuerst ein kleiner vollständiger Lauf einschließlich Modell-Replay. Für kNN Fit/Index und Anfragezeit separat ausweisen, für Naive Bayes den tatsächlich ausgeschöpften Suchraum dokumentieren.
 - [ ] **23 · Hauptstudie ausführen und abschließen.** Aus dem freigegebenen Profil das Manifest erzeugen, Aufträge verteilen und nach Schritten 17–20 einsammeln. Bei späteren Änderungen ein neues Profil und Manifest anlegen und die betreffenden Vergleiche kennzeichnen. **Abschluss:** Der Bericht weist pro Forschungsfrage die Zahl vollständiger Paare, Qualitätsdifferenzen, Kosten und Grenzen der Vergleichbarkeit aus. Er verweist auf die ausführbare Umgebung, die Laufmanifeste und die gespeicherten Modellbündel.
+
+### Abnahmestand Etappe 4 am 28.11.2026
+
+**Aufgabe 14 – Backend offen.** Prüfkandidat ist FATE 2.0.0, SSHE-LR mit A als Guest und Labelhalter sowie B als Host. Die offizielle Anleitung beschreibt einen lokalen Zweiprozesslauf, die Installation über `pyfate` und die Modellausgabe über `get_model()`. Das Projekt führt die Apache-2.0-Lizenz. Belegstand: Dokumentation und Lizenzangabe eingesehen. In der Projekt-venv scheitert bereits der Import des dokumentierten Multiprozess-Launchers mit `ModuleNotFoundError: No module named 'fate'`. Es liegen weder ein geschützter Fit noch ein Replay oder Transportmesswerte vor. [Launcher-Anleitung](https://fate.readthedocs.io/en/latest/2.0/fate/ml/run_launchers/) · [Rollen und Fähigkeiten](https://fate.readthedocs.io/en/latest/2.0/fate/components/logistic_regression/) · [Projekt und Lizenz](https://github.com/FederatedAI/FATE)
+
+Die zentrale Entwicklungsreferenz standardisiert die Fitdaten und nutzt L-BFGS, L2-Regularisierung mit Parameter C und einen trainierbaren Intercept. Für eine Paarung mit FATE sind die Skalierung der Verlustfunktion, die Regularisierung einschließlich ihrer Umrechnung aus C, der Intercept, die Sigmoid-Auswertung und die Vorhersage nach Laden beider Modellteile versionsbezogen zu prüfen. Der geschützte Arm bleibt bis dahin offen.
+
+**Aufgabe 15 – Kontrollrechnung umgesetzt.** `python -m project_v.trainers.plaintext_lr` führt das Mailbeispiel aus Abschnitt 4.1 zentral und mit zwei ausgerichteten Merkmalsblöcken aus. A trägt 0,4 und B 0,3 zum Score bei. Aus der gemeinsamen Wahrscheinlichkeit und As Label 1 ergibt sich der Fehlerterm −0,331812. Jeder Block benötigt ihn für den Gradienten seiner eigenen Gewichte. Nach einem Schritt steigt die Spam-Wahrscheinlichkeit von 0,668188 auf 0,703893. Der Test vergleicht die Zwischenwerte bis auf 1e−12 und kontrolliert den Batchgradienten zusätzlich durch numerisches Ableiten des Log-Loss. Das Beispiel hält den Bias bei null und verwendet keine Regularisierung. Die Berechnung erfolgt in einem Prozess, Kommunikationsmessung nicht verfügbar.
+
+**Nächster Implementierungsschritt.** Den Klartextadapter mit ID-Ausrichtung, festgelegter zentraler Kontrollkonfiguration, Modellpersistenz und Replay in den manifestgesteuerten Lauf integrieren. Die HPO-Paarung aus Aufgabe 16 setzt übereinstimmende Modellparameter voraus.
 
 ## Quellen und Belegstand
 
