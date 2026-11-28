@@ -15,6 +15,7 @@ from threadpoolctl import threadpool_info
 from .artifacts import cached_local_model, digest, file_hash, publish_local_model, write_json
 from .datasets import load_dataset
 from .evaluation import evaluate, validate_probabilities
+from .fusion import fit_fusion
 from .planning import environment
 from .partitions import prepare_partition
 from .registry import adapter_for
@@ -86,6 +87,7 @@ def save_selection_scores(adapter, model, features, classes, party, fit_id, path
     table.insert(0, "model_id", fit_id)
     table.insert(0, "party", party)
     table.to_csv(path, index_label="sample_id")
+    return scores
 
 
 def execute(run_id, run, identity, data_root, output):
@@ -144,11 +146,23 @@ def execute(run_id, run, identity, data_root, output):
     if joint:
         with phase(directory, run_id, "selection_scores"):
             features = feature_rows(dataset, parts["selection"])
+            party_scores = {}
             for party, (model, fit_id, relative) in party_models.items():
                 filename = (relative / "scores.csv").as_posix()
-                save_selection_scores(adapter, model, features.loc[:, mapping.party_columns(party)],
-                                      run.dataset.classes, party, fit_id, directory / filename)
+                party_scores[party] = save_selection_scores(
+                    adapter, model, features.loc[:, mapping.party_columns(party)],
+                    run.dataset.classes, party, fit_id, directory / filename,
+                )
                 filenames.append(filename)
+        with phase(directory, run_id, "fusion"):
+            model_ids = {party: fit_id for party, (_, fit_id, _) in party_models.items()}
+            labels = labels_for(dataset, parts["selection"])
+            states = fit_fusion(party_scores, model_ids, labels, run.dataset.classes)
+            write_json(directory / "fusion.json", {
+                "version": 1, "run_id": run_id, "selection_ids_sha256": digest(parts["selection"]),
+                "rules": {state["rule"]: state for state in states},
+            })
+            filenames.append("fusion.json")
     else:
         with phase(directory, run_id, "inference"):
             features = feature_rows(dataset, parts["test"])

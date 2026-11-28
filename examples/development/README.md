@@ -74,10 +74,12 @@ Use the PowerShell loop above with `$out = "outputs/step5"` and the profile path
 
 For each candidate, `candidates.json` records the fold numbers (zero-based indices into `split.json`), ID digests, input columns, durations, scores and model-fit errors. The first candidate with the highest unrounded mean Macro-F1 across all folds wins. A failed fold excludes that candidate. If every candidate fails, the attempt retains the table and records a failed search. On success, `winner.json` identifies the chosen parameters and source run. The final model uses all 48 outer fit rows and is evaluated on the 16 test rows.
 
-## Prepare local models for late fusion
+## Fit local models and select late fusion weights
 
 Use the same loop with `$out = "outputs/party-search"` and [party-search.toml](party-search.toml). With an ordered C list, `party_local` plans one shared search per partition and repeat. An explicitly requested `label_holder_local` still runs its own search. Each candidate uses the same inner folds for all parties. Within each fold, average the parties' individual Macro-F1 values, then average those fold means. A failed fit at any party excludes the candidate.
 
 Each party trains its final pipeline on its own columns with the shared winner and the 48 outer fit labels. Under `parties/<party>/`, `model.joblib` contains that pipeline, `fit.json` identifies the model and its inputs, and `scores.csv` gives the named class probabilities in split selection order. Join the tables by the string `sample_id`. Their `model_id` values refer to the respective `fit_id` in the fit records.
 
-For example, party 0 holds the labels and sees `signal = 11` for selection ID `0004`. Its model assigns probability 0.892057 to the positive class. Party 1 sees `noise = 0` for that same ID. Its model, trained with released fit labels, assigns probability 0.378309. These two predictions will serve as inputs to the fusion rules in task 12.
+For example, party 0 holds the labels and sees `signal = 11` for selection ID `0004`. Its model assigns probability 0.892057 to the positive class. Party 1 sees `noise = 0` for that same ID. Its model, trained with released fit labels, assigns probability 0.378309. Equal weighting averages these probabilities to 0.635183. On the 16 selection cases, party 0 has the higher Macro-F1. Selecting that party gives 0.892057 for this case. Minimizing selection log-loss yields weights of 1 for party 0 and 0 for party 1, giving the same prediction here.
+
+The joint run writes `fusion.json` beside `split.json`. Each rule records the class order, participating model IDs and weights. The best-party rule also records every selection Macro-F1 and breaks exact ties by the smallest party ID. The learned rule records solver convergence and log-loss for the learned and equal weights. The run uses selection labels for these decisions and leaves the test cases for final evaluation.

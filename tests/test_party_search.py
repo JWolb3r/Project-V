@@ -7,12 +7,13 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from project_v.artifacts import file_hash, read_json
+from project_v.artifacts import digest, file_hash, read_json
 from project_v.config import load_profile
 from project_v.datasets import load_dataset
 from project_v.planning import read_manifest, write_manifest
 from project_v.runner import execute
 from project_v.trainers import sklearn as adapter
+from project_v.views import labels_for
 
 
 DATA = Path(__file__).resolve().parents[1] / "examples" / "development"
@@ -33,9 +34,10 @@ class PartySearch(unittest.TestCase):
 
     def test_shared_winner_fit_scope_and_selection_replay(self):
         with patch.object(adapter, "fit_local_model", wraps=adapter.fit_local_model) as fits, \
-             patch("project_v.runner.labels_for", side_effect=AssertionError("Unexpected label access")):
+             patch("project_v.runner.labels_for", wraps=labels_for) as accessed_labels:
             attempt = self.execute_run()
         parts = read_json(attempt / "split.json")["parts"]
+        self.assertEqual([call.args[1] for call in accessed_labels.call_args_list], [parts["selection"]])
         rows = read_json(attempt / "candidates.json")["candidates"]
         owners = read_json(attempt / "partition.json")["owners"]
         expected = [(party, row["C"], fold["fit"])
@@ -77,6 +79,18 @@ class PartySearch(unittest.TestCase):
             score_columns = ["score_" + c for c in self.spec.dataset.classes]
             self.assertEqual(saved.columns.tolist(), ["sample_id", "party", "model_id", *score_columns])
             np.testing.assert_allclose(saved[score_columns], replay, rtol=0, atol=1e-12)
+
+        self.assertEqual(checksums["fusion.json"], file_hash(attempt / "fusion.json"))
+        fusion = read_json(attempt / "fusion.json")
+        self.assertEqual(fusion["selection_ids_sha256"], digest(parts["selection"]))
+        self.assertEqual(fusion["run_id"], self.run_id)
+        for rule in ("best_party", "equal_weights", "learned_weights"):
+            state = fusion["rules"][rule]
+            self.assertEqual(state["classes"], list(self.spec.dataset.classes))
+            self.assertEqual(len(state["members"]), 1 if rule == "best_party" else 2)
+            for member in state["members"]:
+                fit = read_json(attempt / "parties" / str(member["party"]) / "fit.json")
+                self.assertEqual(member["model_id"], fit["fit_id"])
 
     def test_failure_of_one_party_excludes_candidate(self):
         original = adapter.fit_local_model
