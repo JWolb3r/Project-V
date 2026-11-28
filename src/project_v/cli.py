@@ -5,7 +5,7 @@ from importlib.metadata import PackageNotFoundError
 from pathlib import Path
 
 from .config import load_profile
-from .planning import read_manifest, write_manifest
+from .planning import read_manifest, shard_ids, write_manifest
 
 
 def main(argv=None):
@@ -24,10 +24,16 @@ def main(argv=None):
     listing.add_argument("--repeat", type=int)
     run = commands.add_parser("run", help="Execute one planned training run")
     run.add_argument("--manifest", type=Path, required=True)
-    run.add_argument("--run-id", required=True)
+    targets = run.add_mutually_exclusive_group(required=True)
+    targets.add_argument("--run-id")
+    targets.add_argument("--shard", help="Execute shard i/N of the sorted manifest IDs")
     run.add_argument("--data-root", type=Path, required=True)
     run.add_argument("--output", type=Path, required=True)
     run.add_argument("--resume", action="store_true", help="Reuse a verified attempt or start a new one")
+    collection = commands.add_parser("collect", help="Verify and reconcile results from tower directories")
+    collection.add_argument("--manifest", type=Path, required=True)
+    collection.add_argument("--inputs", type=Path, nargs="+", required=True)
+    collection.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "plan":
@@ -47,6 +53,18 @@ def main(argv=None):
                           f"\trepeat={spec.repeat}\tC={spec.trainer.C}\tmax_iter={spec.trainer.max_iter}"
                           + (f"\tparty={party if party is not None else 'all'}\tunit={unit}"
                              if unit is not None else ""))
+        elif args.command == "collect":
+            from .collect import collect
+            report = collect(runs, identity, args.manifest, args.inputs, args.out)
+            for status in ("complete", "missing", "conflict"):
+                print(f"{status}: {sum(row['status'] == status for row in report['runs'])}")
+            print(f"damaged attempts: {sum(a['status'] == 'damaged' for a in report['attempts'])}")
+            print(args.out / "collection.json")
+        elif args.shard is not None:
+            from .runner import execute
+            for key in shard_ids(runs, args.shard):
+                print(execute(key, runs[key], identity, args.data_root, args.output,
+                              resume=args.resume, ensure_dependencies=True))
         else:
             if args.run_id not in runs:
                 raise ValueError(f"Unknown run ID {args.run_id}")

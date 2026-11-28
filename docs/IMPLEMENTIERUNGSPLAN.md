@@ -1,6 +1,6 @@
 # Implementierungsplan für den Python-Benchmark
 
-Stand 28.11.2026 – Etappe 5, Aufgabe 17 – Arbeitsplan für Teil 1 bis 3
+Stand 28.11.2026 – Etappe 5, Aufgabe 18 – Arbeitsplan für Teil 1 bis 3
 
 ## Technischer Entwicklungsplan
 
@@ -240,11 +240,11 @@ Bei gemeinsam genutzten Artefakten sowohl die tatsächlich aufgewandte Gesamtrec
 | 5 – Tower-Pilot | Fünf gepaarte Wiederholungen mit Transfer und eigener HPO, Export, Resume, Sammlung und Kostenbericht. | Einen Lauf unterbrechen und neu starten, einen doppelt einsammeln, einen absichtlich auslassen. Bericht erkennt alle drei Fälle. Ergebnisse bleiben bis zur einzelnen Prognose nachvollziehbar. |
 | 6 – Hauptstudie | Gemeinsam Datensätze, Partitionen, HPO- und Rechenbudget freigeben. Weitere Familien einzeln anbinden, dann Parteienzahlen und Protokolle erweitern. | Pro neuem Adapter zentrale Paarung und Beispieltest, Mehrklassenfähigkeit, Labelrollen, Modell-Replay und Kostenmessung nachweisen. Vor dem Vollstart Laufzahl und Ressourcenbedarf aus Pilotwerten schätzen. |
 
-**Nächste Schritte.** Das Aufteilen und Einsammeln aus Aufgabe 18 implementieren und prüfen. Für den wissenschaftlichen Piloten bleiben die Vereinbarungen aus Aufgaben 01 und 02 offen.
+**Nächste Schritte.** Vor Aufgabe 19 die Pilotfreigaben und die Ausführungsumgebung klären. Für den wissenschaftlichen Piloten bleiben die Vereinbarungen aus Aufgaben 01 und 02 offen.
 
 ## 8. Arbeitsliste für die Umsetzung
 
-Stand 28.11.2026. Aufgaben 03, 06, 09 bis 13 und 15 bis 17 sind für die Entwicklungsdaten abgenommen. Die folgende Arbeitsliste führt die offenen Abnahmen je Aufgabe auf. Der jüngste Teilstand zu Aufgaben 14 bis 16 steht am Ende der Liste.
+Stand 28.11.2026. Aufgaben 03, 06, 09 bis 13 und 15 bis 18 sind für die Entwicklungsdaten abgenommen. Die folgende Arbeitsliste führt die offenen Abnahmen je Aufgabe auf. Der jüngste Teilstand zu Aufgaben 14 bis 16 steht am Ende der Liste.
 
 ### Etappe 1 · Vom Datenkatalog zum auswählbaren Auftrag
 
@@ -277,7 +277,7 @@ Stand 28.11.2026. Aufgaben 03, 06, 09 bis 13 und 15 bis 17 sind für die Entwick
 ### Etappe 5 · Unterbrechbarer Tower-Pilot und Auswertung
 
 - [x] **17 · Einzelstart und Wiederanlauf prüfen.** Den seit technischem Schritt 3 vorhandenen Einzelstart um `--resume` erweitern. Referenzierte Eingaben laden oder reproduzierbar erzeugen. Pflichtdateien und Prüfsummen vor dem Abschluss kontrollieren. **Prüfung:** Einen künstlichen Lauf während des Schreibens abbrechen. `--resume` erzeugt einen neuen Versuch mit vollständigem Modellbündel. Ein weiterer Aufruf erkennt den vollständigen Lauf und überspringt ihn.
-- [ ] **18 · Aufteilen und Einsammeln erproben.** Ein Testmanifest in zwei Shards teilen und in getrennten Ausgabeverzeichnissen abarbeiten. Mit `collect` die Ergebnisse gegen die erwarteten IDs prüfen. Einen Lauf doppelt liefern, einen auslassen und bei einer Kopie ein Artefakt beschädigen. **Prüfung:** Das Duplikat zählt einmal, die fehlende ID wird benannt und die beschädigte Kopie ist erkennbar. Nach Nachlieferung stimmt die Menge gültiger IDs mit dem Manifest überein. Die Shard-Zielmengen sind disjunkt und ergeben zusammen genau die geplanten Ziel-IDs.
+- [x] **18 · Aufteilen und Einsammeln erproben.** Ein Testmanifest in zwei Shards teilen und in getrennten Ausgabeverzeichnissen abarbeiten. Mit `collect` die Ergebnisse gegen die erwarteten IDs prüfen. Einen Lauf doppelt liefern, einen auslassen und bei einer Kopie ein Artefakt beschädigen. **Prüfung:** Das Duplikat zählt einmal, die fehlende ID wird benannt und die beschädigte Kopie ist erkennbar. Nach Nachlieferung stimmt die Menge gültiger IDs mit dem Manifest überein. Die Shard-Zielmengen sind disjunkt und ergeben zusammen genau die geplanten Ziel-IDs.
 - [ ] **19 · Pilot einfrieren und ausführen.** Auf den vorgesehenen Towern Datenhash, Umgebung, Threadzahl und verfügbaren Speicher erfassen. Profil, Bewertungsregeln und Manifest fixieren. Alle aktivierten Arme für die fünf Seeds abarbeiten. Je abgeschlossenem Modell die Testvorhersagen erzeugen und erst in der Auswertung über die Sample-ID mit den Testlabels verbinden. **Prüfung:** Zu jeder geplanten Kombination liegt ein überprüftes Bündel oder ein begründeter Status vor. Jeder ausgewertete Vergleich nutzt identische Test-IDs auf beiden Seiten.
 - [ ] **20 · Pilotbericht nachrechnen.** Aus den gespeicherten Einzelvorhersagen Macro-F1, Accuracy und Klassenmetriken neu berechnen. Je Seed die Differenz zur passenden Referenz bilden, danach vollständige Paare zusammenfassen. Kosten nach Phase und Hardware ausweisen. **Prüfung:** Eine Tabellenzeile lässt sich vom Bericht über Lauf-ID, Split und Modell bis zu einer einzelnen Prognose zurückverfolgen. Fehlende Paare und technische Wiederholungsversuche sind im Nenner korrekt berücksichtigt. Zusätzlich für einen Seed beide vertikalen Prognosetabellen nach Test-ID ausrichten, beide Macro-F1-Werte nachrechnen und deren vorzeichenbehaftete Differenz mit dem HPO-Vergleich in Abschnitt 4 abgleichen. Den Bericht auch mit künstlichen Prognosen für Δ = 0 und Δ < 0 prüfen.
 
@@ -303,7 +303,9 @@ Die zentrale Entwicklungsreferenz standardisiert die Fitdaten und nutzt L-BFGS, 
 
 **Aufgabe 17 – Einzelstart mit Wiederanlauf.** `run --resume` sucht einen abgeschlossenen Versuch zur manifestierten Lauf-ID und prüft den armabhängigen Pflichtumfang, die SHA-256-Prüfsummen und die Laufmetadaten. Bei Transfer und vertikaler HPO prüft der Runner auch den referenzierten zentralen Versuch. Fehlt ein gültiger Versuch, beginnt er einen neuen mit derselben fachlichen Lauf-ID. Einen benötigten zentralen Referenzlauf kann er dabei aus der Konfiguration reproduzieren. Unterbrochene Versuche und deren Logs bleiben erhalten. Die Abnahme beendet einen separaten Prozess beim Schreiben des Modells, lädt das neu erzeugte Modell und wiederholt den Aufruf. Weitere Prüffälle decken eine verkürzte Prüfsummenliste sowie einen beschädigten zentralen Gewinner ab.
 
-**Nächster Implementierungsschritt.** In Aufgabe 18 das Manifest auf disjunkte Shards aufteilen und die Ergebnisse aus getrennten Ausgabeverzeichnissen einsammeln. Fehlende Läufe, Duplikate und beschädigte Kopien beim Abgleich mit dem Manifest ausweisen.
+**Aufgabe 18 – Shards und Sammlung auf Entwicklungsdaten.** Der Laufbefehl verteilt die sortierten Manifest-IDs im Rundlauf auf Shards mit Nummern von 1 bis N. Jeder Shard kann zentrale Voraussetzungen lokal erzeugen. `collect` schreibt in `collection.json` eine Zeile je erwarteter Lauf-ID, ein Verzeichnis aller gefundenen Versuche und die Phasenkosten verifizierter Versuche. Für identische Resultate weist der Bericht die Zahl zusätzlicher Kopien aus. Fehlt ein gültiges Ergebnis, erhält die Lauf-ID den Status `missing`. Bei widersprüchlichen fachlichen Resultaten erhält sie den Status `conflict`. Die Abnahme verwendet getrennte lokale Ausgabewurzeln und prüft Nachlieferung, Duplikate, Prüfsummenfehler und widersprüchliche Prognosen.
+
+**Nächster Schritt.** Vor Aufgabe 19 den Wisconsin-Datenstand, das Pilotprofil und die Towerumgebung mit den Projektbeteiligten bestätigen (Aufgaben 01 und 02). Der Entwicklungsversuch verwendet synthetische Daten.
 
 ## Quellen und Belegstand
 

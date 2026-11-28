@@ -95,3 +95,13 @@ def read_manifest(path):
             raise ValueError(f"Invalid partition or run digest: {key}")
         runs[key], = matches
     return runs, identity
+
+
+def shard_ids(runs, shard):
+    try:
+        number, count = (int(part) for part in shard.split("/"))
+    except ValueError as exc:
+        raise ValueError("Expected shard i/N, numbered from 1 to N") from exc
+    if not 1 <= number <= count:
+        raise ValueError("Expected shard i/N with 1 <= i <= N")
+    return sorted(runs)[number - 1::count]

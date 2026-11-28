@@ -146,3 +146,20 @@ Each vertical attempt records its effective parameters and central winner in `pa
 ## Resume a single run
 
 Add `--resume` to the same `run` command to reuse an attempt after its required files, checksums and run metadata pass verification. The command prints the selected attempt directory. After an interruption or a failed integrity check, it creates a fresh attempt for the same run ID and preserves the previous files. For a paired vertical run, resume also verifies the referenced central attempt and can reproduce a missing central selection in the same output directory. Running without `--resume` still creates a new attempt.
+
+## Run two shards and collect the results
+
+Use the same frozen manifest and dataset on both towers. The following development run uses two local output directories.
+
+```powershell
+$base = "outputs/shard-check"
+$m = "$base/manifest.json"
+python -m project_v plan --profile examples/development/vertical-search.toml --out $m
+python -m project_v run --manifest $m --shard 1/2 --resume --data-root examples/development --output "$base/tower-1"
+python -m project_v run --manifest $m --shard 2/2 --resume --data-root examples/development --output "$base/tower-2"
+python -m project_v collect --manifest $m --inputs "$base/tower-1" "$base/tower-2" --out "$base/report"
+```
+
+Shard numbers start at one. Targets are assigned round-robin in sorted run-ID order. Each tower can produce the central reference needed by its own vertical targets. Keep each complete output directory together so the collector can verify those references.
+
+Read `report/collection.json` for one record per planned run, the path and integrity status of each attempt, and phase costs of verified attempts. Copies of the same attempt count once in the costs. Different attempts retain separate timings. Conflicting scientific results have no representative. If another tower delivers results later, run the same collection command again to refresh the report. The report references the input directories.
