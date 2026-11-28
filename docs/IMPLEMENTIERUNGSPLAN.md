@@ -305,6 +305,8 @@ Die zentrale Entwicklungsreferenz standardisiert die Fitdaten und nutzt L-BFGS, 
 
 **Aufgabe 18 – Shards und Sammlung auf Entwicklungsdaten.** Der Laufbefehl verteilt die sortierten Manifest-IDs im Rundlauf auf Shards mit Nummern von 1 bis N. Jeder Shard kann zentrale Voraussetzungen lokal erzeugen. `collect` schreibt in `collection.json` eine Zeile je erwarteter Lauf-ID, ein Verzeichnis aller gefundenen Versuche und die Phasenkosten verifizierter Versuche. Für identische Resultate weist der Bericht die Zahl zusätzlicher Kopien aus. Fehlt ein gültiges Ergebnis, erhält die Lauf-ID den Status `missing`. Bei widersprüchlichen fachlichen Resultaten erhält sie den Status `conflict`. Die Abnahme verwendet getrennte lokale Ausgabewurzeln und prüft Nachlieferung, Duplikate, Prüfsummenfehler und widersprüchliche Prognosen.
 
+**Aufgabe 19 – Vorbereitung der Hardwaremessung (28.11.2026).** Jeder neu gestartete Versuch erfasst in `run.json` mit `host_memory_at_start` den gesamten und den beim Start verfügbaren physischen Hostspeicher in Byte sowie die Messquelle. Auf Windows stammt der Wert aus `GlobalMemoryStatusEx`, auf Linux aus `/proc/meminfo`. Bei fehlender Messmöglichkeit werden Nullwerte und ein Grund gespeichert. Ein synthetischer Einzelstart hat die Windows-Erfassung geprüft. Die Messung beschreibt den Host zum Startzeitpunkt. Der Speicherverbrauch des Trainings erfordert eine eigene Messung.
+
 **Nächster Schritt.** Vor Aufgabe 19 den Wisconsin-Datenstand, das Pilotprofil und die Towerumgebung mit den Projektbeteiligten bestätigen (Aufgaben 01 und 02). Der Entwicklungsversuch verwendet synthetische Daten.
 
 ## Quellen und Belegstand

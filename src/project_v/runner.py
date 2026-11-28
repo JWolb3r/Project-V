@@ -17,6 +17,7 @@ from .completion import central_reference, find_attempt, publish_completion
 from .datasets import load_dataset
 from .evaluation import evaluate, validate_probabilities
 from .fusion import fit_fusion
+from .hardware import host_memory
 from .planning import environment, run_id as planned_id
 from .transfer import load_central_selection
 from .partitions import prepare_partition
@@ -112,6 +113,7 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
         "run_id": run_id, "attempt_id": directory.name, "spec": asdict(run),
         "seeds": seeds, "environment": identity, "git_commit": git_commit(),
         "host": socket.gethostname(), "platform": platform.platform(), "cpu": platform.processor(),
+        "host_memory_at_start": host_memory(),
         "logical_cpus": os.cpu_count(), "threadpools": threadpool_info(),
         "protocol": "vertical_lr_plaintext" if vertical else None, "communication": "not_measured_local_simulation" if local else "not_applicable_central",
     })
