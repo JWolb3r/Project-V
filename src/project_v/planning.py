@@ -5,8 +5,8 @@ from pathlib import Path
 
 from .artifacts import digest, read_json, write_json
 from .config import check_keys, parse_profile
-from .registry import PAIRED_ARMS, VERTICAL_ARMS
-from .specs import PartitionSpec, RunSpec, party_trainer
+from .registry import PAIRED_ARMS, SECUREBOOST_ARM, VERTICAL_ARMS
+from .specs import PartitionSpec, RunSpec, party_trainer, uses_search
 
 
 def environment():
@@ -21,6 +21,10 @@ def environment():
         installed["xgboost"] = version("xgboost")
     except PackageNotFoundError:
         pass
+    from .trainers.secureboost import configured_runtime_identity
+    fate = configured_runtime_identity()
+    if fate is not None:
+        installed["fate_worker"] = fate
     return {
         "python": platform.python_version(),
         "packages": installed,
@@ -36,12 +40,12 @@ def expand(profile):
         if "central" in arms or set(PAIRED_ARMS).intersection(arms):
             runs.append(replace(base, trainer=replace(profile.trainer, arm="central")))
         for partition in profile.partitions:
-            for arm in VERTICAL_ARMS:
+            for arm in (*VERTICAL_ARMS, SECUREBOOST_ARM):
                 if arm in arms:
                     runs.append(replace(base, trainer=replace(profile.trainer, arm=arm), partition=partition))
             if not {"party_local", "label_holder_local"}.intersection(arms):
                 continue
-            searching = isinstance(getattr(profile.trainer, "C", None), tuple)
+            searching = uses_search(profile.trainer)
             joint = "party_local" in arms and (searching or not hasattr(profile.trainer, "C"))
             if joint:
                 runs.append(replace(base, trainer=replace(profile.trainer, arm="party_local"),

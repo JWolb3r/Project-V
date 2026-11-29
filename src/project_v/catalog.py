@@ -5,7 +5,7 @@ from pathlib import PureWindowsPath
 
 from .config import check_keys, parse_profile
 from .partition_strategies import INFORMATION_TARGETS, STRATEGIES
-from .registry import CENTRAL_DEFAULTS, PAIRED_ARMS, TRAINERS
+from .registry import CENTRAL_DEFAULTS, PAIRED_ARMS, SEARCH_DEFAULTS, TRAINERS
 
 
 def dataset_names(profiles):
@@ -49,7 +49,7 @@ def select_profile(args):
     paired = bool(set(arms).intersection(PAIRED_ARMS))
     regularization = args.regularization
     if regularization is None:
-        regularization = [0.01, 0.1, 1.0, 10.0] if paired else [1.0]
+        regularization = [0.01, 0.1, 1.0, 10.0] if paired or args.search else [1.0]
     raw = {
         "schema_version": 1,
         "dataset": dataset,
@@ -59,6 +59,8 @@ def select_profile(args):
         "trainer": {"family": args.family, "arms": arms},
     }
     if args.family == "logistic":
+        if args.search and args.regularization is not None and len(regularization) < 2:
+            raise ValueError("--search with --C requires at least two candidates")
         if set(parameters) - {"max_iter"}:
             raise ValueError("Logistic regression supports --C and --max-iter")
         raw["trainer"].update(C=regularization if paired or len(regularization) > 1 else regularization[0],
@@ -72,6 +74,11 @@ def select_profile(args):
         if set(parameters) - supported:
             raise ValueError(f"Parameters not supported by {args.family}: {sorted(set(parameters) - supported)}")
         raw["trainer"]["parameters"] = parameters
+        if args.search:
+            key, values = SEARCH_DEFAULTS[args.family]
+            if key in parameters:
+                raise ValueError(f"--search varies {key}; specify a custom candidate list in a profile")
+            raw["trainer"]["candidates"] = [{key: value} for value in values]
     if any(arm != "central" for arm in arms):
         raw["partition"] = {
             "parties": 2 if args.parties is None else args.parties,

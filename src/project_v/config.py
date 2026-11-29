@@ -5,9 +5,9 @@ from dataclasses import fields
 from pathlib import Path, PureWindowsPath
 
 from .partition_strategies import HYBRID_WEIGHTS, INFORMATION_TARGETS, STRATEGIES
-from .registry import CENTRAL_DEFAULTS, PAIRED_ARMS, VERTICAL_ARMS, validate_arms
+from .registry import CENTRAL_DEFAULTS, PAIRED_ARMS, SECUREBOOST_ARM, VERTICAL_ARMS, validate_arms
 from .specs import (CentralEstimatorSpec, CsvDatasetSpec, DatasetSpec, ExperimentProfile, PreparedDatasetSpec,
-                    OptimizedPartitionSpec, RandomPartitionSpec, SplitSpec, TrainerSpec)
+                    OptimizedPartitionSpec, RandomPartitionSpec, SearchEstimatorSpec, SplitSpec, TrainerSpec)
 
 
 def check_keys(table, required, context, optional=()):
@@ -162,7 +162,7 @@ def parse_profile(raw):
     if type(split["inner_folds"]) is not int or split["inner_folds"] < 2:
         raise ValueError("inner_folds must be an integer >= 2")
 
-    check_keys(raw["trainer"], ("family",), "trainer", ("arm", "arms", "C", "max_iter", "parameters"))
+    check_keys(raw["trainer"], ("family",), "trainer", ("arm", "arms", "C", "max_iter", "parameters", "candidates"))
     trainer = raw["trainer"].copy()
     if ("arm" in trainer) == ("arms" in trainer):
         raise ValueError("Select exactly one of trainer.arm and trainer.arms")
@@ -192,18 +192,25 @@ def parse_profile(raw):
 
 def parse_trainer(trainer, arms, classes, partitions):
     family = trainer["family"]
+    if SECUREBOOST_ARM in arms:
+        if len(classes) != 2 or any(partition.parties != 2 for partition in partitions):
+            raise ValueError("FATE SecureBoost currently requires two classes and two parties")
+        if "candidates" in trainer:
+            raise ValueError("FATE SecureBoost currently requires fixed model parameters")
     if family != "logistic":
-        check_keys(trainer, ("family", "arm"), "trainer", ("parameters",))
+        check_keys(trainer, ("family", "arm"), "trainer", ("parameters", "candidates"))
         defaults = CENTRAL_DEFAULTS[family]
-        overrides = trainer.get("parameters", {})
-        check_keys(overrides, (), "trainer.parameters", defaults)
-        parameters = {**defaults, **overrides}
-        for key, value in parameters.items():
-            if type(defaults[key]) is int and (type(value) is not int or value < 1):
-                raise ValueError(f"trainer.parameters.{key}: expected a positive integer")
-            if type(defaults[key]) is float:
-                parameters[key] = positive_number(value, f"trainer.parameters.{key}")
-        return CentralEstimatorSpec(family, trainer["arm"], parameters)
+        parameters = estimator_parameters(defaults, trainer.get("parameters", {}), "trainer.parameters")
+        if "candidates" not in trainer:
+            return CentralEstimatorSpec(family, trainer["arm"], parameters)
+        choices = trainer["candidates"]
+        if not isinstance(choices, list) or not choices:
+            raise ValueError("trainer.candidates: expected a nonempty ordered list of tables")
+        candidates = tuple(estimator_parameters(parameters, choice, f"trainer.candidates[{i}]")
+                           for i, choice in enumerate(choices))
+        if len({tuple(sorted(choice.items())) for choice in candidates}) != len(candidates):
+            raise ValueError("trainer.candidates: duplicate resolved parameter set")
+        return SearchEstimatorSpec(family, trainer["arm"], parameters, candidates)
 
     check_keys(trainer, ("family", "arm", "C", "max_iter"), "logistic trainer")
     regularization = trainer["C"]
@@ -224,6 +231,17 @@ def parse_trainer(trainer, arms, classes, partitions):
         if "vertical_plaintext" in arms and isinstance(trainer["C"], tuple):
             raise ValueError("Plaintext control requires a fixed C")
     return TrainerSpec(**trainer)
+
+
+def estimator_parameters(defaults, overrides, context):
+    check_keys(overrides, (), context, defaults)
+    parameters = {**defaults, **overrides}
+    for key, value in parameters.items():
+        if type(defaults[key]) is int and (type(value) is not int or value < 1):
+            raise ValueError(f"{context}.{key}: expected a positive integer")
+        if type(defaults[key]) is float:
+            parameters[key] = positive_number(value, f"{context}.{key}")
+    return parameters
 
 
 def load_profile(path: Path) -> ExperimentProfile:

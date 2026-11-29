@@ -21,9 +21,9 @@ from .hardware import host_memory
 from .planning import environment, run_id as planned_id
 from .transfer import load_central_selection
 from .partitions import prepare_partition
-from .registry import PAIRED_ARMS, VERTICAL_ARMS, adapter_for
+from .registry import PAIRED_ARMS, SECUREBOOST_ARM, VERTICAL_ARMS, adapter_for
 from .search import search_reference
-from .specs import PartitionSpec, party_trainer
+from .specs import PartitionSpec, party_trainer, uses_search
 from .splits import derive_seeds, get_or_create_split
 from .trainers.vertical import fit_vertical
 from .views import feature_rows, labels_for, raw_party_columns, training_rows
@@ -103,6 +103,10 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
         existing = find_attempt(output, run_id, run, identity)
         if existing is not None:
             return existing[0]
+    secureboost = run.trainer.arm == SECUREBOOST_ARM
+    if secureboost:
+        from .trainers.secureboost import fit_secureboost, require_runtime
+        require_runtime()
     directory = output / "runs" / run_id / uuid4().hex
     directory.mkdir(parents=True)
     seeds = derive_seeds(run.repeat)
@@ -117,7 +121,10 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
         "host": socket.gethostname(), "platform": platform.platform(), "cpu": platform.processor(),
         "host_memory_at_start": host_memory(),
         "logical_cpus": os.cpu_count(), "threadpools": threadpool_info(),
-        "protocol": "vertical_lr_plaintext" if vertical else None, "communication": "not_measured_local_simulation" if local else "not_applicable_central",
+        "protocol": ("fate_hetero_secureboost_standalone" if secureboost else
+                     "vertical_lr_plaintext" if vertical else None),
+        "communication": ("not_measured_fate_standalone" if secureboost else
+                          "not_measured_local_simulation" if local else "not_applicable_central"),
     })
     with phase(directory, run_id, "preparation"):
         dataset = load_dataset(run.dataset, data_root)
@@ -141,7 +148,7 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
                            protocol_parameters={})
             if trainer.arm == "vertical_transfer":
                 trainer = replace(trainer, **pairing["central_model_parameters"])
-    searching = isinstance(getattr(trainer, "C", None), tuple)
+    searching = uses_search(trainer)
     if searching:
         with phase(directory, run_id, "search"):
             trainer = search_reference(run, adapter, seeds, X_fit, y_fit, parts["folds"], directory, run_id)
@@ -160,7 +167,9 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
                                selection_table="candidates.json" if searching else pairing["central_selection_table"])
                 write_json(directory / "pairing.json", pairing)
     with phase(directory, run_id, "fit"):
-        if vertical:
+        if secureboost:
+            model = fit_secureboost(trainer, blocks, y_fit, run.dataset.classes, mapping, scaler)
+        elif vertical:
             model = fit_vertical(trainer, blocks, y_fit, run.dataset.classes, mapping, scaler)
         elif local:
             party_models = {}
@@ -195,7 +204,7 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
     else:
         with phase(directory, run_id, "inference"):
             features = feature_rows(dataset, parts["test"])
-            if vertical:
+            if vertical or secureboost:
                 scores = model.predict_raw(features)
             else:
                 if local:
@@ -204,7 +213,7 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
         with phase(directory, run_id, "evaluation"):
             metrics, predictions = evaluate(scores, labels_for(dataset, parts["test"]), run.dataset.classes)
         with phase(directory, run_id, "persistence"):
-            if not local or vertical:
+            if not local or vertical or secureboost:
                 adapter.save_model(model, run.dataset.classes, model_path)
             write_json(directory / "metrics.json", metrics)
             predictions.to_csv(directory / "predictions.csv", index_label="sample_id")

@@ -38,6 +38,36 @@ Für XGBoost, lineare SVM, Random Forest, neuronale Netze, Gaussian Naive Bayes 
 python -m project_v train --dataset breast-cancer-wisconsin --family xgboost --arm central --arm label_holder_local --arm party_local
 ```
 
+Mit `--search` sucht jede gewählte Trainingsvariante auf denselben inneren Folds und mit derselben Kandidatenliste nach ihren eigenen Parametern.
+
+```powershell
+python -m project_v train --dataset breast-cancer-wisconsin --family xgboost --arm central --arm label_holder_local --arm party_local --search
+```
+
+Ein gespeichertes Profil kann eine eigene geordnete Kandidatenliste vorgeben. Jeder Eintrag überschreibt die betreffenden Werte aus `[trainer.parameters]` und den Modellvorgaben.
+
+```toml
+[trainer]
+family = "xgboost"
+arms = ["central", "label_holder_local", "party_local"]
+parameters = { n_estimators = 100 }
+candidates = [{ max_depth = 3 }, { max_depth = 6 }, { max_depth = 9 }]
+```
+
+`candidates.json` dokumentiert die Fold-Ergebnisse. `winner.json` enthält die Parameter des anschließenden Fits. Bei `party_local` zählt der mittlere Macro-F1 der Parteien pro Fold. Nach diesem Fit werden die drei Fusionsregeln auf separaten Selektionsdaten bestimmt.
+
+## SecureBoost mit FATE
+
+Der Arm `secureboost` verwendet FATE Hetero SecureBoost im Standalone-Modus für binäre Klassifikation mit zwei Parteien und festen Modellparametern. Er benötigt `pyfate==2.2.0`. Wenn FATE in einer separaten lokalen Python-Umgebung installiert ist, setze `PROJECT_V_FATE_PYTHON` auf den absoluten Pfad ihres Python-Interpreters. Ein Probelauf mit `--dry-run` zeigt die Konfiguration auch ohne FATE.
+
+```powershell
+python -m project_v train --dataset breast-cancer-wisconsin --family xgboost --arm central --arm secureboost --n-estimators 3 --max-depth 3
+```
+
+Beide Arme verwenden denselben Datensplit. FATE erhält die bereits ausgerichteten und vorverarbeiteten Merkmalsblöcke. Der Labelhalter übernimmt die Gastrolle und bekommt als einziger Worker die Trainingslabels. Der Benchmark startet die Worker auf demselben Rechner. Der übergeordnete Prozess hat Zugriff auf beide Blöcke und das gespeicherte Modellbündel enthält beide Rollenmodelle. Zeiten des FATE-Aufrufs werden im jeweiligen Fit- und Inferenzereignis gemessen. Kommunikationsbytes sind noch offen. XGBoost und FATE verwenden unterschiedliche Voreinstellungen für Baumdetails. Der Vergleich hält die explizit gesetzte Baumzahl, Tiefe und Lernrate gleich.
+
+Die Schnittstelle ist gegen die [FATE-Dokumentation](https://fate.readthedocs.io/en/latest/2.0/fate/ml/hetero_secureboost_tutorial/) implementiert. Die lokale Abnahme prüft bisher Planung, Modellpersistenz, Dateischnittstelle und Fehlerverhalten mit einem Testdouble. Der erste Lauf mit dem tatsächlichen FATE-Backend steht aus.
+
 | Bereich | Inhalt |
 |---|---|
 | [examples/development/](examples/development/) | Anleitung, lauffähiges TOML-Profil und zugehörige CSV |

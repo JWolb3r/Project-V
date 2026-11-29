@@ -5,6 +5,7 @@ from importlib import import_module
 
 PAIRED_ARMS = ("vertical_transfer", "vertical_hpo")
 VERTICAL_ARMS = ("vertical_plaintext", *PAIRED_ARMS)
+SECUREBOOST_ARM = "secureboost"
 
 CENTRAL_DEFAULTS = {
     "linear_svm": {"C": 1.0, "max_iter": 2000},
@@ -15,10 +16,19 @@ CENTRAL_DEFAULTS = {
     "knn": {"n_neighbors": 5, "p": 2},
 }
 
+SEARCH_DEFAULTS = {
+    "linear_svm": ("C", (0.1, 1.0, 10.0)),
+    "random_forest": ("max_depth", (4, 8, 12)),
+    "xgboost": ("max_depth", (3, 6, 9)),
+    "neural_network": ("alpha", (0.0001, 0.001, 0.01)),
+    "naive_bayes": ("var_smoothing", (1e-9, 1e-7, 1e-5)),
+    "knn": ("n_neighbors", (3, 5, 11)),
+}
 TRAINERS = {
     "logistic": ("project_v.trainers.sklearn", ("central", "label_holder_local", "party_local", *VERTICAL_ARMS)),
     **{family: ("project_v.trainers.sklearn",
-                ("central", "label_holder_local", "party_local"))
+                ("central", "label_holder_local", "party_local") +
+                ((SECUREBOOST_ARM,) if family == "xgboost" else ()))
        for family in CENTRAL_DEFAULTS},
 }
 

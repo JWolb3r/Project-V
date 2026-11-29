@@ -78,8 +78,24 @@ class LocalEstimatorSpec(CentralEstimatorSpec):
     party: int
 
 
+@dataclass(frozen=True)
+class SearchEstimatorSpec(CentralEstimatorSpec):
+    candidates: tuple[dict, ...]
+
+
+@dataclass(frozen=True)
+class LocalSearchEstimatorSpec(SearchEstimatorSpec):
+    party: int
+
+
+def uses_search(trainer):
+    return isinstance(trainer, SearchEstimatorSpec) or isinstance(getattr(trainer, "C", None), tuple)
+
+
 def party_trainer(trainer, party, holder):
     arm = "label_holder_local" if party == holder else "party_local"
+    if isinstance(trainer, SearchEstimatorSpec):
+        return LocalSearchEstimatorSpec(trainer.family, arm, trainer.parameters, trainer.candidates, party)
     if isinstance(trainer, CentralEstimatorSpec):
         return LocalEstimatorSpec(trainer.family, arm, trainer.parameters, party)
     return LocalTrainerSpec(trainer.family, arm, trainer.C, trainer.max_iter, party)

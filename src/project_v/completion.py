@@ -6,7 +6,7 @@ from uuid import UUID
 from .artifacts import digest, file_hash, read_json, write_json
 from .planning import run_id as planned_id
 from .registry import PAIRED_ARMS
-from .specs import PartitionSpec
+from .specs import PartitionSpec, uses_search
 
 
 def central_reference(run):
@@ -16,7 +16,7 @@ def central_reference(run):
 def required_files(run):
     trainer = run.trainer
     names = {"run.json", "split.json", "events.jsonl"}
-    if isinstance(getattr(trainer, "C", None), tuple) and trainer.arm != "vertical_transfer":
+    if uses_search(trainer) and trainer.arm != "vertical_transfer":
         names.update(("candidates.json", "winner.json"))
     if trainer.arm != "central":
         names.add("partition.json")

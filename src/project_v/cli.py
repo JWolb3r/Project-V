@@ -27,6 +27,7 @@ def main(argv=None):
     train.add_argument("--seed", action="append", type=int)
     train.add_argument("--C", dest="regularization", nargs="+", type=float)
     train.add_argument("--max-iter", type=int)
+    train.add_argument("--search", action="store_true", help="Use the model family's default candidate list")
     train.add_argument("--n-estimators", type=int)
     train.add_argument("--max-depth", type=int)
     train.add_argument("--learning-rate", type=float)
@@ -127,7 +128,7 @@ def main(argv=None):
 
 def run_selected(args):
     if args.profile is not None:
-        if any(value is not None for value in (args.family, args.arm, args.seed, args.regularization,
+        if args.search or any(value is not None for value in (args.family, args.arm, args.seed, args.regularization,
                                                args.max_iter, args.parties, args.label_holder, args.strategy,
                                                args.information_distribution, args.partition_unit, args.target_weights,
                                                args.numeric_imputation, args.categorical_imputation,
@@ -165,7 +166,13 @@ def run_selected(args):
               f"\t{parameter_summary(trainer)}\t{condition}")
     if args.dry_run:
         return 0
-    if profile.trainer.family == "xgboost" and "xgboost" not in manifest["environment"]["packages"]:
+    from .registry import SECUREBOOST_ARM
+    arms = {run["trainer"]["arm"] for run in manifest["runs"].values()}
+    if SECUREBOOST_ARM in arms:
+        from .trainers.secureboost import require_runtime
+        require_runtime()
+    if (profile.trainer.family == "xgboost" and arms - {SECUREBOOST_ARM}
+            and "xgboost" not in manifest["environment"]["packages"]):
         raise ValueError("XGBoost requires the optional project-v[xgboost] dependency")
 
     from .runner import execute
@@ -180,5 +187,7 @@ def run_selected(args):
 
 def parameter_summary(trainer):
     if "parameters" in trainer:
+        if "candidates" in trainer:
+            return f"candidates={list(trainer['candidates'])}"
         return ", ".join(f"{key}={value}" for key, value in trainer["parameters"].items())
     return f"C={trainer['C']}\tmax_iter={trainer['max_iter']}"

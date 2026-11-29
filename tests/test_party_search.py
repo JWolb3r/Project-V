@@ -1,4 +1,5 @@
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from statistics import mean
@@ -8,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from project_v.artifacts import digest, file_hash, read_json
-from project_v.config import load_profile
+from project_v.config import load_profile, parse_profile
 from project_v.datasets import load_dataset
 from project_v.planning import read_manifest, write_manifest
 from project_v.replay import load_fusion_model
@@ -18,6 +19,36 @@ from project_v.views import labels_for
 
 
 DATA = Path(__file__).resolve().parents[1] / "examples" / "development"
+
+
+class EstimatorSearch(unittest.TestCase):
+    def test_manifest_roundtrip_and_prediction_failure_in_each_arm(self):
+        with (DATA / "comparison.toml").open("rb") as stream:
+            profile = tomllib.load(stream)
+        profile["trainer"] = {
+            "family": "knn", "arms": ["central", "label_holder_local", "party_local"],
+            "parameters": {"p": 1}, "candidates": [{"n_neighbors": 1000}, {"n_neighbors": 3}],
+        }
+        profile["partition"]["partition_units"] = ["encoded_column"]
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            manifest = output / "manifest.json"
+            write_manifest(manifest, parse_profile(profile))
+            runs, identity = read_manifest(manifest)
+            self.assertEqual({run.trainer.arm for run in runs.values()},
+                             {"central", "label_holder_local", "party_local"})
+            for key, run in runs.items():
+                attempt = execute(key, run, identity, DATA, output)
+                rows = read_json(attempt / "candidates.json")["candidates"]
+                self.assertIsNone(rows[0]["mean_macro_f1"])
+                self.assertIsNotNone(rows[1]["mean_macro_f1"])
+                winner = read_json(attempt / "winner.json")
+                self.assertEqual(winner["candidate_index"], 1)
+                self.assertEqual(winner["model_parameters"], {"n_neighbors": 3, "p": 1})
+                self.assertEqual(execute(key, run, identity, DATA, output, resume=True), attempt)
+                if run.trainer.arm == "party_local":
+                    self.assertEqual(set(read_json(attempt / "fusion.json")["rules"]),
+                                     {"best_party", "equal_weights", "learned_weights"})
 
 
 class PartySearch(unittest.TestCase):

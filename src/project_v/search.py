@@ -8,7 +8,8 @@ from .artifacts import digest, write_json
 from .evaluation import evaluate
 from .partitions import prepare_partition
 from .trainers.vertical import fit_vertical
-from .specs import LocalTrainerSpec, party_trainer
+from .specs import (CentralEstimatorSpec, LocalEstimatorSpec, LocalTrainerSpec,
+                    SearchEstimatorSpec, party_trainer)
 
 
 def _score_model(adapter, trainer, seed, features, labels, validation, truth, classes, scaler=None,
@@ -25,12 +26,11 @@ def _score_model(adapter, trainer, seed, features, labels, validation, truth, cl
             local_scaler = adapter.local_preparation(scaler, columns)
             model = adapter.fit_local_model(trainer, seed, features, labels, local_scaler)
             columns = local_scaler.feature_names_in_
-    except ValueError as exc:
-        record.update(status="failed", error=f"{type(exc).__name__}: {exc}")
-    else:
         scores = adapter.predict_scores(model, validation.loc[:, columns], classes)
         metrics, _ = evaluate(scores, truth, classes)
         record.update(status="ok", macro_f1=metrics["macro_f1"])
+    except ValueError as exc:
+        record.update(status="failed", error=f"{type(exc).__name__}: {exc}")
     record["wall_seconds"] = time.perf_counter() - start
     return record
 
@@ -60,7 +60,7 @@ def score_fold(adapter, trainer, partition, seeds, X, y, fold, number, classes, 
                 record.update(status="failed", error=f"{type(exc).__name__}: {exc}")
             record["wall_seconds"] = time.perf_counter() - start
             return record
-        individual = isinstance(trainer, LocalTrainerSpec)
+        individual = getattr(trainer, "party", None) is not None
         parties = [trainer.party] if individual else range(partition.parties)
         results = []
         for party in parties:
@@ -86,8 +86,17 @@ def select_candidate(rows):
 def search_reference(run, adapter, seeds, X_fit, y_fit, folds, directory, run_id):
     rows = []
     stats_cache = {} if run.partition.strategy not in ("identity", "RANDOM") else None
-    for index, strength in enumerate(run.trainer.C):
-        trainer = replace(run.trainer, C=strength)
+    spec = run.trainer
+    configured = isinstance(spec, SearchEstimatorSpec)
+    if configured:
+        base = CentralEstimatorSpec(spec.family, spec.arm, spec.parameters)
+        party = getattr(spec, "party", None)
+        if party is not None:
+            base = LocalEstimatorSpec(spec.family, spec.arm, spec.parameters, party)
+        trainers = [replace(base, parameters=parameters) for parameters in spec.candidates]
+    else:
+        trainers = [replace(spec, C=strength) for strength in spec.C]
+    for index, trainer in enumerate(trainers):
         results = [
             score_fold(adapter, trainer, run.partition, seeds, X_fit, y_fit, fold, number,
                        run.dataset.classes, getattr(run.dataset, "preprocessing", None), stats_cache)
@@ -96,7 +105,8 @@ def search_reference(run, adapter, seeds, X_fit, y_fit, folds, directory, run_id
         average = None
         if all(result["status"] == "ok" for result in results):
             average = mean(result["macro_f1"] for result in results)
-        rows.append({"index": index, "C": strength, "folds": results, "mean_macro_f1": average})
+        candidate = {"parameters": trainer.parameters} if configured else {"C": trainer.C}
+        rows.append({"index": index, **candidate, "folds": results, "mean_macro_f1": average})
 
     rule = "highest_unrounded_mean_macro_f1_then_first_in_profile_order"
     if run.trainer.arm == "party_local":
@@ -105,9 +115,12 @@ def search_reference(run, adapter, seeds, X_fit, y_fit, folds, directory, run_id
     winner = select_candidate(rows)
     if winner is None:
         raise ValueError("No candidate completed all inner folds")
+    winner_trainer = trainers[winner["index"]]
+    parameters = (winner_trainer.parameters if configured else
+                  {"C": winner_trainer.C, "max_iter": winner_trainer.max_iter})
     write_json(directory / "winner.json", {
         "run_id": run_id, "fit_ids_sha256": digest(X_fit.index.tolist()),
         "candidate_index": winner["index"], "mean_macro_f1": winner["mean_macro_f1"],
-        "model_parameters": {"C": winner["C"], "max_iter": run.trainer.max_iter}, "rule": rule,
+        "model_parameters": parameters, "rule": rule,
     })
-    return replace(run.trainer, C=winner["C"])
+    return winner_trainer
