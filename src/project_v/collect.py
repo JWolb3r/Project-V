@@ -3,10 +3,12 @@
 import csv
 import json
 from collections import defaultdict
+from dataclasses import asdict
 from pathlib import Path
 
 from .artifacts import digest, file_hash, read_json, write_json
 from .completion import verify_attempt
+from .specs import uses_search
 
 
 def result_digest(directory, checksums):
@@ -22,7 +24,8 @@ def result_digest(directory, checksums):
             if "metrics" in partition:
                 partition["metrics"] = {
                     key: value for key, value in partition["metrics"].items()
-                    if key not in {"partition_seconds", "partition_memory_bytes", "statistics_cache_hit"}
+                    if key not in {"partition_seconds", "statistics_cache_hit"}
+                    and not key.startswith("partition_memory_")
                 }
             result[name] = partition
         elif name in {"winner.json", "metrics.json", "fusion.json", "split.json"}:
@@ -41,6 +44,31 @@ def phase_events(directory):
     if any(not isinstance(event, dict) for event in events):
         raise ValueError("Invalid phase event")
     return events
+
+
+def partition_identity(directory, run):
+    partition = read_json(directory / "partition.json")
+    split = read_json(directory / "split.json")
+    fold_assignments = None
+    if uses_search(run.trainer) and run.trainer.arm != "vertical_transfer":
+        candidates = read_json(directory / "candidates.json")["candidates"]
+        fold_assignments = []
+        for candidate in candidates:
+            assignments = [[fold["fit_ids_sha256"], fold["validation_ids_sha256"], fold["assignment_sha256"]]
+                           for fold in candidate["folds"]]
+            if not assignments or len(assignments) != len(split["parts"]["folds"]):
+                return None
+            if fold_assignments and assignments != fold_assignments:
+                return None
+            fold_assignments = assignments
+        if not fold_assignments:
+            return None
+    return digest({
+        "dataset": asdict(run.dataset), "split": split["ids_sha256"],
+        "label_holder": partition["label_holder"], "parties": partition["parties"],
+        "columns": partition["columns"], "origins": partition["origins"], "owners": partition["owners"],
+        "fold_assignments": fold_assignments,
+    })
 
 
 def collect(runs, identity, manifest, inputs, output):
@@ -74,6 +102,8 @@ def collect(runs, identity, manifest, inputs, output):
                             row["error"] = failure.get("error")
                         continue
                     meta = read_json(directory / "run.json")
+                    if "partition.json" in record["sha256"]:
+                        row["partition_identity"] = partition_identity(directory, runs[key])
                     row.update(status="verified", result_sha256=fingerprint, host=meta["host"])
                     groups[key].append(row)
                     # Copies of one completed attempt carry the same measured costs.
@@ -85,6 +115,7 @@ def collect(runs, identity, manifest, inputs, output):
                 except (OSError, ValueError, KeyError, TypeError, csv.Error) as exc:
                     row.update(status="damaged" if complete else "incomplete", error=str(exc))
     results = []
+    equivalent = defaultdict(list)
     for key in sorted(runs):
         valid = groups[key]
         variants = sorted({row["result_sha256"] for row in valid})
@@ -93,11 +124,21 @@ def collect(runs, identity, manifest, inputs, output):
             status = "missing"
         elif len(variants) > 1:
             status = "conflict"
+        if status == "complete":
+            identities = {row.get("partition_identity") for row in valid}
+            if len(identities) == 1 and None not in identities:
+                equivalent[identities.pop()].append(key)
         results.append({"run_id": key, "arm": runs[key].trainer.arm, "status": status,
                         "verified_copies": len(valid), "duplicate_copies": len(valid) - len(variants),
                         "distinct_results": len(variants),
                         "representative": valid[0]["directory"] if status == "complete" else None})
+    partition_groups = [
+        {"partition_identity": fingerprint, "representative_run_id": keys[0], "run_ids": keys}
+        for fingerprint, keys in sorted(equivalent.items())
+        if len({digest(asdict(runs[key].partition)) for key in keys}) > 1
+    ]
     report = {"manifest_sha256": file_hash(manifest), "inputs": [str(root) for root in roots],
-              "runs": results, "attempts": attempts, "costs": costs, "unexpected": unexpected}
+              "runs": results, "attempts": attempts, "costs": costs, "unexpected": unexpected,
+              "equivalent_partitions": partition_groups}
     write_json(output / "collection.json", report)
     return report

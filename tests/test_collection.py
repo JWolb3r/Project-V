@@ -2,12 +2,14 @@ import contextlib
 import io
 import shutil
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
 from project_v.artifacts import file_hash, read_json, write_json
 from project_v.cli import main
-from project_v.planning import read_manifest, shard_ids
+from project_v.config import parse_profile
+from project_v.planning import read_manifest, shard_ids, write_manifest
 
 
 DATA = Path(__file__).resolve().parents[1] / "examples" / "development"
@@ -24,6 +26,42 @@ class TowerCollection(unittest.TestCase):
         for value in ("0/2", "2/1", "1/0", "x", "1/2/3"):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 shard_ids([], value)
+
+    def test_partition_groups_require_matching_fold_assignments(self):
+        with (DATA / "comparison.toml").open("rb") as stream:
+            raw = tomllib.load(stream)
+        del raw["partition"]
+        raw["trainer"]["arms"] = ["label_holder_local"]
+        raw["trainer"]["C"] = [0.1, 1.0]
+        raw["partition_matrix"] = {"party_counts": [1], "strategies": ["RANDOM", "SEQUENTIAL"]}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = root / "matrix.json"
+            write_manifest(manifest, parse_profile(raw))
+            self.cli("run", "--manifest", manifest, "--data-root", DATA, "--output", root, "--shard", "1/1")
+
+            def groups():
+                self.cli("collect", "--manifest", manifest, "--inputs", root, "--out", root / "report")
+                return read_json(root / "report" / "collection.json")["equivalent_partitions"]
+
+            group, = groups()
+            self.assertEqual(len(group["run_ids"]), 2)
+            marker, = (root / "runs" / group["run_ids"][0]).glob("*/complete.json")
+            statistics = read_json(marker.parent / "partition.json")["metrics"]
+            self.assertIn("partition_memory_rss_peak_bytes", statistics)
+            if statistics["partition_memory_source"]:
+                self.assertGreaterEqual(statistics["partition_memory_samples"], 2)
+                self.assertGreaterEqual(statistics["partition_memory_bytes"], 0)
+
+            candidates_path = marker.parent / "candidates.json"
+            candidates = read_json(candidates_path)
+            for candidate in candidates["candidates"]:
+                candidate["folds"][0]["assignment_sha256"] = "a" * 64
+            write_json(candidates_path, candidates)
+            record = read_json(marker)
+            record["sha256"]["candidates.json"] = file_hash(candidates_path)
+            write_json(marker, record)
+            self.assertEqual(groups(), [])
 
     def test_two_towers_duplicates_damage_conflicts_and_delivery(self):
         with tempfile.TemporaryDirectory() as tmp:

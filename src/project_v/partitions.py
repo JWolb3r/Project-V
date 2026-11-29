@@ -6,6 +6,7 @@ from time import perf_counter
 import numpy as np
 
 from .artifacts import digest
+from .hardware import ResidentMemorySample
 from .partition_strategies import (INFORMATION_TARGETS, STRATEGIES, calculate_statistics,
                                    diagnostics, optimize_owners, requested_shares, semantic_owners)
 from .specs import RandomPartitionSpec
@@ -43,6 +44,15 @@ class PartitionMap:
 
 
 def fit_partition(prepared_fit, origins, spec, seed, labels=None, stats_cache=None, *, diagnose=False):
+    if not diagnose:
+        return _fit_partition(prepared_fit, origins, spec, seed, labels, stats_cache, diagnose=False)
+    with ResidentMemorySample() as memory:
+        mapping = _fit_partition(prepared_fit, origins, spec, seed, labels, stats_cache, diagnose=True)
+    mapping.statistics["metrics"].update(memory.metrics())
+    return mapping
+
+
+def _fit_partition(prepared_fit, origins, spec, seed, labels, stats_cache, *, diagnose):
     started = perf_counter()
     columns = tuple(prepared_fit.columns)
     if prepared_fit.empty or not prepared_fit.index.is_unique or not prepared_fit.columns.is_unique:
@@ -91,7 +101,6 @@ def fit_partition(prepared_fit, origins, spec, seed, labels=None, stats_cache=No
             assignment = optimize_owners(fitted, indices, spec, seed, target)[indices]
         metrics, achieved = diagnostics(fitted, assignment, spec.parties, target)
         metrics["partition_seconds"] = perf_counter() - started
-        metrics["partition_memory_bytes"] = None
         metrics["statistics_cache_hit"] = cache_hit
         statistics = {"uses_labels": uses_labels, "uses_cross_party_statistics":
                       strategy not in ("RANDOM", "SEQUENTIAL", "SEMANTIC"),

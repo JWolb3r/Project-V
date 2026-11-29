@@ -78,6 +78,10 @@ python -m project_v list --manifest outputs/study.json --strategy CORRELATION_GR
 
 Läufe mit denselben Ausgabewurzeln können berechnete Fitstatistiken über Prozesse hinweg wiederverwenden. Die Wiederverwendung setzt denselben Datenvertrag, dieselbe Code- und Softwareumgebung, geordnete Fit-IDs, Spalten und Statistikparameter einschließlich Seed voraus. Ein Cache-Treffer wird in den Partitionsmetriken protokolliert.
 
+`collect` fasst verschiedene Partitionskonfigurationen mit derselben tatsächlichen Zuordnung unter `equivalent_partitions` zusammen. Eine Gruppe enthält die zugehörigen Lauf-IDs und einen Repräsentanten für die Partitionsauswertung. Die Zuordnung der Spalten zu Parteien, der Labelhalter, die Datensplits und bei der Suche auch die inneren Fold-Zuordnungen müssen übereinstimmen. Ergebnisse und Kosten bleiben pro Lauf nachvollziehbar.
+
+`partition.json` enthält für die finale Partitionierung die residenten Bytes des Prozesses zu Beginn und die höchste gemessene Belegung während der Phase. `partition_memory_bytes` gibt deren Differenz an. Die Stichproben erfolgen etwa alle 10 ms sowie am Anfang und Ende. Sehr kurze Speicherpeaks können zwischen Stichproben liegen. Die Messung beginnt nach dem Vorverarbeitungsfit und erfasst die Zuordnung samt Diagnostik.
+
 ## SecureBoost mit FATE
 
 Der Arm `secureboost` verwendet FATE Hetero SecureBoost im Standalone-Modus für binäre Klassifikation mit zwei Parteien und festen Modellparametern. Er benötigt `pyfate==2.2.0`. Wenn FATE in einer separaten lokalen Python-Umgebung installiert ist, setze `PROJECT_V_FATE_PYTHON` auf den absoluten Pfad ihres Python-Interpreters. Ein Probelauf mit `--dry-run` zeigt die Konfiguration auch ohne FATE.
