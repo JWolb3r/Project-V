@@ -1,0 +1,66 @@
+# Local Wisconsin plaintext LR pilot approved 2026-11-29. Partition variant B.
+schema_version = 1
+repeats = [42, 123, 456, 789, 1024]
+
+# Source listed in docs/unterlagen/VFL_Kaggle_Datensaetze.csv
+# https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data
+# Local snapshot, 2026-11-29. B = benign, M = malignant.
+[dataset]
+id = "breast-cancer-wisconsin"
+version = "sha256-1425d9affa78"
+filename = "data.csv"
+sha256 = "1425d9affa78ba8e53afc81d0ef8a19069ee10c4b21fe89b3cf514071b12ee33"
+id_column = "id"
+target = "diagnosis"
+classes = ["B", "M"]
+features = [
+    "radius_mean",
+    "texture_mean",
+    "perimeter_mean",
+    "area_mean",
+    "smoothness_mean",
+    "compactness_mean",
+    "concavity_mean",
+    "concave points_mean",
+    "symmetry_mean",
+    "fractal_dimension_mean",
+    "radius_se",
+    "texture_se",
+    "perimeter_se",
+    "area_se",
+    "smoothness_se",
+    "compactness_se",
+    "concavity_se",
+    "concave points_se",
+    "symmetry_se",
+    "fractal_dimension_se",
+    "radius_worst",
+    "texture_worst",
+    "perimeter_worst",
+    "area_worst",
+    "smoothness_worst",
+    "compactness_worst",
+    "concavity_worst",
+    "concave points_worst",
+    "symmetry_worst",
+    "fractal_dimension_worst",
+]
+
+[split]
+strategy = "stratified"
+selection_fraction = 0.2
+test_fraction = 0.2
+inner_folds = 3
+
+[trainer]
+family = "logistic"
+arms = ["central", "vertical_transfer", "vertical_hpo"]
+C = [0.01, 0.1, 1.0, 10.0]
+max_iter = 500
+
+[partition]
+strategy = "RANDOM"
+information_distribution = "UNCONTROLLED"
+parties = 2
+label_holder = 0
+partition_units = ["encoded_column"]

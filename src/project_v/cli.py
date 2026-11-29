@@ -34,6 +34,10 @@ def main(argv=None):
     collection.add_argument("--manifest", type=Path, required=True)
     collection.add_argument("--inputs", type=Path, nargs="+", required=True)
     collection.add_argument("--out", type=Path, required=True)
+    report = commands.add_parser("report", help="Recompute the paired plaintext LR pilot report")
+    report.add_argument("--manifest", type=Path, required=True)
+    report.add_argument("--inputs", type=Path, nargs="+", required=True)
+    report.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "plan":
@@ -53,6 +57,9 @@ def main(argv=None):
                           f"\trepeat={spec.repeat}\tC={spec.trainer.C}\tmax_iter={spec.trainer.max_iter}"
                           + (f"\tparty={party if party is not None else 'all'}\tunit={unit}"
                              if unit is not None else ""))
+        elif args.command == "report":
+            from .report import pilot_report
+            print(pilot_report(runs, identity, args.manifest, args.inputs, args.out))
         elif args.command == "collect":
             from .collect import collect
             report = collect(runs, identity, args.manifest, args.inputs, args.out)

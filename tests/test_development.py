@@ -105,6 +105,21 @@ class DevelopmentRun(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             load_dataset(self.data.spec, self.work)
 
+    def test_wisconsin_trailing_header_delimiter(self):
+        path = self.work / self.data.spec.filename
+        header, rows = (DATA / path.name).read_bytes().split(b"\n", 1)
+        raw = header.rstrip(b"\r") + b",\n" + rows
+        path.write_bytes(raw)
+        spec = replace(self.data.spec, id="breast-cancer-wisconsin",
+                       sha256=hashlib.sha256(raw).hexdigest())
+        pd.testing.assert_frame_equal(load_dataset(spec, self.work).X, self.data.X)
+        with self.assertRaisesRegex(ValueError, "columns"):
+            load_dataset(replace(spec, id="synthetic-binary"), self.work)
+        extra = raw.replace(b"0001,", b"0001,unexpected,", 1)
+        path.write_bytes(extra)
+        with self.assertRaisesRegex(ValueError, "fields"):
+            load_dataset(replace(spec, sha256=hashlib.sha256(extra).hexdigest()), self.work)
+
     def test_split_contract_and_reuse(self):
         split = get_or_create_split(self.data, self.profile.split, self.seeds, self.work)
         again = get_or_create_split(self.data, self.profile.split, self.seeds, self.work)

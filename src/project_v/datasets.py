@@ -23,6 +23,9 @@ def load_dataset(spec, data_root):
         raise ValueError(f"Dataset SHA-256 mismatch: {path}")
     reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
     header = next(reader, [])
+    # The Wisconsin snapshot has a trailing delimiter only in its header.
+    if spec.id == "breast-cancer-wisconsin" and header[-1:] == [""]:
+        header.pop()
     columns = (spec.id_column, *spec.features, spec.target)
     if len(header) != len(columns) or set(header) != set(columns):
         raise ValueError(f"Dataset columns differ: expected {columns}, found {header}")

@@ -128,9 +128,9 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
     if trainer.arm in PAIRED_ARMS:
         reference = central_reference(run)
         reference_id = planned_id(reference, identity)
+        if resume or ensure_dependencies:
+            execute(reference_id, reference, identity, data_root, output, resume=True)
         with phase(directory, run_id, "central_selection"):
-            if resume or ensure_dependencies:
-                execute(reference_id, reference, identity, data_root, output, resume=True)
             pairing = load_central_selection(output, reference_id, reference, identity, split, trainer)
             paired_run = replace(run, trainer=replace(trainer, arm="vertical_hpo"))
             pairing.update(pair_id=planned_id(paired_run, identity), variant=trainer.arm,
