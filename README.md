@@ -94,6 +94,16 @@ Beide Arme verwenden denselben Datensplit. FATE erhält die bereits ausgerichtet
 
 Die Schnittstelle ist gegen die [FATE-Dokumentation](https://fate.readthedocs.io/en/latest/2.0/fate/ml/hetero_secureboost_tutorial/) implementiert. Die lokale Abnahme prüft bisher Planung, Modellpersistenz, Dateischnittstelle und Fehlerverhalten mit einem Testdouble. Der erste Lauf mit dem tatsächlichen FATE-Backend steht aus.
 
+## Benchmarkbericht erstellen
+
+`benchmark-report` verifiziert die Läufe eines Manifests und vergleicht die Testqualität mit der passenden zentralen Referenz. Für die drei Fusionsregeln lädt der Bericht die gespeicherten Modelle und wertet sie mit `--data-root` auf dem Testsplit aus. Der Datenpfad bezeichnet den direkten Ordner der CSV-Datei. Für Arme mit gespeicherten Testvorhersagen reicht das Laufverzeichnis. Ohne Datenpfad bleibt die Testqualität der Fusionsregeln als ausstehend gekennzeichnet.
+
+```powershell
+python -m project_v benchmark-report --manifest outputs/study.json --inputs outputs/study --out outputs/study/summary --data-root Data/BreastCancerWisconsin
+```
+
+Die Ausgabe enthält `Benchmarkbericht.md`, `benchmark_report.json` und `collection.json`. Differenzen werden pro Seed und über vollständige Paare hinweg berichtet. `report` bleibt der Befehl für den ursprünglichen LR-Pilotbericht. Fit und Inferenzzeiten stammen aus den Laufartefakten. Die Testinferenz einer Fusion wird auf dem Rechner gemessen, der den Bericht erstellt.
+
 | Bereich | Inhalt |
 |---|---|
 | [examples/development/](examples/development/) | Anleitung, lauffähiges TOML-Profil und zugehörige CSV |

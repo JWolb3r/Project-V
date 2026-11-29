@@ -79,6 +79,11 @@ def main(argv=None):
     report.add_argument("--manifest", type=Path, required=True)
     report.add_argument("--inputs", type=Path, nargs="+", required=True)
     report.add_argument("--out", type=Path, required=True)
+    benchmark = commands.add_parser("benchmark-report", help="Compare verified results across training arms")
+    benchmark.add_argument("--manifest", type=Path, required=True)
+    benchmark.add_argument("--inputs", type=Path, nargs="+", required=True)
+    benchmark.add_argument("--out", type=Path, required=True)
+    benchmark.add_argument("--data-root", type=Path, help="Directory with the manifest dataset for fusion replay")
     args = parser.parse_args(argv)
     try:
         if args.command == "catalog":
@@ -113,6 +118,9 @@ def main(argv=None):
         elif args.command == "report":
             from .report import pilot_report
             print(pilot_report(runs, identity, args.manifest, args.inputs, args.out))
+        elif args.command == "benchmark-report":
+            from .benchmark_report import benchmark_report
+            print(benchmark_report(runs, identity, args.manifest, args.inputs, args.out, args.data_root))
         elif args.command == "collect":
             from .collect import collect
             report = collect(runs, identity, args.manifest, args.inputs, args.out)
