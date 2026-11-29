@@ -83,9 +83,10 @@ def select_candidate(rows):
     return max(valid, key=lambda row: row["mean_macro_f1"], default=None)
 
 
-def search_reference(run, adapter, seeds, X_fit, y_fit, folds, directory, run_id):
+def search_reference(run, adapter, seeds, X_fit, y_fit, folds, directory, run_id, stats_cache=None):
     rows = []
-    stats_cache = {} if run.partition.strategy not in ("identity", "RANDOM") else None
+    if stats_cache is None and run.partition.strategy not in ("identity", "RANDOM"):
+        stats_cache = {}
     spec = run.trainer
     configured = isinstance(spec, SearchEstimatorSpec)
     if configured:

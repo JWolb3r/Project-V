@@ -58,6 +58,9 @@ def main(argv=None):
     listing.add_argument("--family")
     listing.add_argument("--arm")
     listing.add_argument("--partition-unit")
+    listing.add_argument("--strategy")
+    listing.add_argument("--parties", type=int)
+    listing.add_argument("--information-distribution")
     listing.add_argument("--party", type=int)
     listing.add_argument("--repeat", type=int)
     run = commands.add_parser("run", help="Execute one planned training run")
@@ -84,8 +87,11 @@ def main(argv=None):
         if args.command == "train":
             return run_selected(args)
         if args.command == "plan":
-            ids = write_manifest(args.out, load_profile(args.profile))
+            profile = load_profile(args.profile)
+            ids = write_manifest(args.out, profile)
             print(f"Planned {len(ids)} run(s) in {args.out}")
+            if profile.excluded_partitions:
+                print(f"Partition exclusions recorded in manifest: {len(profile.excluded_partitions)}")
             return 0
         runs, identity = read_manifest(args.manifest)
         if args.command == "list":
@@ -94,11 +100,15 @@ def main(argv=None):
                 unit = getattr(spec.partition, "unit", None)
                 filters = ((args.family, spec.trainer.family), (args.repeat, spec.repeat),
                            (args.arm, spec.trainer.arm), (args.party, party), (args.partition_unit, unit),
-                           (args.dataset, spec.dataset.id))
+                           (args.dataset, spec.dataset.id), (args.strategy, spec.partition.strategy),
+                           (args.parties, spec.partition.parties),
+                           (args.information_distribution, getattr(spec.partition, "information_distribution", None)))
                 if all(expected is None or expected == actual for expected, actual in filters):
                     print(f"{key}\t{spec.dataset.id}\t{spec.trainer.family}\t{spec.trainer.arm}"
                           f"\trepeat={spec.repeat}\t{parameter_summary(vars(spec.trainer))}"
                           + (f"\tparty={party if party is not None else 'all'}\tunit={unit}"
+                             f"\tstrategy={spec.partition.strategy}\tparties={spec.partition.parties}"
+                             f"\tinformation={spec.partition.information_distribution}"
                              if unit is not None else ""))
         elif args.command == "report":
             from .report import pilot_report
@@ -165,6 +175,8 @@ def run_selected(args):
         print(f"{key}\tseed={run['repeat']}\t{trainer['family']}/{trainer['arm']}"
               f"\t{parameter_summary(trainer)}\t{condition}")
     if args.dry_run:
+        for reason in profile.excluded_partitions:
+            print(f"Excluded: {reason}")
         return 0
     from .registry import SECUREBOOST_ARM
     arms = {run["trainer"]["arm"] for run in manifest["runs"].values()}

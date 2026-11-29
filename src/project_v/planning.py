@@ -41,7 +41,7 @@ def expand(profile):
             runs.append(replace(base, trainer=replace(profile.trainer, arm="central")))
         for partition in profile.partitions:
             for arm in (*VERTICAL_ARMS, SECUREBOOST_ARM):
-                if arm in arms:
+                if arm in arms and partition.parties == 2:
                     runs.append(replace(base, trainer=replace(profile.trainer, arm=arm), partition=partition))
             if not {"party_local", "label_holder_local"}.intersection(arms):
                 continue
@@ -74,12 +74,18 @@ def write_manifest(path, profile):
 def build_manifest(profile):
     identity = environment()
     runs = {run_id(run, identity): asdict(run) for run in expand(profile)}
-    return {"schema_version": 1, "environment": identity, "runs": runs}
+    manifest = {"schema_version": 1, "environment": identity, "runs": runs}
+    if profile.excluded_partitions:
+        manifest["excluded_partitions"] = list(profile.excluded_partitions)
+    return manifest
 
 
 def read_manifest(path):
     raw = read_json(path)
-    check_keys(raw, ("schema_version", "environment", "runs"), "manifest")
+    check_keys(raw, ("schema_version", "environment", "runs"), "manifest", ("excluded_partitions",))
+    if "excluded_partitions" in raw:
+        from .config import string_list
+        string_list(raw["excluded_partitions"], "manifest.excluded_partitions")
     if type(raw["schema_version"]) is not int or raw["schema_version"] != 1:
         raise ValueError("Unsupported manifest schema")
     identity = raw["environment"]

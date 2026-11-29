@@ -2,12 +2,17 @@ import math
 import re
 import tomllib
 from dataclasses import fields
+from itertools import product
 from pathlib import Path, PureWindowsPath
 
 from .partition_strategies import HYBRID_WEIGHTS, INFORMATION_TARGETS, STRATEGIES
 from .registry import CENTRAL_DEFAULTS, PAIRED_ARMS, SECUREBOOST_ARM, VERTICAL_ARMS, validate_arms
 from .specs import (CentralEstimatorSpec, CsvDatasetSpec, DatasetSpec, ExperimentProfile, PreparedDatasetSpec,
                     OptimizedPartitionSpec, RandomPartitionSpec, SearchEstimatorSpec, SplitSpec, TrainerSpec)
+
+
+PARTY_COUNTS = (1, 2, 3, 5, 10)
+PARTITION_UNITS = ("encoded_column", "raw_feature_group")
 
 
 def check_keys(table, required, context, optional=()):
@@ -39,7 +44,7 @@ def parse_partitions(table, feature_count, can_expand=False):
     check_keys(table, ("parties", "label_holder", "strategy", "information_distribution"),
                "partition", ("partition_units", "target_weights", "semantic_groups", "hybrid_weights"))
     parties, holder = table["parties"], table["label_holder"]
-    if type(parties) is not int or parties not in (1, 2, 3, 5, 10):
+    if type(parties) is not int or parties not in PARTY_COUNTS:
         raise ValueError("Invalid party count")
     if type(holder) is not int or not 0 <= holder < parties:
         raise ValueError("label_holder must be a zero-based party index")
@@ -54,7 +59,7 @@ def parse_partitions(table, feature_count, can_expand=False):
     if strategy == "FEATURE_IMPORTANCE_CONCENTRATION" and distribution == "BALANCED":
         raise ValueError("Concentration requires an uneven information target")
     units = string_list(table.get("partition_units", ["encoded_column"]), "partition_units")
-    if set(units) - {"encoded_column", "raw_feature_group"}:
+    if set(units) - set(PARTITION_UNITS):
         raise ValueError("Unsupported partition unit")
     if parties > feature_count and (not can_expand or "raw_feature_group" in units):
         raise ValueError("Not enough assignment units for the requested party count")
@@ -89,8 +94,59 @@ def parse_partitions(table, feature_count, can_expand=False):
                                         tuple(weights), groups, hybrid) for unit in units)
 
 
+def validate_semantic_partition(partition, features):
+    if partition.strategy == "SEMANTIC":
+        if set(partition.semantic_groups) != set(features):
+            raise ValueError("SEMANTIC requires exactly one group for every model feature")
+        if len(set(partition.semantic_groups.values())) < partition.parties:
+            raise ValueError("Too few semantic groups for the requested party count")
+
+
+def partition_matrix(table, features, can_expand):
+    name = "partition_matrix"
+    check_keys(table, ("party_counts", "strategies"), name,
+               ("label_holder", "information_distributions", "partition_units", "semantic_groups", "hybrid_weights"))
+    counts = table["party_counts"]
+    if (not isinstance(counts, list) or not counts
+            or any(type(count) is not int or count not in PARTY_COUNTS for count in counts)
+            or len(set(counts)) != len(counts)):
+        raise ValueError(f"{name}.party_counts: expected distinct values from {PARTY_COUNTS}")
+    holder = table.get("label_holder", 0)
+    if type(holder) is not int or holder < 0 or holder >= max(counts):
+        raise ValueError(f"{name}.label_holder: expected a valid zero-based party index")
+    strategies = string_list(table["strategies"], f"{name}.strategies")
+    targets = string_list(table.get("information_distributions", ["UNCONTROLLED"]),
+                          f"{name}.information_distributions")
+    units = string_list(table.get("partition_units", ["encoded_column"]), f"{name}.partition_units")
+    for axis, values, allowed in (("strategies", strategies, STRATEGIES),
+                                  ("information_distributions", targets, INFORMATION_TARGETS),
+                                  ("partition_units", units, PARTITION_UNITS)):
+        unknown = set(values) - set(allowed)
+        if unknown:
+            raise ValueError(f"{name}.{axis}: unsupported values {sorted(unknown)}")
+    partitions, excluded = [], []
+    for count, strategy, target, unit in product(counts, strategies, targets, units):
+        settings = {"parties": count, "label_holder": holder, "strategy": strategy,
+                    "information_distribution": target, "partition_units": [unit]}
+        if strategy == "SEMANTIC":
+            settings["semantic_groups"] = table.get("semantic_groups")
+        if strategy == "HYBRID_OPTIMIZATION":
+            settings["hybrid_weights"] = table.get("hybrid_weights")
+        try:
+            partition, = parse_partitions(settings, len(features), can_expand)
+            validate_semantic_partition(partition, features)
+        except ValueError as exc:
+            excluded.append(f"{strategy}/{target}/{unit}/{count} parties: {exc}")
+        else:
+            partitions.append(partition)
+    if not partitions:
+        raise ValueError(f"{name}: no compatible partitions. {excluded[0]}")
+    return tuple(partitions), tuple(excluded)
+
+
 def parse_profile(raw):
-    check_keys(raw, ("schema_version", "dataset", "split", "trainer", "repeats"), "profile", ("partition",))
+    check_keys(raw, ("schema_version", "dataset", "split", "trainer", "repeats"), "profile",
+               ("partition", "partition_matrix"))
     if type(raw["schema_version"]) is not int or raw["schema_version"] != 1:
         raise ValueError("Unsupported profile schema")
     for name, spec in (("dataset", DatasetSpec), ("split", SplitSpec)):
@@ -169,25 +225,36 @@ def parse_profile(raw):
     arms = string_list(trainer.pop("arms") if "arms" in trainer else [trainer.pop("arm")], "trainer arms")
     validate_arms(trainer["family"], arms)
     trainer["arm"] = arms[0]
-    if ("partition" in raw) != any(arm != "central" for arm in arms):
+    matrix = "partition_matrix" in raw
+    if matrix and "partition" in raw:
+        raise ValueError("Select exactly one of partition and partition_matrix")
+    if (matrix or "partition" in raw) != any(arm != "central" for arm in arms):
         raise ValueError("A partition is required exactly when local arms are selected")
     preparation = data.get("preprocessing")
     can_expand = bool(preparation and preparation["encoding"] == "onehot" and preparation["categorical"])
-    partitions = parse_partitions(raw["partition"], len(data["features"]), can_expand) if "partition" in raw else ()
-    for partition in partitions:
-        if partition.strategy == "SEMANTIC":
-            if set(partition.semantic_groups) != set(data["features"]):
-                raise ValueError("SEMANTIC requires exactly one group for every model feature")
-            if len(set(partition.semantic_groups.values())) < partition.parties:
-                raise ValueError("Too few semantic groups for the requested party count")
-    trainer_spec = parse_trainer(trainer, arms, data["classes"], partitions)
+    excluded = ()
+    if matrix:
+        partitions, excluded = partition_matrix(raw["partition_matrix"], data["features"], can_expand)
+    else:
+        partitions = parse_partitions(raw["partition"], len(data["features"]), can_expand) if "partition" in raw else ()
+        for partition in partitions:
+            validate_semantic_partition(partition, data["features"])
+    trainer_partitions = partitions
+    if matrix and set(arms).intersection((*VERTICAL_ARMS, SECUREBOOST_ARM)):
+        trainer_partitions = tuple(p for p in partitions if p.parties == 2)
+        if not trainer_partitions:
+            raise ValueError("The requested common vertical training arms require a two-party matrix entry")
+        excluded += tuple(f"{p.strategy}/{p.information_distribution}/{p.unit}/{p.parties} parties: "
+                          "common vertical arms require two parties"
+                          for p in partitions if p.parties != 2)
+    trainer_spec = parse_trainer(trainer, arms, data["classes"], trainer_partitions)
     repeats = raw["repeats"]
     if not isinstance(repeats, list) or not repeats or not all(
         type(seed) is int and 0 <= seed < 2**32 for seed in repeats
     ) or len(repeats) != len(set(repeats)):
         raise ValueError("repeats: expected distinct unsigned 32-bit integers")
     return ExperimentProfile(dataset_type(**data), SplitSpec(**split), trainer_spec,
-                             tuple(repeats), arms[1:], partitions)
+                             tuple(repeats), arms[1:], partitions, excluded)
 
 
 def parse_trainer(trainer, arms, classes, partitions):

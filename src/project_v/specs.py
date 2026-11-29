@@ -109,6 +109,7 @@ class ExperimentProfile:
     repeats: tuple[int, ...]
     additional_arms: tuple[str, ...] = ()
     partitions: tuple[RandomPartitionSpec, ...] = ()
+    excluded_partitions: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

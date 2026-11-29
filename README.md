@@ -56,6 +56,28 @@ candidates = [{ max_depth = 3 }, { max_depth = 6 }, { max_depth = 9 }]
 
 `candidates.json` dokumentiert die Fold-Ergebnisse. `winner.json` enthält die Parameter des anschließenden Fits. Bei `party_local` zählt der mittlere Macro-F1 der Parteien pro Fold. Nach diesem Fit werden die drei Fusionsregeln auf separaten Selektionsdaten bestimmt.
 
+## Versuche mit mehreren Partitionen planen
+
+Ein gespeichertes Profil kann anstelle von `[partition]` eine `[partition_matrix]` enthalten. Pro Profil legst du einen Datenvertrag und eine Modellfamilie fest. Die Matrix kombiniert ihre Achsen mit den Seeds und den gewählten Trainingsarmen. Pro Seed wird die zentrale Referenz einmal geplant.
+
+```toml
+[partition_matrix]
+party_counts = [2, 3, 5]
+strategies = ["RANDOM", "CORRELATION_GROUPING"]
+information_distributions = ["UNCONTROLLED", "BALANCED"]
+partition_units = ["encoded_column", "raw_feature_group"]
+label_holder = 0
+```
+
+`plan` schreibt Ausschlussgründe unter `excluded_partitions` ins Manifest. `train --profile … --dry-run` zeigt sie direkt an. Du kannst mit `list` nach Strategie, Parteienzahl und Informationsziel filtern.
+
+```powershell
+python -m project_v plan --profile profiles/study.toml --out outputs/study.json
+python -m project_v list --manifest outputs/study.json --strategy CORRELATION_GROUPING --parties 3
+```
+
+Läufe mit denselben Ausgabewurzeln können berechnete Fitstatistiken über Prozesse hinweg wiederverwenden. Die Wiederverwendung setzt denselben Datenvertrag, dieselbe Code- und Softwareumgebung, geordnete Fit-IDs, Spalten und Statistikparameter einschließlich Seed voraus. Ein Cache-Treffer wird in den Partitionsmetriken protokolliert.
+
 ## SecureBoost mit FATE
 
 Der Arm `secureboost` verwendet FATE Hetero SecureBoost im Standalone-Modus für binäre Klassifikation mit zwei Parteien und festen Modellparametern. Er benötigt `pyfate==2.2.0`. Wenn FATE in einer separaten lokalen Python-Umgebung installiert ist, setze `PROJECT_V_FATE_PYTHON` auf den absoluten Pfad ihres Python-Interpreters. Ein Probelauf mit `--dry-run` zeigt die Konfiguration auch ohne FATE.

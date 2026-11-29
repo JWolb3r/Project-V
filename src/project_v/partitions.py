@@ -80,8 +80,9 @@ def fit_partition(prepared_fit, origins, spec, seed, labels=None, stats_cache=No
         measures = {"correlation", "information"}
         if labels is not None or uses_labels:
             measures.update(("interaction", "relevance"))
-        cache_key = (seed, tuple(prepared_fit.index), columns)
+        cache_key = (seed, tuple(prepared_fit.index), columns, tuple(sorted(measures)))
         fitted = stats_cache.get(cache_key) if stats_cache is not None else None
+        cache_hit = fitted is not None
         if fitted is None:
             fitted = calculate_statistics(prepared_fit, labels, seed, measures)
             if stats_cache is not None:
@@ -91,6 +92,7 @@ def fit_partition(prepared_fit, origins, spec, seed, labels=None, stats_cache=No
         metrics, achieved = diagnostics(fitted, assignment, spec.parties, target)
         metrics["partition_seconds"] = perf_counter() - started
         metrics["partition_memory_bytes"] = None
+        metrics["statistics_cache_hit"] = cache_hit
         statistics = {"uses_labels": uses_labels, "uses_cross_party_statistics":
                       strategy not in ("RANDOM", "SEQUENTIAL", "SEMANTIC"),
                       "diagnostics_use_fit_labels": labels is not None,

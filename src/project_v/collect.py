@@ -17,7 +17,15 @@ def result_digest(directory, checksums):
             with (directory / name).open(encoding="utf-8", newline="") as stream:
                 rows = list(csv.DictReader(stream))
             result[name] = sorted(rows, key=lambda row: row["sample_id"])
-        elif name in {"winner.json", "metrics.json", "fusion.json", "partition.json", "split.json"}:
+        elif name == "partition.json":
+            partition = read_json(directory / name)
+            if "metrics" in partition:
+                partition["metrics"] = {
+                    key: value for key, value in partition["metrics"].items()
+                    if key not in {"partition_seconds", "partition_memory_bytes", "statistics_cache_hit"}
+                }
+            result[name] = partition
+        elif name in {"winner.json", "metrics.json", "fusion.json", "split.json"}:
             result[name] = read_json(directory / name)
         elif name == "pairing.json":
             result[name] = read_json(directory / name)["model_parameters"]

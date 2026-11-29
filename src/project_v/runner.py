@@ -21,6 +21,7 @@ from .hardware import host_memory
 from .planning import environment, run_id as planned_id
 from .transfer import load_central_selection
 from .partitions import prepare_partition
+from .partition_cache import PartitionStatisticsCache
 from .registry import PAIRED_ARMS, SECUREBOOST_ARM, VERTICAL_ARMS, adapter_for
 from .search import search_reference
 from .specs import PartitionSpec, party_trainer, uses_search
@@ -134,6 +135,7 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
         X_fit, y_fit = training_rows(dataset, parts["fit"])
     trainer = run.trainer
     preprocessing = getattr(run.dataset, "preprocessing", None)
+    stats_cache = PartitionStatisticsCache(output, asdict(run.dataset), identity) if local else None
     pairing = None
     if trainer.arm in PAIRED_ARMS:
         reference = central_reference(run)
@@ -151,11 +153,12 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
     searching = uses_search(trainer)
     if searching:
         with phase(directory, run_id, "search"):
-            trainer = search_reference(run, adapter, seeds, X_fit, y_fit, parts["folds"], directory, run_id)
+            trainer = search_reference(run, adapter, seeds, X_fit, y_fit, parts["folds"], directory, run_id,
+                                       stats_cache)
     if local:
         with phase(directory, run_id, "partition"):
             mapping, blocks, scaler = prepare_partition(adapter, X_fit, run.partition, seeds["partition"],
-                                                        preprocessing, y_fit, diagnose=True)
+                                                        preprocessing, y_fit, stats_cache, diagnose=True)
             manifest = mapping.manifest()
             manifest.update(dataset_id=run.dataset.id, dataset_version=run.dataset.version,
                             data_sha256=run.dataset.sha256, fit_ids_sha256=digest(parts["fit"]))
