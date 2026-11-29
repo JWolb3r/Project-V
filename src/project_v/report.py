@@ -45,10 +45,7 @@ def summarize_run(directory, spec):
                  "source": str(source / "winner.json"), "search_fits": 0, "search_seconds": 0.0}
     if arm != "vertical_transfer":
         candidates = read_json(directory / "candidates.json")["candidates"]
-        selection["search_fits"] = sum(
-            len(row["folds"]) for row in candidates
-            if arm != "vertical_hpo" or row["C"] != pairing["central_model_parameters"]["C"]
-        )
+        selection["search_fits"] = sum(len(row["folds"]) for row in candidates)
         selection["search_seconds"] = sum(e["wall_seconds"] for e in phase_events(directory)
                                           if e["phase"] == "search")
     return {"arm": arm, "seed": spec.repeat, "directory": str(directory), "attempt_id": directory.name,
@@ -190,9 +187,8 @@ def render_report(output, report, expected, seeds):
               "Kopien desselben Versuchs zählen einmal. Die Phase central_selection kann den Start eines "
               "zentralen Referenzlaufs einschließen. Phasenzeiten über Arme hinweg können sich daher überschneiden. "
               "Die Phase central_selection misst das Laden des zentralen Gewinners. Dessen eigener Lauf steht separat "
-        "unter central. Die Suchzeit des vertikalen HPO schließt neun Fits ein, da der Transferkandidat bereits "
-        "durch den zentralen Lauf bewertet wurde. Die übrigen drei Kandidaten werden lokal mit je drei Folds "
-        "bewertet. Die zentrale Suchauswahl wird in beiden vertikalen Varianten genutzt. "
+        "unter central. Die vertikale HPO bewertet alle Kandidaten einschließlich des Transferkandidaten "
+        "auf ihren inneren Folds. Der Transferarm übernimmt den zentralen Gewinner direkt. "
         "Der Klartextlauf erfasst keine Transportbytes.",
               "", "| Host | Arm | Phase | Messungen | Wall (s) | CPU (s) |", "|---|---|---|---:|---:|---:|"]
     for c in report["phase_costs"]:

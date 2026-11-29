@@ -8,20 +8,23 @@ from .artifacts import digest, write_json
 from .evaluation import evaluate
 from .partitions import prepare_partition
 from .trainers.vertical import fit_vertical
-from .views import party_blocks
 from .specs import LocalTrainerSpec, party_trainer
 
 
-def _score_model(adapter, trainer, seed, features, labels, validation, truth, classes, scaler=None):
+def _score_model(adapter, trainer, seed, features, labels, validation, truth, classes, scaler=None,
+                 preprocessing=None):
     start = time.perf_counter()
     columns = features.columns.tolist()
     record = {"features": columns}
     try:
-        if scaler is None:
+        if scaler is None and preprocessing is None:
             model = adapter.fit_model(trainer, seed, features, labels)
+        elif scaler is None:
+            model = adapter.fit_model(trainer, seed, features, labels, preprocessing)
         else:
             local_scaler = adapter.local_preparation(scaler, columns)
             model = adapter.fit_local_model(trainer, seed, features, labels, local_scaler)
+            columns = local_scaler.feature_names_in_
     except ValueError as exc:
         record.update(status="failed", error=f"{type(exc).__name__}: {exc}")
     else:
@@ -32,7 +35,8 @@ def _score_model(adapter, trainer, seed, features, labels, validation, truth, cl
     return record
 
 
-def score_fold(adapter, trainer, partition, seeds, X, y, fold, number, classes):
+def score_fold(adapter, trainer, partition, seeds, X, y, fold, number, classes, preprocessing=None,
+               stats_cache=None):
     start = time.perf_counter()
     train, valid = fold["fit"], fold["validation"]
     features, labels = X.loc[train], y.loc[train]
@@ -41,14 +45,15 @@ def score_fold(adapter, trainer, partition, seeds, X, y, fold, number, classes):
               "validation_ids_sha256": digest(valid)}
     if trainer.arm == "central":
         record.update(_score_model(adapter, trainer, seeds["model"], features, labels,
-                                   validation, truth, classes))
+                                   validation, truth, classes, preprocessing=preprocessing))
     else:
-        mapping, blocks, scaler = prepare_partition(adapter, features, partition, seeds["partition"])
+        mapping, blocks, scaler = prepare_partition(adapter, features, partition, seeds["partition"],
+                                                    preprocessing, labels, stats_cache)
         record["assignment_sha256"] = mapping.manifest()["assignment_sha256"]
         if trainer.arm == "vertical_hpo":
             try:
                 model = fit_vertical(trainer, blocks, labels, classes, mapping, scaler)
-                scores = model.predict_blocks(party_blocks(validation, mapping))
+                scores = model.predict_raw(validation)
                 metrics, _ = evaluate(scores, truth, classes)
                 record.update(status="ok", macro_f1=metrics["macro_f1"])
             except ValueError as exc:
@@ -80,11 +85,12 @@ def select_candidate(rows):
 
 def search_reference(run, adapter, seeds, X_fit, y_fit, folds, directory, run_id):
     rows = []
+    stats_cache = {} if run.partition.strategy not in ("identity", "RANDOM") else None
     for index, strength in enumerate(run.trainer.C):
         trainer = replace(run.trainer, C=strength)
         results = [
             score_fold(adapter, trainer, run.partition, seeds, X_fit, y_fit, fold, number,
-                       run.dataset.classes)
+                       run.dataset.classes, getattr(run.dataset, "preprocessing", None), stats_cache)
             for number, fold in enumerate(folds)
         ]
         average = None

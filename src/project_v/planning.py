@@ -1,6 +1,6 @@
 import platform
 from dataclasses import asdict, replace
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 from .artifacts import digest, read_json, write_json
@@ -16,9 +16,14 @@ def environment():
         path.relative_to(root).as_posix(): path.read_text(encoding="utf-8")
         for path in sorted(root.rglob("*.py"))
     }
+    installed = {package: version(package) for package in packages}
+    try:
+        installed["xgboost"] = version("xgboost")
+    except PackageNotFoundError:
+        pass
     return {
         "python": platform.python_version(),
-        "packages": {package: version(package) for package in packages},
+        "packages": installed,
         "source_sha256": digest(sources),
     }
 
@@ -56,10 +61,15 @@ def run_id(run, identity):
 
 
 def write_manifest(path, profile):
+    manifest = build_manifest(profile)
+    write_json(path, manifest)
+    return tuple(manifest["runs"])
+
+
+def build_manifest(profile):
     identity = environment()
     runs = {run_id(run, identity): asdict(run) for run in expand(profile)}
-    write_json(path, {"schema_version": 1, "environment": identity, "runs": runs})
-    return tuple(runs)
+    return {"schema_version": 1, "environment": identity, "runs": runs}
 
 
 def read_manifest(path):
@@ -84,7 +94,7 @@ def read_manifest(path):
         if item["partition"] != asdict(PartitionSpec()):
             partition = item["partition"]
             check_keys(partition, ("parties", "unit", "label_holder", "strategy", "information_distribution"),
-                       "manifest partition")
+                       "manifest partition", ("target_weights", "semantic_groups", "hybrid_weights"))
             profile_data["partition"] = {k: v for k, v in partition.items() if k != "unit"}
             profile_data["partition"]["partition_units"] = [partition["unit"]]
             profile_data["trainer"].pop("party", None)

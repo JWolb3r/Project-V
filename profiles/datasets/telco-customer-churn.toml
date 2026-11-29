@@ -1,0 +1,50 @@
+# Local IBM Telco Customer Churn snapshot. One row per customer.
+data_directory = "TelcoCustomerChurn"
+
+[semantic_groups]
+gender = "demographics"
+SeniorCitizen = "demographics"
+Partner = "demographics"
+Dependents = "demographics"
+tenure = "contract"
+PhoneService = "phone"
+MultipleLines = "phone"
+InternetService = "internet"
+OnlineSecurity = "internet"
+OnlineBackup = "internet"
+DeviceProtection = "internet"
+TechSupport = "internet"
+StreamingTV = "media"
+StreamingMovies = "media"
+Contract = "contract"
+PaperlessBilling = "billing"
+PaymentMethod = "billing"
+MonthlyCharges = "billing"
+TotalCharges = "billing"
+
+[dataset]
+id = "telco-customer-churn"
+version = "sha256-88be4b93fbe0"
+filename = "WA_Fn-UseC_-Telco-Customer-Churn.csv"
+sha256 = "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a"
+id_column = "customerID"
+target = "Churn"
+classes = ["No", "Yes"]
+features = [
+    "gender", "SeniorCitizen", "Partner", "Dependents", "tenure", "PhoneService",
+    "MultipleLines", "InternetService", "OnlineSecurity", "OnlineBackup",
+    "DeviceProtection", "TechSupport", "StreamingTV", "StreamingMovies", "Contract",
+    "PaperlessBilling", "PaymentMethod", "MonthlyCharges", "TotalCharges",
+]
+
+[dataset.preprocessing]
+categorical = [
+    "gender", "SeniorCitizen", "Partner", "Dependents", "PhoneService", "MultipleLines",
+    "InternetService", "OnlineSecurity", "OnlineBackup", "DeviceProtection", "TechSupport",
+    "StreamingTV", "StreamingMovies", "Contract", "PaperlessBilling", "PaymentMethod",
+]
+numeric_imputation = "median"
+categorical_imputation = "most_frequent"
+scaling = "standard"
+encoding = "onehot"
+missing_tokens = [""]

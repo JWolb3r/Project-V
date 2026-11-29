@@ -16,7 +16,7 @@ def central_reference(run):
 def required_files(run):
     trainer = run.trainer
     names = {"run.json", "split.json", "events.jsonl"}
-    if isinstance(trainer.C, tuple) and trainer.arm != "vertical_transfer":
+    if isinstance(getattr(trainer, "C", None), tuple) and trainer.arm != "vertical_transfer":
         names.update(("candidates.json", "winner.json"))
     if trainer.arm != "central":
         names.add("partition.json")

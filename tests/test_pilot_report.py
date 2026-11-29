@@ -32,6 +32,12 @@ class PilotReport(unittest.TestCase):
                 pilot_report(runs, identity, manifest, [root], out)
                 report = read_json(out / "pilot_report.json")
                 self.assertEqual(len(report["pairs"]), 3)
+                for run in report["runs"].values():
+                    expected = 0
+                    if run["arm"] != "vertical_transfer":
+                        candidates = read_json(paths[run["arm"]] / "candidates.json")["candidates"]
+                        expected = sum(len(row["folds"]) for row in candidates)
+                    self.assertEqual(run["selection"]["search_fits"], expected)
                 return next(p for p in report["pairs"] if p["reference"] == "vertical_transfer")
 
             def set_predictions(arm, flip=False):

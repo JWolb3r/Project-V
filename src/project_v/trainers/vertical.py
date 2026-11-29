@@ -7,7 +7,7 @@ import pandas as pd
 from scipy.optimize import minimize
 from scipy.special import expit
 
-from ..views import align_party_blocks
+from ..views import align_party_blocks, raw_party_blocks
 from .sklearn import local_preparation
 
 
@@ -19,11 +19,14 @@ class VerticalModel:
     intercept: float
     classes: tuple
 
+    def predict_raw(self, features):
+        return self.predict_blocks(raw_party_blocks(features, self.mapping))
+
     def predict_blocks(self, raw_blocks):
         ids = next(iter(raw_blocks.values())).index if raw_blocks else []
         if not len(ids) or pd.Index(ids).hasnans:
             raise ValueError("Expected nonempty sample IDs")
-        aligned = align_party_blocks(raw_blocks, self.mapping, ids)
+        aligned = align_party_blocks(raw_blocks, self.mapping, ids, raw=True)
         score = np.full(len(ids), self.intercept)
         for party, frame in aligned.items():
             values = self.scalers[party].transform(frame).to_numpy()

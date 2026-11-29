@@ -1,0 +1,34 @@
+# Use the labelled benchmark split and omit the alternate target from model inputs.
+data_directory = "UNSW_NB15"
+
+[split]
+strategy = "official"
+selection_fraction = 0.2
+test_fraction = 0
+inner_folds = 3
+
+[dataset]
+id = "unsw-nb15-multiclass"
+version = "sha256-734fe6642edf"
+filename = "UNSW_NB15_training-set.csv"
+sha256 = "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559"
+id_column = "id"
+target = "attack_cat"
+classes = ["Normal","Analysis","Backdoor","DoS","Exploits","Fuzzers","Generic","Reconnaissance","Shellcode","Worms"]
+features = [
+    "dur", "proto", "service", "state", "spkts", "dpkts",
+    "sbytes", "dbytes", "rate", "sttl", "dttl", "sload",
+    "dload", "sloss", "dloss", "sinpkt", "dinpkt", "sjit",
+    "djit", "swin", "stcpb", "dtcpb", "dwin", "tcprtt",
+    "synack", "ackdat", "smean", "dmean", "trans_depth", "response_body_len",
+    "ct_srv_src", "ct_state_ttl", "ct_dst_ltm", "ct_src_dport_ltm", "ct_dst_sport_ltm", "ct_dst_src_ltm",
+    "is_ftp_login", "ct_ftp_cmd", "ct_flw_http_mthd", "ct_src_ltm", "ct_srv_dst", "is_sm_ips_ports",
+]
+
+[dataset.csv]
+test_filename = "UNSW_NB15_testing-set.csv"
+test_sha256 = "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+ignored_columns = ["label"]
+
+[dataset.preprocessing]
+categorical = ["proto","service","state"]

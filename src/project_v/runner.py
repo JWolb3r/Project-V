@@ -26,7 +26,7 @@ from .search import search_reference
 from .specs import PartitionSpec, LocalTrainerSpec, party_trainer
 from .splits import derive_seeds, get_or_create_split
 from .trainers.vertical import fit_vertical
-from .views import party_blocks, feature_rows, labels_for, training_rows
+from .views import feature_rows, labels_for, raw_party_columns, training_rows
 
 
 def git_commit():
@@ -60,18 +60,20 @@ def phase(directory, run_id, name):
 
 
 def save_party_fit(output, directory, adapter, trainer, block, labels, scaler, run, identity, model_seed):
+    local_scaler = adapter.local_preparation(scaler, block.columns)
     spec = {
         "version": 1, "dataset": asdict(run.dataset), "fit_ids_sha256": digest(labels.index.tolist()),
         "environment": identity, "trainer": asdict(trainer), "model_seed": model_seed,
-        "features": block.columns.tolist(), "label_holder": run.partition.label_holder,
+        "features": local_scaler.feature_names_in_.tolist(), "label_holder": run.partition.label_holder,
     }
+    if spec["features"] != block.columns.tolist():
+        spec["prepared_features"] = block.columns.tolist()
     fit_id = digest(spec)
     path = directory / "model.joblib"
     reused = cached_local_model(output, fit_id, path)
     if reused:
         model, _ = adapter.load_model(path)
     else:
-        local_scaler = adapter.local_preparation(scaler, block.columns)
         model = adapter.fit_local_model(trainer, model_seed, block, labels, local_scaler)
         adapter.save_model(model, run.dataset.classes, path)
         publish_local_model(output, fit_id, path)
@@ -124,6 +126,7 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
         parts = split["parts"]
         X_fit, y_fit = training_rows(dataset, parts["fit"])
     trainer = run.trainer
+    preprocessing = getattr(run.dataset, "preprocessing", None)
     pairing = None
     if trainer.arm in PAIRED_ARMS:
         reference = central_reference(run)
@@ -138,13 +141,14 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
                            protocol_parameters={})
             if trainer.arm == "vertical_transfer":
                 trainer = replace(trainer, **pairing["central_model_parameters"])
-    searching = isinstance(trainer.C, tuple)
+    searching = isinstance(getattr(trainer, "C", None), tuple)
     if searching:
         with phase(directory, run_id, "search"):
             trainer = search_reference(run, adapter, seeds, X_fit, y_fit, parts["folds"], directory, run_id)
     if local:
         with phase(directory, run_id, "partition"):
-            mapping, blocks, scaler = prepare_partition(adapter, X_fit, run.partition, seeds["partition"])
+            mapping, blocks, scaler = prepare_partition(adapter, X_fit, run.partition, seeds["partition"],
+                                                        preprocessing, y_fit, diagnose=True)
             manifest = mapping.manifest()
             manifest.update(dataset_id=run.dataset.id, dataset_version=run.dataset.version,
                             data_sha256=run.dataset.sha256, fit_ids_sha256=digest(parts["fit"]))
@@ -169,7 +173,7 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
                                                y_fit, scaler, run, identity, seeds["model"])
                 party_models[party] = (model, fit_id, relative)
         else:
-            model = adapter.fit_model(trainer, seeds["model"], X_fit, y_fit)
+            model = adapter.fit_model(trainer, seeds["model"], X_fit, y_fit, preprocessing)
     if joint:
         with phase(directory, run_id, "selection_scores"):
             features = feature_rows(dataset, parts["selection"])
@@ -177,7 +181,7 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
             for party, (model, fit_id, relative) in party_models.items():
                 filename = (relative / "scores.csv").as_posix()
                 party_scores[party] = save_selection_scores(
-                    adapter, model, features.loc[:, mapping.party_columns(party)],
+                    adapter, model, features.loc[:, raw_party_columns(mapping, party)],
                     run.dataset.classes, party, fit_id, directory / filename,
                 )
         with phase(directory, run_id, "fusion"):
@@ -192,10 +196,10 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
         with phase(directory, run_id, "inference"):
             features = feature_rows(dataset, parts["test"])
             if vertical:
-                scores = model.predict_blocks(party_blocks(features, mapping))
+                scores = model.predict_raw(features)
             else:
                 if local:
-                    features = features.loc[:, mapping.party_columns(trainer.party)]
+                    features = features.loc[:, raw_party_columns(mapping, trainer.party)]
                 scores = adapter.predict_scores(model, features, run.dataset.classes)
         with phase(directory, run_id, "evaluation"):
             metrics, predictions = evaluate(scores, labels_for(dataset, parts["test"]), run.dataset.classes)

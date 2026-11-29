@@ -1,0 +1,27 @@
+# Time is elapsed seconds. Rows with the same timestamp stay together.
+data_directory = "CreditCardFraudDetection"
+
+[split]
+strategy = "chronological"
+selection_fraction = 0.2
+test_fraction = 0.2
+inner_folds = 3
+
+[dataset]
+id = "credit-card-fraud"
+version = "sha256-d9ae10699d16"
+filename = "creditcard.csv"
+sha256 = "d9ae10699d163a23d8639b64709a1ea597862458af3ce03632602bb30f273f86"
+id_column = ""
+target = "Class"
+classes = ["0","1"]
+features = [
+    "Time", "V1", "V2", "V3", "V4", "V5",
+    "V6", "V7", "V8", "V9", "V10", "V11",
+    "V12", "V13", "V14", "V15", "V16", "V17",
+    "V18", "V19", "V20", "V21", "V22", "V23",
+    "V24", "V25", "V26", "V27", "V28", "Amount",
+]
+
+[dataset.csv]
+time_column = "Time"

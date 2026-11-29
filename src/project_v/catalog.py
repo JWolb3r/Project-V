@@ -1,0 +1,82 @@
+"""Resolve catalog selections to the same profile used by the manifest planner."""
+
+import tomllib
+from pathlib import PureWindowsPath
+
+from .config import check_keys, parse_profile
+from .partition_strategies import INFORMATION_TARGETS, STRATEGIES
+from .registry import PAIRED_ARMS, TRAINERS
+
+
+def dataset_names(profiles):
+    directory = profiles / "datasets"
+    if not directory.is_dir():
+        raise ValueError(f"Dataset catalog not found: {directory}")
+    return sorted(path.stem for path in directory.glob("*.toml"))
+
+
+def select_profile(args):
+    if args.dataset not in dataset_names(args.profiles):
+        raise ValueError(f"Unknown dataset: {args.dataset}. See 'catalog'.")
+    with (args.profiles / "datasets" / f"{args.dataset}.toml").open("rb") as stream:
+        entry = tomllib.load(stream)
+    check_keys(entry, ("dataset", "data_directory"), "catalog entry", ("split", "semantic_groups"))
+    dataset = entry["dataset"]
+    if not isinstance(dataset, dict) or dataset.get("id") != args.dataset:
+        raise ValueError("Dataset ID must match its catalog filename")
+    overrides = {name: getattr(args, name) for name in (
+        "numeric_imputation", "categorical_imputation", "scaling", "encoding",
+    ) if getattr(args, name) is not None}
+    if overrides:
+        preparation = dataset.setdefault("preprocessing", {})
+        preparation.update(overrides)
+        if overrides.get("encoding") == "onehot":
+            preparation.pop("categories", None)
+    directory = entry["data_directory"]
+    if (not isinstance(directory, str) or directory in ("", ".", "..")
+            or PureWindowsPath(directory).name != directory):
+        raise ValueError("data_directory must be a folder name relative to --data-root")
+
+    arms = args.arm or ["central"]
+    paired = bool(set(arms).intersection(PAIRED_ARMS))
+    regularization = args.regularization
+    if regularization is None:
+        regularization = [0.01, 0.1, 1.0, 10.0] if paired else [1.0]
+    raw = {
+        "schema_version": 1,
+        "dataset": dataset,
+        "repeats": args.seed or [42],
+        "split": entry.get("split", {"strategy": "stratified", "selection_fraction": 0.2,
+                                   "test_fraction": 0.2, "inner_folds": 3}),
+        "trainer": {"family": args.family, "arms": arms},
+    }
+    if args.family == "logistic":
+        raw["trainer"].update(C=regularization if paired or len(regularization) > 1 else regularization[0],
+                              max_iter=500 if args.max_iter is None else args.max_iter)
+    elif args.regularization is not None or args.max_iter is not None:
+        raise ValueError("Use a saved profile with trainer.parameters to override this family's defaults")
+    if any(arm != "central" for arm in arms):
+        raw["partition"] = {
+            "parties": 2 if args.parties is None else args.parties,
+            "label_holder": 0 if args.label_holder is None else args.label_holder,
+            "strategy": args.strategy or "RANDOM",
+            "information_distribution": args.information_distribution or "UNCONTROLLED",
+            "partition_units": args.partition_unit or ["encoded_column"],
+        }
+        if args.target_weights is not None:
+            raw["partition"]["target_weights"] = args.target_weights
+        if args.strategy == "SEMANTIC":
+            raw["partition"]["semantic_groups"] = entry.get("semantic_groups")
+    elif any(value is not None for value in (args.parties, args.label_holder, args.strategy,
+                                             args.information_distribution, args.partition_unit,
+                                             args.target_weights)):
+        raise ValueError("Partition options require a partitioned training arm")
+    return parse_profile(raw), args.data_root / directory
+
+
+def describe_catalog(profiles):
+    lines = ["Datasets:", *dataset_names(profiles), "", "Training families and arms:"]
+    for family, (_, arms) in sorted(TRAINERS.items()):
+        lines.append(f"{family}\t{', '.join(arms)}")
+    lines.extend(("", "Partition strategies:", *STRATEGIES, "", "Information targets:", *INFORMATION_TARGETS))
+    return "\n".join(lines)

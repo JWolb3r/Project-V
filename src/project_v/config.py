@@ -4,8 +4,10 @@ import tomllib
 from dataclasses import fields
 from pathlib import Path, PureWindowsPath
 
-from .registry import PAIRED_ARMS, VERTICAL_ARMS, validate_arms
-from .specs import DatasetSpec, ExperimentProfile, RandomPartitionSpec, SplitSpec, TrainerSpec
+from .partition_strategies import HYBRID_WEIGHTS, INFORMATION_TARGETS, STRATEGIES
+from .registry import CENTRAL_DEFAULTS, PAIRED_ARMS, VERTICAL_ARMS, validate_arms
+from .specs import (CentralEstimatorSpec, CsvDatasetSpec, DatasetSpec, ExperimentProfile, PreparedDatasetSpec,
+                    OptimizedPartitionSpec, RandomPartitionSpec, SplitSpec, TrainerSpec)
 
 
 def check_keys(table, required, context, optional=()):
@@ -33,20 +35,58 @@ def positive_number(value, name):
     return float(value)
 
 
-def parse_partitions(table, feature_count):
+def parse_partitions(table, feature_count, can_expand=False):
     check_keys(table, ("parties", "label_holder", "strategy", "information_distribution"),
-               "partition", ("partition_units",))
+               "partition", ("partition_units", "target_weights", "semantic_groups", "hybrid_weights"))
     parties, holder = table["parties"], table["label_holder"]
-    if type(parties) is not int or parties not in (1, 2, 3, 5, 10) or parties > feature_count:
-        raise ValueError("Invalid party count for this numeric dataset")
+    if type(parties) is not int or parties not in (1, 2, 3, 5, 10):
+        raise ValueError("Invalid party count")
     if type(holder) is not int or not 0 <= holder < parties:
         raise ValueError("label_holder must be a zero-based party index")
-    if (table["strategy"], table["information_distribution"]) != ("RANDOM", "UNCONTROLLED"):
-        raise ValueError("Development profiles support RANDOM with UNCONTROLLED")
+    strategy, distribution = table["strategy"], table["information_distribution"]
+    if strategy not in STRATEGIES or not isinstance(distribution, str) or distribution not in INFORMATION_TARGETS:
+        raise ValueError("Unsupported partition strategy or information distribution")
+    if strategy in ("RANDOM", "SEQUENTIAL", "SEMANTIC") and (
+            distribution != "UNCONTROLLED" or table.get("target_weights")):
+        raise ValueError(f"{strategy} requires UNCONTROLLED without explicit information weights")
+    if strategy == "FEATURE_IMPORTANCE_BALANCING" and distribution not in ("UNCONTROLLED", "BALANCED"):
+        raise ValueError("Balancing requires an even information target")
+    if strategy == "FEATURE_IMPORTANCE_CONCENTRATION" and distribution == "BALANCED":
+        raise ValueError("Concentration requires an uneven information target")
     units = string_list(table.get("partition_units", ["encoded_column"]), "partition_units")
     if set(units) - {"encoded_column", "raw_feature_group"}:
         raise ValueError("Unsupported partition unit")
-    return tuple(RandomPartitionSpec(parties, holder, unit) for unit in units)
+    if parties > feature_count and (not can_expand or "raw_feature_group" in units):
+        raise ValueError("Not enough assignment units for the requested party count")
+    weights = table.get("target_weights", [])
+    if (not isinstance(weights, list)
+            or weights and (len(weights) != parties
+                            or any(type(w) not in (int, float) or not math.isfinite(w) or w < 0 for w in weights)
+                            or not math.isclose(sum(weights), 1.0, abs_tol=1e-9))):
+        raise ValueError("Information weights must be nonnegative, sum to one and match the parties")
+    if weights:
+        evenly = max(weights) - min(weights) < 1e-3
+        if (strategy == "FEATURE_IMPORTANCE_BALANCING" and not evenly
+                or strategy == "FEATURE_IMPORTANCE_CONCENTRATION" and evenly):
+            raise ValueError("Information weights contradict the partition strategy")
+    groups = table.get("semantic_groups")
+    if strategy == "SEMANTIC":
+        if not isinstance(groups, dict) or not groups or any(not isinstance(g, str) or not g for g in groups.values()):
+            raise ValueError("SEMANTIC requires a group name for every raw feature")
+    elif groups is not None:
+        raise ValueError("Semantic groups require the SEMANTIC strategy")
+    hybrid = table.get("hybrid_weights")
+    if hybrid is not None:
+        if strategy != "HYBRID_OPTIMIZATION":
+            raise ValueError("Hybrid weights require HYBRID_OPTIMIZATION")
+        check_keys(hybrid, HYBRID_WEIGHTS, "partition.hybrid_weights")
+        if (any(type(w) not in (int, float) or not math.isfinite(w) or w < 0 for w in hybrid.values())
+                or not math.isclose(sum(hybrid.values()), 1.0, abs_tol=1e-9)):
+            raise ValueError("Hybrid weights must be nonnegative and sum to one")
+    if strategy == "RANDOM":
+        return tuple(RandomPartitionSpec(parties, holder, unit) for unit in units)
+    return tuple(OptimizedPartitionSpec(parties, holder, unit, strategy, distribution,
+                                        tuple(weights), groups, hybrid) for unit in units)
 
 
 def parse_profile(raw):
@@ -54,10 +94,14 @@ def parse_profile(raw):
     if type(raw["schema_version"]) is not int or raw["schema_version"] != 1:
         raise ValueError("Unsupported profile schema")
     for name, spec in (("dataset", DatasetSpec), ("split", SplitSpec)):
-        check_keys(raw[name], [f.name for f in fields(spec)], name)
+        optional = ("preprocessing", "csv") if name == "dataset" else ()
+        check_keys(raw[name], [f.name for f in fields(spec)], name, optional)
 
     data = raw["dataset"].copy()
     for key in ("id", "version", "filename", "sha256", "id_column", "target"):
+        if key == "id_column" and data[key] in (None, "") and "csv" in data:
+            data[key] = None
+            continue
         if not isinstance(data[key], str) or not data[key].strip():
             raise ValueError(f"dataset.{key}: expected non-empty string")
     filename = data["filename"]
@@ -70,16 +114,55 @@ def parse_profile(raw):
     columns = (data["id_column"], data["target"], *data["features"])
     if len(columns) != len(set(columns)) or len(data["classes"]) < 2:
         raise ValueError("Dataset requires distinct columns and at least two classes")
+    dataset_type = DatasetSpec
+    if "preprocessing" in data:
+        data["preprocessing"] = parse_preprocessing(data["preprocessing"], data["features"])
+        dataset_type = PreparedDatasetSpec
+    if "csv" in data:
+        csv = data["csv"]
+        check_keys(csv, (), "dataset.csv", ("delimiter", "ignored_columns", "group_column",
+                                             "time_column", "test_filename", "test_sha256"))
+        delimiter = csv.get("delimiter", ",")
+        if delimiter not in (",", ";", "\t"):
+            raise ValueError("Unsupported CSV delimiter")
+        ignored = csv.get("ignored_columns", [])
+        if not isinstance(ignored, list) or (ignored and set(string_list(ignored, "ignored_columns")).intersection(columns)):
+            raise ValueError("Ignored CSV columns must be distinct from model inputs, ID and target")
+        if "group_column" in csv and csv["group_column"] not in ignored:
+            raise ValueError("The group column must be listed in ignored_columns")
+        if "time_column" in csv and csv["time_column"] not in data["features"]:
+            raise ValueError("The time column must be a numeric feature")
+        if "test_filename" in csv or "test_sha256" in csv:
+            filename, checksum = csv.get("test_filename"), csv.get("test_sha256")
+            if (not isinstance(filename, str) or filename in ("", ".", "..", data["filename"])
+                    or PureWindowsPath(filename).name != filename
+                    or not isinstance(checksum, str) or not re.fullmatch("[0-9a-f]{64}", checksum)):
+                raise ValueError("Official test data requires a distinct filename and a lowercase SHA-256 digest")
+        data["csv"] = {**csv, "delimiter": delimiter, "ignored_columns": ignored}
+        data.setdefault("preprocessing", parse_preprocessing({}, data["features"]))
+        dataset_type = CsvDatasetSpec
 
     split = raw["split"].copy()
-    for key in ("test_fraction", "selection_fraction"):
-        split[key] = positive_number(split[key], key)
-    if split["strategy"] != "stratified" or split["test_fraction"] + split["selection_fraction"] >= 1:
-        raise ValueError("Expected a stratified split with a positive fit fraction")
+    strategy = split["strategy"]
+    split["selection_fraction"] = positive_number(split["selection_fraction"], "selection_fraction")
+    if strategy == "official":
+        if type(split["test_fraction"]) not in (int, float) or split["test_fraction"] != 0:
+            raise ValueError("The official test split uses the full test file and requires test_fraction = 0")
+    else:
+        split["test_fraction"] = positive_number(split["test_fraction"], "test_fraction")
+    required_field = {"grouped": "group_column", "chronological": "time_column", "official": "test_filename"}
+    if strategy not in ("stratified", *required_field):
+        raise ValueError("Unsupported split strategy")
+    if strategy in required_field and required_field[strategy] not in data.get("csv", {}):
+        raise ValueError(f"{strategy} split requires dataset.csv.{required_field[strategy]}")
+    if "test_filename" in data.get("csv", {}) and strategy != "official":
+        raise ValueError("The supplied test file requires the official split")
+    if split["test_fraction"] + split["selection_fraction"] >= 1:
+        raise ValueError("Expected a positive fit fraction")
     if type(split["inner_folds"]) is not int or split["inner_folds"] < 2:
         raise ValueError("inner_folds must be an integer >= 2")
 
-    check_keys(raw["trainer"], ("family", "C", "max_iter"), "trainer", ("arm", "arms"))
+    check_keys(raw["trainer"], ("family",), "trainer", ("arm", "arms", "C", "max_iter", "parameters"))
     trainer = raw["trainer"].copy()
     if ("arm" in trainer) == ("arms" in trainer):
         raise ValueError("Select exactly one of trainer.arm and trainer.arms")
@@ -88,7 +171,41 @@ def parse_profile(raw):
     trainer["arm"] = arms[0]
     if ("partition" in raw) != any(arm != "central" for arm in arms):
         raise ValueError("A partition is required exactly when local arms are selected")
-    partitions = parse_partitions(raw["partition"], len(data["features"])) if "partition" in raw else ()
+    preparation = data.get("preprocessing")
+    can_expand = bool(preparation and preparation["encoding"] == "onehot" and preparation["categorical"])
+    partitions = parse_partitions(raw["partition"], len(data["features"]), can_expand) if "partition" in raw else ()
+    for partition in partitions:
+        if partition.strategy == "SEMANTIC":
+            if set(partition.semantic_groups) != set(data["features"]):
+                raise ValueError("SEMANTIC requires exactly one group for every model feature")
+            if len(set(partition.semantic_groups.values())) < partition.parties:
+                raise ValueError("Too few semantic groups for the requested party count")
+    trainer_spec = parse_trainer(trainer, arms, data["classes"], partitions)
+    repeats = raw["repeats"]
+    if not isinstance(repeats, list) or not repeats or not all(
+        type(seed) is int and 0 <= seed < 2**32 for seed in repeats
+    ) or len(repeats) != len(set(repeats)):
+        raise ValueError("repeats: expected distinct unsigned 32-bit integers")
+    return ExperimentProfile(dataset_type(**data), SplitSpec(**split), trainer_spec,
+                             tuple(repeats), arms[1:], partitions)
+
+
+def parse_trainer(trainer, arms, classes, partitions):
+    family = trainer["family"]
+    if family != "logistic":
+        check_keys(trainer, ("family", "arm"), "trainer", ("parameters",))
+        defaults = CENTRAL_DEFAULTS[family]
+        overrides = trainer.get("parameters", {})
+        check_keys(overrides, (), "trainer.parameters", defaults)
+        parameters = {**defaults, **overrides}
+        for key, value in parameters.items():
+            if type(defaults[key]) is int and (type(value) is not int or value < 1):
+                raise ValueError(f"trainer.parameters.{key}: expected a positive integer")
+            if type(defaults[key]) is float:
+                parameters[key] = positive_number(value, f"trainer.parameters.{key}")
+        return CentralEstimatorSpec(family, trainer["arm"], parameters)
+
+    check_keys(trainer, ("family", "arm", "C", "max_iter"), "logistic trainer")
     regularization = trainer["C"]
     if isinstance(regularization, list):
         candidates = tuple(positive_number(value, "trainer.C") for value in regularization)
@@ -100,21 +217,54 @@ def parse_profile(raw):
     if type(trainer["max_iter"]) is not int or trainer["max_iter"] < 1:
         raise ValueError("trainer.max_iter must be a positive integer")
     if set(VERTICAL_ARMS).intersection(arms):
-        if len(data["classes"]) != 2 or any(p.parties != 2 for p in partitions):
+        if len(classes) != 2 or any(p.parties != 2 for p in partitions):
             raise ValueError("Plaintext control requires binary classification and two parties")
         if set(PAIRED_ARMS).intersection(arms) and not isinstance(trainer["C"], tuple):
             raise ValueError("Transfer and vertical HPO require a list of central candidates")
         if "vertical_plaintext" in arms and isinstance(trainer["C"], tuple):
             raise ValueError("Plaintext control requires a fixed C")
-    repeats = raw["repeats"]
-    if not isinstance(repeats, list) or not repeats or not all(
-        type(seed) is int and 0 <= seed < 2**32 for seed in repeats
-    ) or len(repeats) != len(set(repeats)):
-        raise ValueError("repeats: expected distinct unsigned 32-bit integers")
-    return ExperimentProfile(DatasetSpec(**data), SplitSpec(**split), TrainerSpec(**trainer),
-                             tuple(repeats), arms[1:], partitions)
+    return TrainerSpec(**trainer)
 
 
 def load_profile(path: Path) -> ExperimentProfile:
     with path.open("rb") as stream:
         return parse_profile(tomllib.load(stream))
+
+
+def parse_preprocessing(table, features):
+    methods = {
+        "numeric_imputation": ("mean", "median", "constant"),
+        "categorical_imputation": ("most_frequent", "constant"),
+        "scaling": ("standard", "minmax", "robust", "none"),
+        "encoding": ("onehot", "ordinal"),
+    }
+    check_keys(table, (), "preprocessing", (*methods, "categorical", "missing_tokens",
+                                          "numeric_fill", "categorical_fill", "categories",
+                                          "onehot_min_frequency"))
+    settings = table.copy()
+    for name, choices in methods.items():
+        settings.setdefault(name, choices[0])
+        if settings[name] not in choices:
+            raise ValueError(f"preprocessing.{name}: expected one of {choices}")
+    categorical = settings.setdefault("categorical", [])
+    if categorical:
+        string_list(categorical, "preprocessing.categorical")
+    if not isinstance(categorical, list) or set(categorical) - set(features):
+        raise ValueError("preprocessing.categorical: expected declared raw features")
+    missing = settings.setdefault("missing_tokens", [""])
+    if not isinstance(missing, list) or not all(isinstance(item, str) for item in missing):
+        raise ValueError("preprocessing.missing_tokens: expected strings")
+    numeric_fill = settings.setdefault("numeric_fill", 0)
+    if type(numeric_fill) not in (int, float) or not math.isfinite(numeric_fill):
+        raise ValueError("preprocessing.numeric_fill: expected a finite number")
+    if not isinstance(settings.setdefault("categorical_fill", "<missing>"), str):
+        raise ValueError("preprocessing.categorical_fill: expected a string")
+    minimum = settings.get("onehot_min_frequency")
+    if minimum is not None and (settings["encoding"] != "onehot" or type(minimum) is not int or minimum < 2):
+        raise ValueError("onehot_min_frequency requires One-Hot encoding and an integer >= 2")
+    categories = settings.setdefault("categories", {})
+    expected = categorical if settings["encoding"] == "ordinal" else ()
+    check_keys(categories, expected, "preprocessing.categories")
+    for feature, order in categories.items():
+        string_list(order, f"preprocessing.categories.{feature}")
+    return settings

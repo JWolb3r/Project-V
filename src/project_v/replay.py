@@ -7,6 +7,7 @@ import numpy as np
 
 from .artifacts import digest, file_hash, read_json
 from .fusion import predict_fusion
+from .preprocessing import ColumnPreparation
 from .registry import adapter_for
 
 
@@ -27,9 +28,11 @@ class FusionModel:
                 raise ValueError(f"Unexpected raw feature columns for party {party}")
             if block.index.hasnans or not block.index.is_unique or block.empty:
                 raise ValueError(f"Expected nonempty, unique sample IDs for party {party}")
-            features = block.loc[:, columns].astype(float)
-            if not np.isfinite(features.to_numpy()).all():
-                raise ValueError(f"Expected finite raw features for party {party}")
+            features = block.loc[:, columns]
+            if not isinstance(model.steps[0][1], ColumnPreparation):
+                features = features.astype(float)
+                if not np.isfinite(features.to_numpy()).all():
+                    raise ValueError(f"Expected finite raw features for party {party}")
             scores[party] = adapter.predict_scores(model, features, self.state["classes"])
         probabilities = predict_fusion(self.state, scores)
         result = probabilities.add_prefix("score_")

@@ -1,0 +1,24 @@
+# Prediction before the contact outcome is known. The call duration is excluded.
+data_directory = "UCIBankMarketing"
+
+[dataset]
+id = "bank-marketing"
+version = "sha256-ada45d7c04ac"
+filename = "bank-full.csv"
+sha256 = "ada45d7c04ac65e4bf1a0a27996e73510848c28095dd40df9f5d4c153af67931"
+id_column = ""
+target = "y"
+classes = ["no","yes"]
+features = [
+    "age", "job", "marital", "education", "default", "balance",
+    "housing", "loan", "contact", "day", "month", "campaign",
+    "pdays", "previous", "poutcome",
+]
+
+[dataset.csv]
+delimiter = ";"
+ignored_columns = ["duration"]
+
+[dataset.preprocessing]
+categorical = ["job","marital","education","default","housing","loan","contact","month","poutcome"]
+numeric_imputation = "median"

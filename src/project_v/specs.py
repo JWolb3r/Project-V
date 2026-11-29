@@ -14,6 +14,16 @@ class DatasetSpec:
 
 
 @dataclass(frozen=True)
+class PreparedDatasetSpec(DatasetSpec):
+    preprocessing: dict
+
+
+@dataclass(frozen=True)
+class CsvDatasetSpec(PreparedDatasetSpec):
+    csv: dict
+
+
+@dataclass(frozen=True)
 class SplitSpec:
     strategy: str
     selection_fraction: float
@@ -37,6 +47,13 @@ class RandomPartitionSpec:
 
 
 @dataclass(frozen=True)
+class OptimizedPartitionSpec(RandomPartitionSpec):
+    target_weights: tuple[float, ...] = ()
+    semantic_groups: dict | None = None
+    hybrid_weights: dict | None = None
+
+
+@dataclass(frozen=True)
 class TrainerSpec:
     family: str
     arm: str
@@ -49,6 +66,13 @@ class LocalTrainerSpec(TrainerSpec):
     party: int
 
 
+@dataclass(frozen=True)
+class CentralEstimatorSpec:
+    family: str
+    arm: str
+    parameters: dict
+
+
 def party_trainer(trainer, party, holder):
     arm = "label_holder_local" if party == holder else "party_local"
     return LocalTrainerSpec(trainer.family, arm, trainer.C, trainer.max_iter, party)
@@ -58,7 +82,7 @@ def party_trainer(trainer, party, holder):
 class ExperimentProfile:
     dataset: DatasetSpec
     split: SplitSpec
-    trainer: TrainerSpec
+    trainer: TrainerSpec | CentralEstimatorSpec
     repeats: tuple[int, ...]
     additional_arms: tuple[str, ...] = ()
     partitions: tuple[RandomPartitionSpec, ...] = ()
@@ -68,6 +92,6 @@ class ExperimentProfile:
 class RunSpec:
     dataset: DatasetSpec
     split: SplitSpec
-    trainer: TrainerSpec
+    trainer: TrainerSpec | CentralEstimatorSpec
     repeat: int
     partition: PartitionSpec | RandomPartitionSpec = PartitionSpec()
