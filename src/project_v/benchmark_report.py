@@ -44,6 +44,18 @@ def comparison_key(spec):
     return digest([asdict(spec.dataset), asdict(spec.split), spec.repeat, trainer])
 
 
+def search_work(directory):
+    candidates = read_json(directory / "candidates.json")["candidates"]
+    counts = Counter()
+    for candidate in candidates:
+        for fold in candidate["folds"]:
+            for scoring in fold.get("parties", [fold]):
+                counts["attempted_evaluations"] += 1
+                counts["reused_evaluations"] += int(scoring.get("reused", False))
+    return {"candidates": len(candidates), **counts,
+            "new_evaluations": counts["attempted_evaluations"] - counts["reused_evaluations"]}
+
+
 def summarize_run(spec, summary, datasets, data_root):
     row = {**summary, "dataset": spec.dataset.id, "family": spec.trainer.family,
            "seed": spec.repeat, "partition": asdict(spec.partition),
@@ -61,6 +73,8 @@ def summarize_run(spec, summary, datasets, data_root):
         row["partition_metrics"] = read_json(directory / "partition.json").get("metrics", {})
     if (directory / "winner.json").is_file():
         row["selection"] = read_json(directory / "winner.json")
+        if (directory / "candidates.json").is_file():
+            row["search_work"] = search_work(directory)
     if (directory / "pairing.json").is_file():
         row["pairing"] = read_json(directory / "pairing.json")
     if (directory / "fusion.json").is_file():
@@ -191,8 +205,8 @@ def render(path, report):
                   "Fit und Inferenz sind getrennte Phasen. Der Fit eines kNN-Laufs umfasst einen etwaigen Indexaufbau. "
                   "Bei Fusion wird die Testinferenz im Bericht separat gemessen. Der JSON-Bericht enthält "
                   "Messhosts, Phasenereignisse, Hyperparameter, Partitionsdetails und vollständige Lauf-IDs.", "",
-                  "| Lauf | Fit (s) | Inferenz (s) | Test-Replay je Fusionsregel (s) | RSS-Zuwachs bei Partitionierung (Bytes) | Kommunikationsbytes |",
-                  "|---:|---:|---:|---|---:|---:|"])
+                  "| Lauf | Suche (s) | Neue / wiederverwendete Bewertungen | Fit (s) | Inferenz (s) | Test-Replay je Fusionsregel (s) | RSS-Zuwachs (Bytes) | Kommunikationsbytes |",
+                  "|---:|---:|---:|---:|---:|---|---:|---:|"])
     for key, row in rows.items():
         if row["status"] != "complete":
             continue
@@ -201,7 +215,10 @@ def render(path, report):
                            for item in row["results"] if "replay_inference_seconds" in item)
         memory = row.get("partition_metrics", {}).get("partition_memory_bytes")
         communication = row["communication_bytes"]
-        lines.append(f"| {labels[key]} | {times.get('fit', '–')} | {times.get('inference', '–')} | "
+        work = row.get("search_work")
+        evaluations = f"{work['new_evaluations']} / {work['reused_evaluations']}" if work else "–"
+        lines.append(f"| {labels[key]} | {times.get('search', '–')} | {evaluations} | "
+                     f"{times.get('fit', '–')} | {times.get('inference', '–')} | "
                      f"{replay or '–'} | {memory if memory is not None else '–'} | "
                      f"{communication if communication is not None else '–'} |")
     lines.extend(["", "– kennzeichnet einen fehlenden oder nicht anwendbaren Wert.", "",

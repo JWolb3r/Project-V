@@ -80,6 +80,8 @@ Läufe mit denselben Ausgabewurzeln können berechnete Fitstatistiken über Proz
 
 `collect` fasst verschiedene Partitionskonfigurationen mit derselben tatsächlichen Zuordnung unter `equivalent_partitions` zusammen. Eine Gruppe enthält die zugehörigen Lauf-IDs und einen Repräsentanten für die Partitionsauswertung. Die Zuordnung der Spalten zu Parteien, der Labelhalter, die Datensplits und bei der Suche auch die inneren Fold-Zuordnungen müssen übereinstimmen. Ergebnisse und Kosten bleiben pro Lauf nachvollziehbar.
 
+Bei lokalen Modellen kann die Hyperparametersuche erfolgreiche Kandidatenbewertungen aus demselben Ausgabeordner wiederverwenden. Die Wiederverwendung verlangt denselben Datenvertrag, dieselbe Code- und Softwareumgebung, dieselben geordneten Fit- und Validierungszeilen, dieselben vorbereiteten Spalten und dieselbe Modellkonfiguration einschließlich Seed. `candidates.json` kennzeichnet wiederverwendete Bewertungen. Die finalen lokalen Modelle werden über den vorhandenen Modellcache wiederverwendet. Der Benchmarkbericht zählt neue und wiederverwendete Kandidatenbewertungen getrennt. Für eine Messung mit leerem Cache verwende einen neuen Ausgabeordner.
+
 `partition.json` enthält für die finale Partitionierung die residenten Bytes des Prozesses zu Beginn und die höchste gemessene Belegung während der Phase. `partition_memory_bytes` gibt deren Differenz an. Die Stichproben erfolgen etwa alle 10 ms sowie am Anfang und Ende. Sehr kurze Speicherpeaks können zwischen Stichproben liegen. Die Messung beginnt nach dem Vorverarbeitungsfit und erfasst die Zuordnung samt Diagnostik.
 
 ## SecureBoost mit FATE

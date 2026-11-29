@@ -1,14 +1,14 @@
 """Select a reference model or a shared configuration for local party models."""
 
 import time
-from dataclasses import replace
+from dataclasses import asdict, replace
 from statistics import mean
 
-from .artifacts import digest, write_json
+from .artifacts import digest, read_json, write_json
 from .evaluation import evaluate
 from .partitions import prepare_partition
 from .trainers.vertical import fit_vertical
-from .specs import (CentralEstimatorSpec, LocalEstimatorSpec, LocalTrainerSpec,
+from .specs import (CentralEstimatorSpec, LocalEstimatorSpec,
                     SearchEstimatorSpec, party_trainer)
 
 
@@ -35,8 +35,36 @@ def _score_model(adapter, trainer, seed, features, labels, validation, truth, cl
     return record
 
 
+def score_local_candidate(adapter, trainer, seeds, block, labels, validation, truth, classes, scaler,
+                          namespace, cache):
+    if cache is None:
+        return _score_model(adapter, trainer, seeds["model"], block, labels, validation, truth, classes, scaler)
+    key = digest({
+        "namespace": namespace, "trainer": asdict(trainer), "model_seed": seeds["model"],
+        "fit_ids": block.index.tolist(), "validation_ids": validation.index.tolist(),
+        "prepared_features": list(block.columns),
+    })
+    path = cache / f"{key}.json"
+    started = time.perf_counter()
+    try:
+        saved = read_json(path)
+        score = saved["score"]
+        if (saved["key"] == key and saved["score_sha256"] == digest(score)
+                and score["features"] == block.columns.tolist() and score["status"] == "ok"
+                and type(score["macro_f1"]) in (int, float) and 0 <= score["macro_f1"] <= 1):
+            return {**score, "wall_seconds": time.perf_counter() - started,
+                    "reused": True, "score_cache_key": key}
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    result = _score_model(adapter, trainer, seeds["model"], block, labels, validation, truth, classes, scaler)
+    if result["status"] == "ok":
+        score = {name: result[name] for name in ("features", "status", "macro_f1")}
+        write_json(path, {"key": key, "score": score, "score_sha256": digest(score)})
+    return {**result, "wall_seconds": time.perf_counter() - started, "reused": False, "score_cache_key": key}
+
+
 def score_fold(adapter, trainer, partition, seeds, X, y, fold, number, classes, preprocessing=None,
-               stats_cache=None):
+               stats_cache=None, score_namespace=None, score_cache=None):
     start = time.perf_counter()
     train, valid = fold["fit"], fold["validation"]
     features, labels = X.loc[train], y.loc[train]
@@ -65,8 +93,8 @@ def score_fold(adapter, trainer, partition, seeds, X, y, fold, number, classes, 
         results = []
         for party in parties:
             spec = party_trainer(trainer, party, partition.label_holder)
-            score = _score_model(adapter, spec, seeds["model"], blocks[party], labels,
-                                 validation, truth, classes, scaler)
+            score = score_local_candidate(adapter, spec, seeds, blocks[party], labels, validation, truth,
+                                          classes, scaler, score_namespace, score_cache)
             results.append({"party": party, **score})
         if individual:
             record.update(results[0])
@@ -83,10 +111,12 @@ def select_candidate(rows):
     return max(valid, key=lambda row: row["mean_macro_f1"], default=None)
 
 
-def search_reference(run, adapter, seeds, X_fit, y_fit, folds, directory, run_id, stats_cache=None):
+def search_reference(run, adapter, seeds, X_fit, y_fit, folds, directory, run_id, stats_cache=None,
+                     score_cache=None):
     rows = []
     if stats_cache is None and run.partition.strategy not in ("identity", "RANDOM"):
         stats_cache = {}
+    score_namespace = stats_cache.namespace if score_cache is not None else None
     spec = run.trainer
     configured = isinstance(spec, SearchEstimatorSpec)
     if configured:
@@ -100,7 +130,8 @@ def search_reference(run, adapter, seeds, X_fit, y_fit, folds, directory, run_id
     for index, trainer in enumerate(trainers):
         results = [
             score_fold(adapter, trainer, run.partition, seeds, X_fit, y_fit, fold, number,
-                       run.dataset.classes, getattr(run.dataset, "preprocessing", None), stats_cache)
+                       run.dataset.classes, getattr(run.dataset, "preprocessing", None), stats_cache,
+                       score_namespace, score_cache)
             for number, fold in enumerate(folds)
         ]
         average = None

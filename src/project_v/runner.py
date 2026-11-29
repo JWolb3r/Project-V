@@ -154,7 +154,7 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
     if searching:
         with phase(directory, run_id, "search"):
             trainer = search_reference(run, adapter, seeds, X_fit, y_fit, parts["folds"], directory, run_id,
-                                       stats_cache)
+                                       stats_cache, output / "candidate-scores" if local and not vertical else None)
     if local:
         with phase(directory, run_id, "partition"):
             mapping, blocks, scaler = prepare_partition(adapter, X_fit, run.partition, seeds["partition"],

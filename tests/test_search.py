@@ -65,8 +65,11 @@ class ReferenceSearch(unittest.TestCase):
                 self.assertEqual([row["C"] for row in rows], list(run.trainer.C))
                 observed_ids = [list(call.args[2].index) for call in fits.call_args_list]
                 expected = [fold["fit"] for _ in rows for fold in parts["folds"]]
+                expected_new = [fold["fit"] for row in rows
+                                for result, fold in zip(row["folds"], parts["folds"], strict=True)
+                                if not result.get("reused", False)]
                 reused = local and read_json(attempt / "fit.json")["reused"]
-                self.assertEqual(observed_ids, expected if reused else expected + [parts["fit"]])
+                self.assertEqual(observed_ids, expected_new if reused else expected_new + [parts["fit"]])
                 if local:
                     self.assertEqual([list(c.args[0].index) for c in preparations.call_args_list],
                                      expected + [parts["fit"]])

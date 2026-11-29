@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from project_v.artifacts import digest, file_hash, read_json
+from project_v.benchmark_report import search_work
 from project_v.config import load_profile, parse_profile
 from project_v.datasets import load_dataset
 from project_v.planning import read_manifest, write_manifest
@@ -22,6 +23,34 @@ DATA = Path(__file__).resolve().parents[1] / "examples" / "development"
 
 
 class EstimatorSearch(unittest.TestCase):
+    def test_equal_partition_reuses_local_fold_scores_and_rejects_corrupt_cache(self):
+        with (DATA / "comparison.toml").open("rb") as stream:
+            raw = tomllib.load(stream)
+        raw["trainer"] = {"family": "knn", "arm": "party_local",
+                          "candidates": [{"n_neighbors": 3}, {"n_neighbors": 5}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            manifest = output / "matrix.json"
+            write_manifest(manifest, parse_profile(raw))
+            runs, identity = read_manifest(manifest)
+            first, second = runs.items()
+            with patch.object(adapter, "fit_local_model", wraps=adapter.fit_local_model) as fits:
+                cold = execute(*first, identity, DATA, output)
+                self.assertEqual(fits.call_count, 14)
+                fits.reset_mock()
+                warm = execute(*second, identity, DATA, output)
+                self.assertEqual(fits.call_count, 0)
+                self.assertEqual(search_work(cold)["new_evaluations"], 12)
+                self.assertEqual(search_work(warm)["reused_evaluations"], 12)
+                cold_winner = read_json(cold / "winner.json")["model_parameters"]
+                self.assertEqual(read_json(warm / "winner.json")["model_parameters"], cold_winner)
+
+                cached = next((output / "candidate-scores").glob("*.json"))
+                cached.write_text("invalid cache", encoding="utf-8")
+                retried = execute(*second, identity, DATA, output)
+                self.assertEqual(fits.call_count, 1)
+                self.assertEqual(search_work(retried)["new_evaluations"], 1)
+
     def test_manifest_roundtrip_and_prediction_failure_in_each_arm(self):
         with (DATA / "comparison.toml").open("rb") as stream:
             profile = tomllib.load(stream)
