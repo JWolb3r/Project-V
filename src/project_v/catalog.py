@@ -5,7 +5,7 @@ from pathlib import PureWindowsPath
 
 from .config import check_keys, parse_profile
 from .partition_strategies import INFORMATION_TARGETS, STRATEGIES
-from .registry import PAIRED_ARMS, TRAINERS
+from .registry import CENTRAL_DEFAULTS, PAIRED_ARMS, TRAINERS
 
 
 def dataset_names(profiles):
@@ -27,6 +27,14 @@ def select_profile(args):
     overrides = {name: getattr(args, name) for name in (
         "numeric_imputation", "categorical_imputation", "scaling", "encoding",
     ) if getattr(args, name) is not None}
+    parameters = {
+        "n_estimators": args.n_estimators, "max_depth": args.max_depth,
+        "learning_rate": args.learning_rate, "hidden_width": args.hidden_width,
+        "alpha": args.alpha, "var_smoothing": args.var_smoothing,
+        "n_neighbors": args.n_neighbors, "p": args.distance_p,
+        "max_iter": args.max_iter,
+    }
+    parameters = {key: value for key, value in parameters.items() if value is not None}
     if overrides:
         preparation = dataset.setdefault("preprocessing", {})
         preparation.update(overrides)
@@ -51,10 +59,19 @@ def select_profile(args):
         "trainer": {"family": args.family, "arms": arms},
     }
     if args.family == "logistic":
+        if set(parameters) - {"max_iter"}:
+            raise ValueError("Logistic regression supports --C and --max-iter")
         raw["trainer"].update(C=regularization if paired or len(regularization) > 1 else regularization[0],
                               max_iter=500 if args.max_iter is None else args.max_iter)
-    elif args.regularization is not None or args.max_iter is not None:
-        raise ValueError("Use a saved profile with trainer.parameters to override this family's defaults")
+    elif args.family in CENTRAL_DEFAULTS:
+        if args.regularization is not None:
+            if args.family != "linear_svm" or len(args.regularization) != 1:
+                raise ValueError("--C requires logistic regression or one fixed value for linear SVM")
+            parameters["C"] = args.regularization[0]
+        supported = set(CENTRAL_DEFAULTS[args.family])
+        if set(parameters) - supported:
+            raise ValueError(f"Parameters not supported by {args.family}: {sorted(set(parameters) - supported)}")
+        raw["trainer"]["parameters"] = parameters
     if any(arm != "central" for arm in arms):
         raw["partition"] = {
             "parties": 2 if args.parties is None else args.parties,

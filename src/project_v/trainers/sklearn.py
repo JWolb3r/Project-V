@@ -49,7 +49,8 @@ def _fit(model, features, labels):
         try:
             model.fit(features, labels)
         except ConvergenceWarning as exc:
-            raise ValueError(f"{model.steps[-1][1].__class__.__name__} did not converge: {exc}") from exc
+            estimator = model.steps[-1][1] if hasattr(model, "steps") else model
+            raise ValueError(f"{estimator.__class__.__name__} did not converge: {exc}") from exc
     return model
 
 
@@ -88,10 +89,11 @@ def fit_local_model(spec, seed, features, labels, local_scaler):
 
 
 def predict_scores(model, features, classes):
-    if set(model.classes_) != set(classes):
+    classifier = model.steps[-1][1] if hasattr(model, "steps") else model
+    if set(classifier.classes_) != set(classes):
         raise ValueError("Model classes differ from dataset classes")
     probabilities = pd.DataFrame(
-        model.predict_proba(features), index=features.index, columns=model.classes_,
+        model.predict_proba(features), index=features.index, columns=classifier.classes_,
     )
     return probabilities.loc[:, list(classes)]
 

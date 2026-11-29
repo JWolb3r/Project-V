@@ -73,8 +73,15 @@ class CentralEstimatorSpec:
     parameters: dict
 
 
+@dataclass(frozen=True)
+class LocalEstimatorSpec(CentralEstimatorSpec):
+    party: int
+
+
 def party_trainer(trainer, party, holder):
     arm = "label_holder_local" if party == holder else "party_local"
+    if isinstance(trainer, CentralEstimatorSpec):
+        return LocalEstimatorSpec(trainer.family, arm, trainer.parameters, party)
     return LocalTrainerSpec(trainer.family, arm, trainer.C, trainer.max_iter, party)
 
 

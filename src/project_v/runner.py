@@ -23,7 +23,7 @@ from .transfer import load_central_selection
 from .partitions import prepare_partition
 from .registry import PAIRED_ARMS, VERTICAL_ARMS, adapter_for
 from .search import search_reference
-from .specs import PartitionSpec, LocalTrainerSpec, party_trainer
+from .specs import PartitionSpec, party_trainer
 from .splits import derive_seeds, get_or_create_split
 from .trainers.vertical import fit_vertical
 from .views import feature_rows, labels_for, raw_party_columns, training_rows
@@ -108,7 +108,7 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
     seeds = derive_seeds(run.repeat)
     local = run.trainer.arm != "central"
     vertical = run.trainer.arm in VERTICAL_ARMS
-    joint = local and not vertical and not isinstance(run.trainer, LocalTrainerSpec)
+    joint = run.trainer.arm == "party_local" and getattr(run.trainer, "party", None) is None
     adapter = adapter_for(run.trainer.family)
     model_path = directory / "model.joblib"
     write_json(directory / "run.json", {

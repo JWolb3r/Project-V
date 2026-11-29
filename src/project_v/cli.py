@@ -27,6 +27,14 @@ def main(argv=None):
     train.add_argument("--seed", action="append", type=int)
     train.add_argument("--C", dest="regularization", nargs="+", type=float)
     train.add_argument("--max-iter", type=int)
+    train.add_argument("--n-estimators", type=int)
+    train.add_argument("--max-depth", type=int)
+    train.add_argument("--learning-rate", type=float)
+    train.add_argument("--hidden-width", type=int)
+    train.add_argument("--alpha", type=float)
+    train.add_argument("--var-smoothing", type=float)
+    train.add_argument("--n-neighbors", type=int)
+    train.add_argument("--distance-p", type=int)
     train.add_argument("--parties", type=int)
     train.add_argument("--label-holder", type=int)
     train.add_argument("--strategy")
@@ -123,7 +131,9 @@ def run_selected(args):
                                                args.max_iter, args.parties, args.label_holder, args.strategy,
                                                args.information_distribution, args.partition_unit, args.target_weights,
                                                args.numeric_imputation, args.categorical_imputation,
-                                               args.scaling, args.encoding)):
+                                               args.scaling, args.encoding, args.n_estimators, args.max_depth,
+                                               args.learning_rate, args.hidden_width, args.alpha,
+                                               args.var_smoothing, args.n_neighbors, args.distance_p)):
             raise ValueError("Set experiment options in the saved profile when using --profile")
         profile = load_profile(args.profile)
         data_root = args.data_root if args.data_root is not None else args.profile.parent

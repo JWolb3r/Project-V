@@ -17,7 +17,9 @@ CENTRAL_DEFAULTS = {
 
 TRAINERS = {
     "logistic": ("project_v.trainers.sklearn", ("central", "label_holder_local", "party_local", *VERTICAL_ARMS)),
-    **{family: ("project_v.trainers.sklearn", ("central",)) for family in CENTRAL_DEFAULTS},
+    **{family: ("project_v.trainers.sklearn",
+                ("central", "label_holder_local", "party_local"))
+       for family in CENTRAL_DEFAULTS},
 }
 
 

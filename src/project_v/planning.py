@@ -41,15 +41,16 @@ def expand(profile):
                     runs.append(replace(base, trainer=replace(profile.trainer, arm=arm), partition=partition))
             if not {"party_local", "label_holder_local"}.intersection(arms):
                 continue
-            joint_search = "party_local" in arms and isinstance(profile.trainer.C, tuple)
-            if joint_search:
+            searching = isinstance(getattr(profile.trainer, "C", None), tuple)
+            joint = "party_local" in arms and (searching or not hasattr(profile.trainer, "C"))
+            if joint:
                 runs.append(replace(base, trainer=replace(profile.trainer, arm="party_local"),
                                     partition=partition))
-                if "label_holder_local" not in arms:
-                    continue
-            parties = (partition.label_holder,)
-            if "party_local" in arms and not joint_search:
+            parties = ()
+            if "party_local" in arms and not joint:
                 parties = range(partition.parties)
+            elif "label_holder_local" in arms:
+                parties = (partition.label_holder,)
             for party in parties:
                 trainer = party_trainer(profile.trainer, party, partition.label_holder)
                 runs.append(replace(base, trainer=trainer, partition=partition))

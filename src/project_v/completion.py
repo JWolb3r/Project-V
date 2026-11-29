@@ -6,7 +6,7 @@ from uuid import UUID
 from .artifacts import digest, file_hash, read_json, write_json
 from .planning import run_id as planned_id
 from .registry import PAIRED_ARMS
-from .specs import LocalTrainerSpec, PartitionSpec
+from .specs import PartitionSpec
 
 
 def central_reference(run):
@@ -22,7 +22,7 @@ def required_files(run):
         names.add("partition.json")
     if trainer.arm in PAIRED_ARMS:
         names.add("pairing.json")
-    if isinstance(trainer, LocalTrainerSpec):
+    if getattr(trainer, "party", None) is not None:
         names.add("fit.json")
     elif trainer.arm == "party_local":
         names.add("fusion.json")

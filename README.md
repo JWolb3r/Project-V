@@ -32,6 +32,12 @@ python -m project_v train --dataset telco-customer-churn --arm vertical_hpo --st
 
 Die zentralen Familien neben der logistischen Regression nehmen feste Parameter aus `[trainer.parameters]` im gespeicherten Profil an. Für XGBoost wird die optionale Abhängigkeit `project-v[xgboost]` benötigt. Die vom Katalog ausgegebenen Arme geben den implementierten Trainingsumfang der jeweiligen Familie an.
 
+Für XGBoost, lineare SVM, Random Forest, neuronale Netze, Gaussian Naive Bayes und kNN startet `party_local` lokale Fits mit festen Modellparametern und speichert die drei Regeln in `fusion.json`. `label_holder_local` liefert die Referenz des Labelhalters.
+
+```powershell
+python -m project_v train --dataset breast-cancer-wisconsin --family xgboost --arm central --arm label_holder_local --arm party_local
+```
+
 | Bereich | Inhalt |
 |---|---|
 | [examples/development/](examples/development/) | Anleitung, lauffähiges TOML-Profil und zugehörige CSV |

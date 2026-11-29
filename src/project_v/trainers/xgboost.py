@@ -1,5 +1,6 @@
-"""A central tree-booster adapter that preserves the dataset's class labels."""
+"""A tree-booster adapter that preserves the dataset's class labels."""
 
+import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.preprocessing import LabelEncoder
 
@@ -22,4 +23,6 @@ class EncodedXGBoost(ClassifierMixin, BaseEstimator):
         return self
 
     def predict_proba(self, features):
-        return self.estimator_.predict_proba(features)
+        probabilities = np.asarray(self.estimator_.predict_proba(features), dtype=np.float64)
+        # XGBoost returns float32; normalize in float64 before evaluation and CSV export.
+        return probabilities / probabilities.sum(axis=1, keepdims=True)
