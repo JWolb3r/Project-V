@@ -37,11 +37,17 @@ def runtime_interpreter():
 
 
 @lru_cache(maxsize=4)
-def probe(interpreter):
+def probe(interpreter, lmdb_limit):
     try:
-        result = subprocess.run([interpreter, str(WORKER), "--project-v-probe"],
-                                capture_output=True, text=True, timeout=30, check=True)
+        result = subprocess.run([interpreter, "-P", str(WORKER), "--project-v-probe"],
+                                capture_output=True, encoding="utf-8", errors="replace", timeout=60, check=True,
+                                env={**os.environ, "PYTHONIOENCODING": "utf-8",
+                                     **({"PROJECT_V_FATE_LMDB_MAP_BYTES": lmdb_limit} if lmdb_limit else {})})
         backend = result.stdout.strip().splitlines()[-1]
+    except subprocess.CalledProcessError as exc:
+        lines = (exc.stderr or exc.stdout or "").strip().splitlines()
+        raise ValueError(f"FATE SecureBoost backend probe failed for {interpreter}\n"
+                         + "\n".join(lines[-8:])) from exc
     except (OSError, subprocess.SubprocessError, IndexError) as exc:
         raise ValueError(f"FATE SecureBoost backend probe failed for {interpreter}") from exc
     if not backend.startswith(f"pyfate/{FATE_VERSION} "):
@@ -51,7 +57,7 @@ def probe(interpreter):
 
 def configured_runtime_identity():
     interpreter = runtime_interpreter()
-    return probe(interpreter) if interpreter is not None else None
+    return probe(interpreter, os.environ.get("PROJECT_V_FATE_LMDB_MAP_BYTES")) if interpreter is not None else None
 
 
 def require_runtime():
@@ -64,10 +70,12 @@ def require_runtime():
 
 def run_worker(directory, operation, parameters):
     write_json(directory / "request.json", {"operation": operation, "parameters": parameters})
-    command = [runtime_interpreter(), str(WORKER), "--parties", "guest:9999", "host:10000",
-               "--log_level", "WARNING"]
+    command = [runtime_interpreter(), "-P", str(WORKER), "--parties", "guest:9999", "host:10000",
+               "--log_level", "WARNING", "--data_dir", str(directory / "fate-data")]
     with (directory / "worker.log").open("w", encoding="utf-8") as log:
         with subprocess.Popen(command, cwd=directory, stdout=log, stderr=subprocess.STDOUT,
+                              env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+                              creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,
                               start_new_session=os.name == "posix") as process:
             try:
                 code = process.wait(timeout=900)
@@ -84,7 +92,13 @@ def run_worker(directory, operation, parameters):
                 raise ValueError(f"FATE SecureBoost {operation} exceeded 900 seconds") from exc
     if code:
         lines = (directory / "worker.log").read_text(encoding="utf-8", errors="replace").splitlines()
-        detail = "\n".join(lines[-12:])
+        trace = next((i for i, line in enumerate(lines) if line.startswith("Traceback (")), None)
+        if trace is not None:
+            end = next((i for i in range(trace + 1, len(lines))
+                        if lines[i] and not lines[i][0].isspace()), len(lines) - 1)
+            detail = "\n".join(lines[max(trace, end - 16):end + 1])
+        else:
+            detail = "\n".join(lines[-12:])
         raise ValueError(f"FATE SecureBoost {operation} exited with status {code}\n{detail}")
 
 
@@ -131,7 +145,7 @@ class SecureBoostModel:
             raise ValueError("Expected nonempty sample IDs")
         aligned = align_party_blocks(raw_blocks, self.mapping, ids, raw=True)
         prepared = {party: self.transforms[party].transform(block) for party, block in aligned.items()}
-        with TemporaryDirectory(prefix="project-v-fate-") as temp:
+        with TemporaryDirectory(prefix="project-v-fate-", ignore_cleanup_errors=True) as temp:
             directory = Path(temp)
             stage_blocks(directory, prepared, self.mapping.spec.label_holder)
             for role, model in self.models.items():
@@ -146,7 +160,7 @@ def fit_secureboost(spec, blocks, labels, classes, mapping, preparation):
         raise ValueError("FATE SecureBoost requires two parties, two observed classes and valid fit IDs")
     aligned = align_party_blocks(blocks, mapping, labels.index)
     transforms = {party: local_preparation(preparation, frame.columns) for party, frame in aligned.items()}
-    with TemporaryDirectory(prefix="project-v-fate-") as temp:
+    with TemporaryDirectory(prefix="project-v-fate-", ignore_cleanup_errors=True) as temp:
         directory = Path(temp)
         stage_blocks(directory, aligned, mapping.spec.label_holder, (labels == classes[1]).astype(int))
         run_worker(directory, "fit", spec.parameters)

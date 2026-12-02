@@ -4,6 +4,17 @@ Project V untersucht, wie sich vertikale Featurepartitionierung auf Modellqualit
 
 **[Entwicklungsbeispiel ausführen](examples/development/README.md)** · **[Implementierungsplan und Abnahmestand](docs/IMPLEMENTIERUNGSPLAN.md)**
 
+## Python-Umgebung
+
+Die Standardumgebung für Project V liegt unter `.venv` im Projektverzeichnis und verwendet Python 3.11. Unter Windows lässt sich der Interpreter direkt aufrufen.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m project_v catalog
+```
+
+Wenn VS Code bereits einen anderen Interpreter gespeichert hat, wähle über **Python: Select Interpreter** die Datei `.venv/Scripts/python.exe`.
+
 ## Datensatz und Training auswählen
 
 Die Befehle laufen im Projektverzeichnis. `catalog` zeigt die verfügbaren Datenverträge und Trainingsarme. `--dry-run` zeigt die aufgelösten Einstellungen und Lauf-IDs vor dem Start.
@@ -86,7 +97,13 @@ Bei lokalen Modellen kann die Hyperparametersuche erfolgreiche Kandidatenbewertu
 
 ## SecureBoost mit FATE
 
-Der Arm `secureboost` verwendet FATE Hetero SecureBoost im Standalone-Modus für binäre Klassifikation mit zwei Parteien und festen Modellparametern. Er benötigt `pyfate==2.2.0`. Wenn FATE in einer separaten lokalen Python-Umgebung installiert ist, setze `PROJECT_V_FATE_PYTHON` auf den absoluten Pfad ihres Python-Interpreters. Ein Probelauf mit `--dry-run` zeigt die Konfiguration auch ohne FATE.
+Der Arm `secureboost` verwendet FATE Hetero SecureBoost im Standalone-Modus für binäre Klassifikation mit zwei Parteien und festen Modellparametern. `pyfate==2.2.0` benötigt ältere NumPy- und scikit-learn-Versionen. Für eine Neuinstallation ist eine separate Python-3.11-Umgebung mit Pandas 2 vorgesehen. Wenn `pyfate` bereits in der aktiven Projektumgebung installiert ist, verwendet der Adapter deren Interpreter automatisch. Ein Probelauf mit `--dry-run` zeigt die Konfiguration auch ohne FATE.
+
+```powershell
+.\.venv\Scripts\python.exe -m venv .venv-fate
+.\.venv-fate\Scripts\python.exe -m pip install -r requirements-fate.txt
+$env:PROJECT_V_FATE_PYTHON = (Resolve-Path .\.venv-fate\Scripts\python.exe).Path
+```
 
 ```powershell
 python -m project_v train --dataset breast-cancer-wisconsin --family xgboost --arm central --arm secureboost --n-estimators 3 --max-depth 3
@@ -94,7 +111,7 @@ python -m project_v train --dataset breast-cancer-wisconsin --family xgboost --a
 
 Beide Arme verwenden denselben Datensplit. FATE erhält die bereits ausgerichteten und vorverarbeiteten Merkmalsblöcke. Der Labelhalter übernimmt die Gastrolle und bekommt als einziger Worker die Trainingslabels. Der Benchmark startet die Worker auf demselben Rechner. Der übergeordnete Prozess hat Zugriff auf beide Blöcke und das gespeicherte Modellbündel enthält beide Rollenmodelle. Zeiten des FATE-Aufrufs werden im jeweiligen Fit- und Inferenzereignis gemessen. Kommunikationsbytes sind noch offen. XGBoost und FATE verwenden unterschiedliche Voreinstellungen für Baumdetails. Der Vergleich hält die explizit gesetzte Baumzahl, Tiefe und Lernrate gleich.
 
-Die Schnittstelle ist gegen die [FATE-Dokumentation](https://fate.readthedocs.io/en/latest/2.0/fate/ml/hetero_secureboost_tutorial/) implementiert. Die lokale Abnahme prüft bisher Planung, Modellpersistenz, Dateischnittstelle und Fehlerverhalten mit einem Testdouble. Der erste Lauf mit dem tatsächlichen FATE-Backend steht aus.
+Am 02.12.2026 liefen Training und Testinferenz auf Wisconsin mit FATE 2.2.0 unter Windows und Python 3.11.9 durch. Der Lauf verwendete Seed 42, einen Baum und Maximaltiefe 2. Das in einem neuen Python-Prozess geladene Modell reproduzierte alle 114 Testvorhersagen. Der Worker verwendet unter Windows eine interne FATE-Rechenpartition und begrenzt das vorab reservierte LMDB-Mapping auf 8 MiB je Datenbank. Bei größeren Tabellen lässt sich der Wert über `PROJECT_V_FATE_LMDB_MAP_BYTES` erhöhen. Der Lauf in der vorhandenen Umgebung mit Pandas 3.0.6 benötigte Anpassungen im Worker. FATE meldete beim Packen der Gradienten eine PyTorch-Warnung zu einem schreibgeschützten NumPy-Array. Die frische Umgebung aus `requirements-fate.txt` steht für einen eigenen Abnahmelauf noch aus.
 
 ## Benchmarkbericht erstellen
 
