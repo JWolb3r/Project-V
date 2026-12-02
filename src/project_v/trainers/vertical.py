@@ -1,4 +1,4 @@
-"""Binary LR with blockwise scores and gradients in a single plaintext process."""
+"""Dispatch common plaintext fits and implement blockwise binary LR."""
 
 from dataclasses import dataclass
 
@@ -36,7 +36,11 @@ class VerticalModel:
         return pd.DataFrame({self.classes[0]: expit(-score), self.classes[1]: expit(score)}, index=ids)
 
 
-def fit_vertical(spec, blocks, labels, classes, mapping, scaler):
+def fit_vertical(spec, blocks, labels, classes, mapping, scaler, seed=None):
+    if spec.family != "logistic":
+        from .blockwise import fit_block_model
+
+        return fit_block_model(spec, blocks, labels, classes, mapping, scaler, seed)
     aligned = align_party_blocks(blocks, mapping, labels.index)
     if labels.index.hasnans or len(classes) != 2 or set(labels) != set(classes):
         raise ValueError("Vertical LR requires two observed classes and valid fit IDs")

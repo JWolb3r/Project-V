@@ -12,7 +12,7 @@ from .collect import collect, phase_events
 from .datasets import load_dataset
 from .evaluation import evaluate
 from .replay import load_fusion_model
-from .registry import LR_PAIRED_ARMS, SECUREBOOST_PAIRED_ARMS, TRANSFER_ARMS
+from .registry import PLAINTEXT_PAIRED_ARMS, SECUREBOOST_PAIRED_ARMS, TRANSFER_ARMS
 from .report import prediction_metrics
 from .views import training_rows
 
@@ -96,7 +96,7 @@ def compare(rows, specs):
     central = {comparison_key(specs[key]): key for key, row in rows.items() if row["arm"] == "central"}
     transfer = {(row["arm"], comparison_key(specs[key]), digest(row["partition"])): key
                 for key, row in rows.items() if row["arm"] in TRANSFER_ARMS}
-    transfer_for = {hpo: baseline for baseline, hpo in (LR_PAIRED_ARMS, SECUREBOOST_PAIRED_ARMS)}
+    transfer_for = {hpo: baseline for baseline, hpo in (PLAINTEXT_PAIRED_ARMS, SECUREBOOST_PAIRED_ARMS)}
     pairs = []
     for key, row in rows.items():
         if row["arm"] == "central":

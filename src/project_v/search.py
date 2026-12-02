@@ -84,7 +84,7 @@ def score_fold(adapter, trainer, partition, seeds, X, y, fold, number, classes, 
                     from .trainers.secureboost import fit_secureboost
                     model = fit_secureboost(trainer, blocks, labels, classes, mapping, scaler)
                 else:
-                    model = fit_vertical(trainer, blocks, labels, classes, mapping, scaler)
+                    model = fit_vertical(trainer, blocks, labels, classes, mapping, scaler, seeds["model"])
                 scores = model.predict_raw(validation)
                 metrics, _ = evaluate(scores, truth, classes)
                 record.update(status="ok", macro_f1=metrics["macro_f1"])

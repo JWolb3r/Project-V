@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .artifacts import digest, read_json, write_json
 from .config import check_keys, parse_profile
-from .registry import PAIRED_ARMS, SECUREBOOST_ARMS, VERTICAL_ARMS
+from .registry import BLOCKWISE_FAMILIES, PAIRED_ARMS, SECUREBOOST_ARMS, VERTICAL_ARMS
 from .specs import PartitionSpec, RunSpec, party_trainer, uses_search
 
 
@@ -41,7 +41,7 @@ def expand(profile):
             runs.append(replace(base, trainer=replace(profile.trainer, arm="central")))
         for partition in profile.partitions:
             for arm in (*VERTICAL_ARMS, *SECUREBOOST_ARMS):
-                if arm in arms and partition.parties == 2:
+                if arm in arms and (partition.parties == 2 or base.trainer.family in BLOCKWISE_FAMILIES):
                     runs.append(replace(base, trainer=replace(profile.trainer, arm=arm), partition=partition))
             if not {"party_local", "label_holder_local"}.intersection(arms):
                 continue

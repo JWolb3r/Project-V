@@ -68,8 +68,8 @@ def paired_difference(left, right):
 def pilot_report(runs, identity, manifest, inputs, output):
     # A pilot compares one fixed experimental condition across repeats.
     vertical = [r for r in runs.values() if r.trainer.arm in ARMS[1:]]
-    if not vertical:
-        raise ValueError("Expected a paired vertical LR pilot")
+    if not vertical or any(r.trainer.family != "logistic" for r in runs.values()):
+        raise ValueError("Expected a paired vertical LR pilot; use benchmark-report for other families")
     template = vertical[0]
     seeds = sorted({r.repeat for r in runs.values()})
     expected = {}

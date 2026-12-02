@@ -67,6 +67,32 @@ candidates = [{ max_depth = 3 }, { max_depth = 6 }, { max_depth = 9 }]
 
 `candidates.json` dokumentiert die Fold-Ergebnisse. `winner.json` enthält die Parameter des anschließenden Fits. Bei `party_local` zählt der mittlere Macro-F1 der Parteien pro Fold. Nach diesem Fit werden die drei Fusionsregeln auf separaten Selektionsdaten bestimmt.
 
+## Gemeinsames vertikales Training in Klartext
+
+Die lineare SVM, Random Forest, das neuronale Netz (MLP), Gaussian Naive Bayes und kNN unterstützen `vertical_plaintext` mit festen Parametern sowie `vertical_transfer` und `vertical_hpo`. Transfer und HPO verwenden dieselbe Kandidatenliste und dieselben inneren Folds wie die automatisch eingeplante zentrale Suche. Der Transfer übernimmt deren Gewinner. Die vertikale HPO wählt ihren eigenen Gewinner nach Macro-F1. Für einen Vergleich innerhalb derselben Implementierung ist auch ein Kontrolllauf mit `--parties 1` möglich.
+
+```powershell
+python -m project_v train --dataset breast-cancer-wisconsin --family random_forest --arm vertical_transfer --arm vertical_hpo --strategy CORRELATION_GROUPING --parties 3 --label-holder 1 --n-estimators 9
+```
+
+Alle fünf Verfahren laufen im selben Prozess. Der Benchmark hat Zugriff auf die Merkmalsblöcke und die Labels. Das Partitionsmanifest hält den vorgesehenen Labelhalter fest. Die Simulation setzt bereits zugeordnete Sample-IDs voraus. Sie bietet keine kryptografische Isolation und misst keine Netzwerkkommunikation.
+
+| Modell | Gemeinsame Rechnung | Vergleich zur zentralen Referenz |
+|---|---|---|
+| Lineare SVM | Die Parteien liefern Teilmargen und Gradienten für die gemeinsame Squared-Hinge-Optimierung. Die Scores werden über drei Kalibrierungsfolds bestimmt. | Gleiche Zielfunktion mit regularisiertem Intercept. Die Optimierung und Kalibrierung sind separat implementiert. |
+| Random Forest | Pro Knoten werden Gini-Splitkandidaten über alle teilnehmenden Spalten verglichen. Der Baum folgt anschließend dem Split der Gewinnerpartei. | Die Simulation nutzt eigene Bootstrap- und Split-Zufallsfolgen und aggregiert harte Blattstimmen. Die scikit-learn-Referenz mittelt Blattwahrscheinlichkeiten. |
+| MLP | Lokale lineare Projektionen werden vor der gemeinsamen ReLU-Schicht addiert. Das gemeinsame Fehlersignal bestimmt den Gradienten jedes Merkmalsblocks. | Gleiche Dense-Architektur und L2-Skalierung. Numerische Unterschiede können die Optimierungspfade verändern. |
+| Gaussian Naive Bayes | Die Blöcke schätzen klassenweise Mittelwerte und Varianzen. Die Vorhersage addiert ihre Log-Likelihoods und den Klassenprior einmal. | Eine gemeinsame Varianzglättung verwendet die größte Merkmalsvarianz aus allen Fitblöcken. |
+| kNN | Lokale Beiträge zur Minkowski-Distanz werden je Fit-ID addiert. Erst danach werden die global nächsten Nachbarn gewählt. | Batchweise exakte Suche ohne Indexaufbau. Bei gleicher Distanz gilt die gespeicherte Fit-Reihenfolge. |
+
+Ein gemeinsames Beispiel sind vier bereits zugeordnete E-Mails mit den Merkmalswerten `(0,0)`, `(0,1)`, `(1,0)`, `(1,1)` und den Labels regulär, Spam, Spam, regulär. Zentral stehen beide Merkmale in derselben Tabelle. Vertikal hält A das erste Merkmal und die Labels, B hält das zweite Merkmal. Für eine neue Mail `(0,1)` verwenden die Varianten dieselben Beobachtungen:
+
+- **SVM.** Wenn A zur Marge 0 und B 0,6 beiträgt, ergibt sich bei Bias 0 die Marge 0,6. Erst die gemeinsame Marge geht in die Kalibrierung ein. Das lineare Modell kann das vollständige XOR-Muster nicht trennen.
+- **Random Forest.** Ein Baum kann zuerst an A bei 0,5 und im linken Kind an B bei 0,5 teilen. Die Mail gelangt so zum Spam-Blatt. Das Blatt gibt eine Stimme ab, und der Wald zählt die Stimmen aller Bäume.
+- **MLP.** Liefern A und B beispielhaft 0 und 0,6 zu einem gemeinsamen Neuron, ergibt sich bei Bias 0 nach ReLU die Aktivierung 0,6. Die Ausgabeschicht wandelt die Aktivierungen in Klassenscores um.
+- **Naive Bayes.** Beide Merkmale haben in beiden Klassen denselben Mittelwert 0,5 und dieselbe Varianz 0,25 vor Glättung. Die summierten Log-Likelihoods und die gleichen Priors ergeben einen Gleichstand.
+- **kNN.** Die quadrierten Teildistanzen zur gespeicherten Spam-Mail `(0,1)` sind bei A und B jeweils 0. Die Gesamtdistanz ist 0 und bei `k=1` gewinnt Spam.
+
 ## Versuche mit mehreren Partitionen planen
 
 Ein gespeichertes Profil kann anstelle von `[partition]` eine `[partition_matrix]` enthalten. Pro Profil legst du einen Datenvertrag und eine Modellfamilie fest. Die Matrix kombiniert ihre Achsen mit den Seeds und den gewählten Trainingsarmen. Pro Seed wird die zentrale Referenz einmal geplant.

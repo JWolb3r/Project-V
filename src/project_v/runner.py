@@ -113,8 +113,13 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
     seeds = derive_seeds(run.repeat)
     local = run.trainer.arm != "central"
     vertical = run.trainer.arm in VERTICAL_ARMS
-    protocol = ("fate_hetero_secureboost_standalone" if secureboost else
-                "vertical_lr_plaintext" if vertical else None)
+    logistic = run.trainer.family == "logistic"
+    protocol = None
+    if secureboost:
+        protocol = "fate_hetero_secureboost_standalone"
+    elif vertical:
+        family = "lr" if logistic else run.trainer.family
+        protocol = f"vertical_{family}_plaintext"
     joint = run.trainer.arm == "party_local" and getattr(run.trainer, "party", None) is None
     adapter = adapter_for(run.trainer.family)
     model_path = directory / "model.joblib"
@@ -152,7 +157,7 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
                            protocol_parameters={})
             if trainer.arm in TRANSFER_ARMS:
                 params = pairing["central_model_parameters"]
-                trainer = replace(trainer, parameters=params) if secureboost else replace(trainer, **params)
+                trainer = replace(trainer, **params) if logistic else replace(trainer, parameters=params)
     searching = uses_search(trainer) and trainer.arm not in TRANSFER_ARMS
     if searching:
         with phase(directory, run_id, "search"):
@@ -167,8 +172,9 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
                             data_sha256=run.dataset.sha256, fit_ids_sha256=digest(parts["fit"]))
             write_json(directory / "partition.json", manifest)
             if pairing is not None:
-                candidates = run.trainer.candidates if secureboost else run.trainer.C
-                model_parameters = trainer.parameters if secureboost else {"C": trainer.C, "max_iter": trainer.max_iter}
+                candidates = run.trainer.C if logistic else run.trainer.candidates
+                model_parameters = ({"C": trainer.C, "max_iter": trainer.max_iter}
+                                    if logistic else trainer.parameters)
                 pairing.update(assignment_sha256=manifest["assignment_sha256"],
                                evaluated_candidates=len(candidates) if searching else 0,
                                model_parameters=model_parameters,
@@ -178,7 +184,7 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
         if secureboost:
             model = fit_secureboost(trainer, blocks, y_fit, run.dataset.classes, mapping, scaler)
         elif vertical:
-            model = fit_vertical(trainer, blocks, y_fit, run.dataset.classes, mapping, scaler)
+            model = fit_vertical(trainer, blocks, y_fit, run.dataset.classes, mapping, scaler, seeds["model"])
         elif local:
             party_models = {}
             for party in (range(run.partition.parties) if joint else [trainer.party]):
