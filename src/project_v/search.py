@@ -78,9 +78,13 @@ def score_fold(adapter, trainer, partition, seeds, X, y, fold, number, classes, 
         mapping, blocks, scaler = prepare_partition(adapter, features, partition, seeds["partition"],
                                                     preprocessing, labels, stats_cache)
         record["assignment_sha256"] = mapping.manifest()["assignment_sha256"]
-        if trainer.arm == "vertical_hpo":
+        if trainer.arm in ("vertical_hpo", "secureboost_hpo"):
             try:
-                model = fit_vertical(trainer, blocks, labels, classes, mapping, scaler)
+                if trainer.arm == "secureboost_hpo":
+                    from .trainers.secureboost import fit_secureboost
+                    model = fit_secureboost(trainer, blocks, labels, classes, mapping, scaler)
+                else:
+                    model = fit_vertical(trainer, blocks, labels, classes, mapping, scaler)
                 scores = model.predict_raw(validation)
                 metrics, _ = evaluate(scores, truth, classes)
                 record.update(status="ok", macro_f1=metrics["macro_f1"])

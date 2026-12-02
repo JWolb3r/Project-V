@@ -74,7 +74,7 @@ def select_profile(args):
         if set(parameters) - supported:
             raise ValueError(f"Parameters not supported by {args.family}: {sorted(set(parameters) - supported)}")
         raw["trainer"]["parameters"] = parameters
-        if args.search:
+        if args.search or paired:
             key, values = SEARCH_DEFAULTS[args.family]
             if key in parameters:
                 raise ValueError(f"--search varies {key}; specify a custom candidate list in a profile")

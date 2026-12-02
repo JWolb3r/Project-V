@@ -186,12 +186,12 @@ def run_selected(args):
         for reason in profile.excluded_partitions:
             print(f"Excluded: {reason}")
         return 0
-    from .registry import SECUREBOOST_ARM
+    from .registry import SECUREBOOST_ARMS
     arms = {run["trainer"]["arm"] for run in manifest["runs"].values()}
-    if SECUREBOOST_ARM in arms:
+    if arms.intersection(SECUREBOOST_ARMS):
         from .trainers.secureboost import require_runtime
         require_runtime()
-    if (profile.trainer.family == "xgboost" and arms - {SECUREBOOST_ARM}
+    if (profile.trainer.family == "xgboost" and arms.difference(SECUREBOOST_ARMS)
             and "xgboost" not in manifest["environment"]["packages"]):
         raise ValueError("XGBoost requires the optional project-v[xgboost] dependency")
 

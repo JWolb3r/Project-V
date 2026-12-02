@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .artifacts import digest, file_hash, read_json, write_json
 from .completion import verify_attempt
+from .registry import TRANSFER_ARMS
 from .specs import uses_search
 
 
@@ -50,7 +51,7 @@ def partition_identity(directory, run):
     partition = read_json(directory / "partition.json")
     split = read_json(directory / "split.json")
     fold_assignments = None
-    if uses_search(run.trainer) and run.trainer.arm != "vertical_transfer":
+    if uses_search(run.trainer) and run.trainer.arm not in TRANSFER_ARMS:
         candidates = read_json(directory / "candidates.json")["candidates"]
         fold_assignments = []
         for candidate in candidates:

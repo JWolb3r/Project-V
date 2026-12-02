@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .artifacts import digest, read_json, write_json
 from .config import check_keys, parse_profile
-from .registry import PAIRED_ARMS, SECUREBOOST_ARM, VERTICAL_ARMS
+from .registry import PAIRED_ARMS, SECUREBOOST_ARMS, VERTICAL_ARMS
 from .specs import PartitionSpec, RunSpec, party_trainer, uses_search
 
 
@@ -40,7 +40,7 @@ def expand(profile):
         if "central" in arms or set(PAIRED_ARMS).intersection(arms):
             runs.append(replace(base, trainer=replace(profile.trainer, arm="central")))
         for partition in profile.partitions:
-            for arm in (*VERTICAL_ARMS, SECUREBOOST_ARM):
+            for arm in (*VERTICAL_ARMS, *SECUREBOOST_ARMS):
                 if arm in arms and partition.parties == 2:
                     runs.append(replace(base, trainer=replace(profile.trainer, arm=arm), partition=partition))
             if not {"party_local", "label_holder_local"}.intersection(arms):

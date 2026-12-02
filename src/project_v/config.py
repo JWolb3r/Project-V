@@ -6,7 +6,8 @@ from itertools import product
 from pathlib import Path, PureWindowsPath
 
 from .partition_strategies import HYBRID_WEIGHTS, INFORMATION_TARGETS, STRATEGIES
-from .registry import CENTRAL_DEFAULTS, PAIRED_ARMS, SECUREBOOST_ARM, VERTICAL_ARMS, validate_arms
+from .registry import (CENTRAL_DEFAULTS, LR_PAIRED_ARMS, SECUREBOOST_ARM, SECUREBOOST_ARMS, SECUREBOOST_PAIRED_ARMS,
+                       VERTICAL_ARMS, validate_arms)
 from .specs import (CentralEstimatorSpec, CsvDatasetSpec, DatasetSpec, ExperimentProfile, PreparedDatasetSpec,
                     OptimizedPartitionSpec, RandomPartitionSpec, SearchEstimatorSpec, SplitSpec, TrainerSpec)
 
@@ -240,7 +241,7 @@ def parse_profile(raw):
         for partition in partitions:
             validate_semantic_partition(partition, data["features"])
     trainer_partitions = partitions
-    if matrix and set(arms).intersection((*VERTICAL_ARMS, SECUREBOOST_ARM)):
+    if matrix and set(arms).intersection((*VERTICAL_ARMS, *SECUREBOOST_ARMS)):
         trainer_partitions = tuple(p for p in partitions if p.parties == 2)
         if not trainer_partitions:
             raise ValueError("The requested common vertical training arms require a two-party matrix entry")
@@ -259,11 +260,13 @@ def parse_profile(raw):
 
 def parse_trainer(trainer, arms, classes, partitions):
     family = trainer["family"]
-    if SECUREBOOST_ARM in arms:
+    if set(arms).intersection(SECUREBOOST_ARMS):
         if len(classes) != 2 or any(partition.parties != 2 for partition in partitions):
             raise ValueError("FATE SecureBoost currently requires two classes and two parties")
-        if "candidates" in trainer:
-            raise ValueError("FATE SecureBoost currently requires fixed model parameters")
+        if SECUREBOOST_ARM in arms and "candidates" in trainer:
+            raise ValueError("Use secureboost_transfer or secureboost_hpo for candidate comparisons")
+        if set(arms).intersection(SECUREBOOST_PAIRED_ARMS) and "candidates" not in trainer:
+            raise ValueError("SecureBoost transfer and HPO require a list of central candidates")
     if family != "logistic":
         check_keys(trainer, ("family", "arm"), "trainer", ("parameters", "candidates"))
         defaults = CENTRAL_DEFAULTS[family]
@@ -293,7 +296,7 @@ def parse_trainer(trainer, arms, classes, partitions):
     if set(VERTICAL_ARMS).intersection(arms):
         if len(classes) != 2 or any(p.parties != 2 for p in partitions):
             raise ValueError("Plaintext control requires binary classification and two parties")
-        if set(PAIRED_ARMS).intersection(arms) and not isinstance(trainer["C"], tuple):
+        if set(LR_PAIRED_ARMS).intersection(arms) and not isinstance(trainer["C"], tuple):
             raise ValueError("Transfer and vertical HPO require a list of central candidates")
         if "vertical_plaintext" in arms and isinstance(trainer["C"], tuple):
             raise ValueError("Plaintext control requires a fixed C")

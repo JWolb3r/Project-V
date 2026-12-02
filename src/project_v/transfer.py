@@ -11,7 +11,9 @@ def load_central_selection(output, reference_id, reference, identity, split, tra
         raise ValueError("Central winner or split mismatch")
     params = winner["model_parameters"]
     index = winner["candidate_index"]
-    if params != {"C": trainer.C[index], "max_iter": trainer.max_iter}:
+    expected = (trainer.candidates[index] if hasattr(trainer, "candidates") else
+                {"C": trainer.C[index], "max_iter": trainer.max_iter})
+    if params != expected:
         raise ValueError("Central winner differs from the planned candidate")
     return {
         "central_run_id": reference_id, "central_attempt_id": attempt.name,

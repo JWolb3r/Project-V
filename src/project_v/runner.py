@@ -22,7 +22,7 @@ from .planning import environment, run_id as planned_id
 from .transfer import load_central_selection
 from .partitions import prepare_partition
 from .partition_cache import PartitionStatisticsCache
-from .registry import PAIRED_ARMS, SECUREBOOST_ARM, VERTICAL_ARMS, adapter_for
+from .registry import PAIRED_ARMS, SECUREBOOST_ARMS, TRANSFER_ARMS, VERTICAL_ARMS, adapter_for
 from .search import search_reference
 from .specs import PartitionSpec, party_trainer, uses_search
 from .splits import derive_seeds, get_or_create_split
@@ -104,7 +104,7 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
         existing = find_attempt(output, run_id, run, identity)
         if existing is not None:
             return existing[0]
-    secureboost = run.trainer.arm == SECUREBOOST_ARM
+    secureboost = run.trainer.arm in SECUREBOOST_ARMS
     if secureboost:
         from .trainers.secureboost import fit_secureboost, require_runtime
         require_runtime()
@@ -113,6 +113,8 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
     seeds = derive_seeds(run.repeat)
     local = run.trainer.arm != "central"
     vertical = run.trainer.arm in VERTICAL_ARMS
+    protocol = ("fate_hetero_secureboost_standalone" if secureboost else
+                "vertical_lr_plaintext" if vertical else None)
     joint = run.trainer.arm == "party_local" and getattr(run.trainer, "party", None) is None
     adapter = adapter_for(run.trainer.family)
     model_path = directory / "model.joblib"
@@ -122,8 +124,7 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
         "host": socket.gethostname(), "platform": platform.platform(), "cpu": platform.processor(),
         "host_memory_at_start": host_memory(),
         "logical_cpus": os.cpu_count(), "threadpools": threadpool_info(),
-        "protocol": ("fate_hetero_secureboost_standalone" if secureboost else
-                     "vertical_lr_plaintext" if vertical else None),
+        "protocol": protocol,
         "communication": ("not_measured_fate_standalone" if secureboost else
                           "not_measured_local_simulation" if local else "not_applicable_central"),
     })
@@ -144,17 +145,19 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
             execute(reference_id, reference, identity, data_root, output, resume=True)
         with phase(directory, run_id, "central_selection"):
             pairing = load_central_selection(output, reference_id, reference, identity, split, trainer)
-            paired_run = replace(run, trainer=replace(trainer, arm="vertical_hpo"))
+            hpo_arm = "secureboost_hpo" if secureboost else "vertical_hpo"
+            paired_run = replace(run, trainer=replace(trainer, arm=hpo_arm))
             pairing.update(pair_id=planned_id(paired_run, identity), variant=trainer.arm,
-                           folds_sha256=digest(parts["folds"]), protocol="vertical_lr_plaintext",
+                           folds_sha256=digest(parts["folds"]), protocol=protocol,
                            protocol_parameters={})
-            if trainer.arm == "vertical_transfer":
-                trainer = replace(trainer, **pairing["central_model_parameters"])
-    searching = uses_search(trainer)
+            if trainer.arm in TRANSFER_ARMS:
+                params = pairing["central_model_parameters"]
+                trainer = replace(trainer, parameters=params) if secureboost else replace(trainer, **params)
+    searching = uses_search(trainer) and trainer.arm not in TRANSFER_ARMS
     if searching:
         with phase(directory, run_id, "search"):
             trainer = search_reference(run, adapter, seeds, X_fit, y_fit, parts["folds"], directory, run_id,
-                                       stats_cache, output / "candidate-scores" if local and not vertical else None)
+                                       stats_cache, output / "candidate-scores" if local and not (vertical or secureboost) else None)
     if local:
         with phase(directory, run_id, "partition"):
             mapping, blocks, scaler = prepare_partition(adapter, X_fit, run.partition, seeds["partition"],
@@ -164,9 +167,11 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
                             data_sha256=run.dataset.sha256, fit_ids_sha256=digest(parts["fit"]))
             write_json(directory / "partition.json", manifest)
             if pairing is not None:
+                candidates = run.trainer.candidates if secureboost else run.trainer.C
+                model_parameters = trainer.parameters if secureboost else {"C": trainer.C, "max_iter": trainer.max_iter}
                 pairing.update(assignment_sha256=manifest["assignment_sha256"],
-                               evaluated_candidates=len(run.trainer.C) if searching else 0,
-                               model_parameters={"C": trainer.C, "max_iter": trainer.max_iter},
+                               evaluated_candidates=len(candidates) if searching else 0,
+                               model_parameters=model_parameters,
                                selection_table="candidates.json" if searching else pairing["central_selection_table"])
                 write_json(directory / "pairing.json", pairing)
     with phase(directory, run_id, "fit"):

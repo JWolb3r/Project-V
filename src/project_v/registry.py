@@ -3,9 +3,13 @@
 from importlib import import_module
 
 
-PAIRED_ARMS = ("vertical_transfer", "vertical_hpo")
-VERTICAL_ARMS = ("vertical_plaintext", *PAIRED_ARMS)
+LR_PAIRED_ARMS = ("vertical_transfer", "vertical_hpo")
+SECUREBOOST_PAIRED_ARMS = ("secureboost_transfer", "secureboost_hpo")
+TRANSFER_ARMS = (LR_PAIRED_ARMS[0], SECUREBOOST_PAIRED_ARMS[0])
+PAIRED_ARMS = (*LR_PAIRED_ARMS, *SECUREBOOST_PAIRED_ARMS)
+VERTICAL_ARMS = ("vertical_plaintext", *LR_PAIRED_ARMS)
 SECUREBOOST_ARM = "secureboost"
+SECUREBOOST_ARMS = (SECUREBOOST_ARM, *SECUREBOOST_PAIRED_ARMS)
 
 CENTRAL_DEFAULTS = {
     "linear_svm": {"C": 1.0, "max_iter": 2000},
@@ -28,7 +32,7 @@ TRAINERS = {
     "logistic": ("project_v.trainers.sklearn", ("central", "label_holder_local", "party_local", *VERTICAL_ARMS)),
     **{family: ("project_v.trainers.sklearn",
                 ("central", "label_holder_local", "party_local") +
-                ((SECUREBOOST_ARM,) if family == "xgboost" else ()))
+                (SECUREBOOST_ARMS if family == "xgboost" else ()))
        for family in CENTRAL_DEFAULTS},
 }
 

@@ -12,6 +12,7 @@ from .collect import collect, phase_events
 from .datasets import load_dataset
 from .evaluation import evaluate
 from .replay import load_fusion_model
+from .registry import LR_PAIRED_ARMS, SECUREBOOST_PAIRED_ARMS, TRANSFER_ARMS
 from .report import prediction_metrics
 from .views import training_rows
 
@@ -93,16 +94,18 @@ def summarize_run(spec, summary, datasets, data_root):
 
 def compare(rows, specs):
     central = {comparison_key(specs[key]): key for key, row in rows.items() if row["arm"] == "central"}
-    transfer = {(comparison_key(specs[key]), digest(row["partition"])): key
-                for key, row in rows.items() if row["arm"] == "vertical_transfer"}
+    transfer = {(row["arm"], comparison_key(specs[key]), digest(row["partition"])): key
+                for key, row in rows.items() if row["arm"] in TRANSFER_ARMS}
+    transfer_for = {hpo: baseline for baseline, hpo in (LR_PAIRED_ARMS, SECUREBOOST_PAIRED_ARMS)}
     pairs = []
     for key, row in rows.items():
         if row["arm"] == "central":
             continue
         condition = comparison_key(specs[key])
         references = [("central", central.get(condition))]
-        if row["arm"] == "vertical_hpo":
-            references.append(("vertical_transfer", transfer.get((condition, digest(row["partition"])))))
+        if row["arm"] in transfer_for:
+            baseline_arm = transfer_for[row["arm"]]
+            references.append((baseline_arm, transfer.get((baseline_arm, condition, digest(row["partition"])))))
         results = {item["rule"]: item for item in row["results"]}
         rules = RULES if row["arm"] == "party_local" and "party" not in row["trainer"] else (None,)
         for arm, reference in references:

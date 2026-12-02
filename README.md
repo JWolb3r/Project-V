@@ -113,6 +113,14 @@ Beide Arme verwenden denselben Datensplit. FATE erhält die bereits ausgerichtet
 
 Am 02.12.2026 liefen Training und Testinferenz auf Wisconsin mit FATE 2.2.0 unter Windows und Python 3.11.9 durch. Der Lauf verwendete Seed 42, einen Baum und Maximaltiefe 2. Das in einem neuen Python-Prozess geladene Modell reproduzierte alle 114 Testvorhersagen. Der Worker verwendet unter Windows eine interne FATE-Rechenpartition und begrenzt das vorab reservierte LMDB-Mapping auf 8 MiB je Datenbank. Bei größeren Tabellen lässt sich der Wert über `PROJECT_V_FATE_LMDB_MAP_BYTES` erhöhen. Der Lauf in der vorhandenen Umgebung mit Pandas 3.0.6 benötigte Anpassungen im Worker. FATE meldete beim Packen der Gradienten eine PyTorch-Warnung zu einem schreibgeschützten NumPy-Array. Die frische Umgebung aus `requirements-fate.txt` steht für einen eigenen Abnahmelauf noch aus.
 
+Für den Vergleich mit erneuter Hyperparameteroptimierung stehen zwei weitere Arme bereit. Der Plan ergänzt automatisch eine zentrale XGBoost-Suche. `secureboost_transfer` übernimmt deren Gewinner. `secureboost_hpo` bewertet dieselbe Kandidatenliste selbst auf den gleichen inneren Folds. Der Benchmarkbericht vergleicht beide Arme mit der zentralen Referenz und weist die Differenz zwischen erneuter Suche und Transfer aus.
+
+```powershell
+python -m project_v train --dataset breast-cancer-wisconsin --family xgboost --arm secureboost_transfer --arm secureboost_hpo --n-estimators 3 --output outputs/secureboost-search
+```
+
+Der Katalog variiert in diesem Beispiel die Baumtiefe. Eigene Kandidaten lassen sich in einem TOML-Profil festlegen. Jede Kandidatenbewertung in SecureBoost startet FATE für Fit und Inferenz. Die Baumparameter haben in XGBoost und FATE die gleiche beabsichtigte Bedeutung. Weitere Backendvorgaben können das gelernte Modell beeinflussen.
+
 ## Benchmarkbericht erstellen
 
 `benchmark-report` verifiziert die Läufe eines Manifests und vergleicht die Testqualität mit der passenden zentralen Referenz. Für die drei Fusionsregeln lädt der Bericht die gespeicherten Modelle und wertet sie mit `--data-root` auf dem Testsplit aus. Der Datenpfad bezeichnet den direkten Ordner der CSV-Datei. Für Arme mit gespeicherten Testvorhersagen reicht das Laufverzeichnis. Ohne Datenpfad bleibt die Testqualität der Fusionsregeln als ausstehend gekennzeichnet.
