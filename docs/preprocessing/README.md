@@ -34,3 +34,10 @@ Spaltenregeln sind implementiert; die neue Tabelle preprocessing_execution bleib
 - [test_vertical_preprocessing.py – sieben Funktionstests](test_vertical_preprocessing.README.md)
 
 Eigenständige API für vorbereitete Blöcke; zentrale Referenz unverändert. TOML-/Runner-Integration folgt separat.
+
+## Experimentelle Partitionssuche
+
+- [preprocessing_benchmark.py – begrenzte Random-/Greedy-Suche und Caching](preprocessing_benchmark.README.md)
+- [test_preprocessing_benchmark.py – Prototyp-Tests](test_preprocessing_benchmark.README.md)
+
+Eigenständiger numerischer Pilot mit zentralem Random Forest; noch keine Hauptpipeline-Integration.
