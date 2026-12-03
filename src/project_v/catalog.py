@@ -4,6 +4,7 @@ import tomllib
 from pathlib import PureWindowsPath
 
 from .config import check_keys, parse_profile
+from .preprocessing_settings import column_settings
 from .partition_strategies import INFORMATION_TARGETS, STRATEGIES
 from .registry import CENTRAL_DEFAULTS, PAIRED_ARMS, SEARCH_DEFAULTS, TRAINERS
 
@@ -26,7 +27,7 @@ def select_profile(args):
         raise ValueError("Dataset ID must match its catalog filename")
     overrides = {name: getattr(args, name) for name in (
         "numeric_imputation", "categorical_imputation", "scaling", "encoding",
-        "outlier_iqr_factor", "feature_selection_k", "pca_components", "class_imbalance",
+        "outlier_iqr_factor", "outlier_method", "feature_selection_k", "pca_components", "class_imbalance",
     ) if getattr(args, name, None) is not None}
     parameters = {
         "n_estimators": args.n_estimators, "max_depth": args.max_depth,
@@ -39,8 +40,18 @@ def select_profile(args):
     if overrides:
         preparation = dataset.setdefault("preprocessing", {})
         preparation.update(overrides)
-        if overrides.get("encoding") == "onehot":
-            preparation.pop("categories", None)
+        if overrides.get("outlier_method") == "none":
+            if "outlier_iqr_factor" not in overrides:
+                preparation.pop("outlier_iqr_factor", None)
+        elif "outlier_iqr_factor" in overrides and "outlier_method" not in overrides:
+            preparation["outlier_method"] = "iqr"
+        if "encoding" in overrides:
+            if "categories" in preparation:
+                preparation["categories"] = {column: order for column, order in preparation["categories"].items()
+                                             if column_settings(preparation, column)["encoding"] == "ordinal"}
+            if not any(column_settings(preparation, column)["encoding"] == "onehot"
+                       for column in preparation.get("categorical", [])) and overrides["encoding"] == "ordinal":
+                preparation.pop("onehot_min_frequency", None)
     directory = entry["data_directory"]
     if (not isinstance(directory, str) or directory in ("", ".", "..")
             or PureWindowsPath(directory).name != directory):

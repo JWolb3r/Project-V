@@ -11,6 +11,7 @@ from sklearn.preprocessing import MinMaxScaler, OneHotEncoder, OrdinalEncoder, R
 
 
 from .advanced_preprocessing import IQRClipper
+from .preprocessing_settings import column_settings
 
 
 SCALERS = {"standard": StandardScaler, "minmax": MinMaxScaler, "robust": RobustScaler}
@@ -29,7 +30,7 @@ class ColumnPreparation(TransformerMixin, BaseEstimator):
             values = self.column_values(frame, column, categorical)
             pipeline = self.column_pipeline(column, categorical, frame[column].isna().all())
             pipeline.fit(values)
-            if categorical and self.settings["encoding"] == "onehot":
+            if categorical and column_settings(self.settings, column)["encoding"] == "onehot":
                 encoder = pipeline.steps[-1][1]
                 names = [f"{column}={name[len(column) + 1:]}"
                          for name in encoder.get_feature_names_out([column])]
@@ -42,24 +43,25 @@ class ColumnPreparation(TransformerMixin, BaseEstimator):
         return self
 
     def column_pipeline(self, column, categorical, all_missing):
+        settings = column_settings(self.settings, column)
         if not categorical:
-            strategy = "constant" if all_missing else self.settings["numeric_imputation"]
-            imputation = SimpleImputer(strategy=strategy, fill_value=self.settings["numeric_fill"])
-            scaler = SCALERS.get(self.settings["scaling"])
+            strategy = "constant" if all_missing else settings["numeric_imputation"]
+            imputation = SimpleImputer(strategy=strategy, fill_value=settings["numeric_fill"])
+            scaler = SCALERS.get(settings["scaling"])
             steps = [imputation]
-            if "outlier_iqr_factor" in self.settings:
-                steps.append(IQRClipper(self.settings["outlier_iqr_factor"]))
+            if "outlier_iqr_factor" in settings:
+                steps.append(IQRClipper(settings["outlier_iqr_factor"]))
             if scaler:
                 steps.append(scaler())
             return make_pipeline(*steps)
-        strategy = "constant" if all_missing else self.settings["categorical_imputation"]
-        imputation = SimpleImputer(strategy=strategy, fill_value=self.settings["categorical_fill"])
-        if self.settings["encoding"] == "onehot":
-            minimum = self.settings.get("onehot_min_frequency")
+        strategy = "constant" if all_missing else settings["categorical_imputation"]
+        imputation = SimpleImputer(strategy=strategy, fill_value=settings["categorical_fill"])
+        if settings["encoding"] == "onehot":
+            minimum = settings.get("onehot_min_frequency")
             encoder = OneHotEncoder(handle_unknown="infrequent_if_exist" if minimum else "ignore",
                                     min_frequency=minimum, sparse_output=False)
         else:
-            order = self.settings["categories"][column]
+            order = settings["category_order"]
             encoder = OrdinalEncoder(categories=[order], handle_unknown="use_encoded_value",
                                      unknown_value=-1)
         return make_pipeline(imputation, encoder)

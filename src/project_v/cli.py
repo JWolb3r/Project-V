@@ -54,6 +54,7 @@ def main(argv=None):
     train.add_argument("--scaling", choices=("standard", "minmax", "robust", "none"))
     train.add_argument("--encoding", choices=("onehot", "ordinal"),
                        help="Ordinal encoding requires category order in the dataset contract")
+    train.add_argument("--outlier-method", choices=("none", "iqr"), help="Default numeric outlier treatment")
     train.add_argument("--outlier-iqr-factor", type=float, help="Clip numeric outliers using fitted IQR fences")
     train.add_argument("--feature-selection-k", type=int, help="Select k prepared features by ANOVA F-score")
     train.add_argument("--pca-components", type=parse_pca_components, help="Component count or variance fraction, e.g. 0.95")
@@ -161,7 +162,7 @@ def run_selected(args):
                                                args.max_iter, args.parties, args.label_holder, args.strategy,
                                                args.information_distribution, args.partition_unit, args.target_weights,
                                                args.numeric_imputation, args.categorical_imputation,
-                                               args.scaling, args.encoding, args.outlier_iqr_factor,
+                                               args.scaling, args.encoding, args.outlier_iqr_factor, args.outlier_method,
                                                args.feature_selection_k, args.pca_components, args.class_imbalance,
                                                args.n_estimators, args.max_depth,
                                                args.learning_rate, args.hidden_width, args.alpha,

@@ -15,7 +15,10 @@ ADVANCED_KEYS = ("outlier_iqr_factor", "feature_selection_k", "pca_components", 
 def advanced_enabled(settings):
     settings = settings or {}
     return (any(key in settings for key in ADVANCED_KEYS[:3])
-            or settings.get("class_imbalance", "none") != "none")
+            or settings.get("class_imbalance", "none") != "none"
+            or settings.get("outlier_method") == "iqr"
+            or any(rule.get("outlier_method") == "iqr" or "outlier_iqr_factor" in rule
+                   for rule in settings.get("columns", {}).values()))
 
 
 def validate_advanced(settings):

@@ -1,6 +1,6 @@
 # Vertikales Preprocessing – Konfigurations- und Forschungsentwurf
 
-Status: Diskussionsentwurf, nicht implementiert oder abgenommen. Stand des Codes: Branch Joel/Preprocessing, Basiscommit 332fd6f. [TOML-Ausschnitt](vertical-preprocessing.example.toml) ist syntaktisches Beispiel, kein vom aktuellen Parser akzeptiertes Experimentprofil.
+Status: Spalten-Overrides sind implementiert; vertikale Ausführung und deren Konfigurationsblock bleiben Diskussionsentwurf. Stand des Codes: Branch Joel/Preprocessing, Basiscommit 332fd6f. [TOML-Ausschnitt](vertical-preprocessing.example.toml) ist syntaktisches Beispiel, kein vom aktuellen Parser akzeptiertes Experimentprofil.
 
 ## Ziel und Abgrenzung
 
@@ -10,7 +10,7 @@ Vertical Federated Learning (VFL) verteilt Merkmale derselben ausgerichteten Beo
 
 Bestehende Dataset-Verträge unter profiles/datasets bleiben unverändert. Experimentprofile können Methoden und Parameter überschreiben. Die bestehenden flachen dataset.preprocessing-Schlüssel (Imputation, Skalierung, Encoding, outlier_iqr_factor, feature_selection_k, pca_components, class_imbalance) bleiben erhalten. Nicht gesetzte optionale Verfahren sind deaktiviert. Die aktuell implementierten neuen Verfahren sind nur für zentrale Arme freigegeben.
 
-Neue Tabelle dataset.preprocessing.columns.<Rohmerkmal>: individuell erlaubte Imputation/Füllwert, Skalierung, Encoding, Ausreißermethode/Faktor; nur deklarierte Rohspalten, typgerechte Optionen, Ordinal-Reihenfolge konsistent. Priorität: explizite Spaltenoption > Datensatzoption > bestehender Standard. Spalten-Overrides gelten vor der Kodierung und folgen dem Rohmerkmal bei der Partitionierung. PCA, ANOVA-Auswahl und Sampling bleiben globale bzw. parteibezogene Schritte, keine Rohspalten-Overrides. outlier_method="none" deaktiviert ein geerbtes Clipping; "iqr" aktiviert es, Faktor explizit oder geerbt, sonst 1.5. Ein Faktor bei explizit "none" ist ungültig. CLI-Overrides ändern die Datensatzstandards, nicht explizite Spaltenregeln. In einem vollständigen Entwurf ist auch das gezielte Abschalten geerbter optionaler Schritte durch Experiment-Overrides zu spezifizieren.
+Implementierte Tabelle dataset.preprocessing.columns.<Rohmerkmal>: individuell erlaubte Imputation/Füllwert, Skalierung, Encoding, Ausreißermethode/Faktor; nur deklarierte Rohspalten, typgerechte Optionen, Ordinal-Reihenfolge konsistent. Priorität: explizite Spaltenoption > Datensatzoption > bestehender Standard. Spalten-Overrides gelten vor der Kodierung und folgen dem Rohmerkmal bei der Partitionierung. PCA, ANOVA-Auswahl und Sampling bleiben globale bzw. parteibezogene Schritte, keine Rohspalten-Overrides. outlier_method="none" deaktiviert ein geerbtes Clipping; "iqr" aktiviert es, Faktor explizit oder geerbt, sonst 1.5. Ein Faktor bei explizit "none" ist ungültig. CLI-Overrides ändern die Datensatzstandards, nicht explizite Spaltenregeln. IQR lässt sich mit outlier_method bzw. --outlier-method deaktivieren; explizite Spaltenregeln bleiben vorrangig. Das Abschalten geerbter PCA-/Top-k-Optionen über CLI bleibt offen.
 
 Neue Tabelle preprocessing_execution auf Experimentebene:
 

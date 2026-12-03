@@ -19,3 +19,7 @@ Beispiel für ein numerisches Profil (bestehende Einstellungen nach Bedarf beibe
     class_imbalance = "random_over"
 
 k und PCA-Dimension hängen von der tatsächlichen Fitmatrix ab; zu große Werte sind nicht allein anhand der Konfiguration zuverlässig prüfbar, insbesondere bei One-Hot-Encoding. Die spätere Pipeline übernimmt die datenabhängige Prüfung.
+
+## Merkmalsspezifische Erweiterung
+
+parse_preprocessing akzeptiert jetzt columns und outlier_method und prüft effektive Einstellungen über preprocessing_settings. Bei gemischtem Encoding zählt für die Partitionsplanung jede effektiv One-Hot-kodierte Rohspalte.

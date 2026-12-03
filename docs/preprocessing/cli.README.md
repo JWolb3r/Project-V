@@ -13,3 +13,7 @@ Neu sind --outlier-iqr-factor (float), --feature-selection-k (int), --pca-compon
     python -m project_v train --dataset breast-cancer-wisconsin --arm central --outlier-iqr-factor 1.5 --feature-selection-k 15 --pca-components 0.95 --class-imbalance random_over --dry-run
 
 Der lokale Datensatz muss auch für diesen dry-run am erwarteten Datenpfad liegen. Ohne dry-run startet das Training. Die Optionen gelten in diesem Entwicklungsstand nur für central. Die Ausführung eines solchen Beispiels ist durch diese README nicht belegt.
+
+## Merkmalsspezifische Erweiterung
+
+--outlier-method none|iqr überschreibt den Datensatzstandard; individuelle TOML-Spaltenregeln bleiben vorrangig.

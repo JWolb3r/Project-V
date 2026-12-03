@@ -1,0 +1,40 @@
+# Fixed-parameter smoke run using the versioned synthetic fixture.
+schema_version = 1
+repeats = [42]
+
+[dataset]
+id = "synthetic-binary"
+version = "1"
+filename = "synthetic.csv"
+sha256 = "0cc9dcdc50e8b63484aee1e3c1013b9b5ad6789c7dbbc6c89506f62ce76f7733"
+id_column = "sample_id"
+target = "class"
+features = ["signal", "noise"]
+classes = ["negative", "positive"]
+
+# Runnable example: the existing synthetic fixture, no new data required.
+[dataset.preprocessing]
+numeric_imputation = "median"
+scaling = "standard"
+outlier_method = "iqr"
+outlier_iqr_factor = 1.5
+
+[dataset.preprocessing.columns.signal]
+scaling = "robust"
+outlier_method = "none"
+
+[dataset.preprocessing.columns.noise]
+scaling = "minmax"
+outlier_iqr_factor = 3.0
+
+[split]
+strategy = "stratified"
+selection_fraction = 0.2
+test_fraction = 0.2
+inner_folds = 3
+
+[trainer]
+family = "logistic"
+arm = "central"
+C = 1.0
+max_iter = 500

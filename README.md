@@ -105,6 +105,37 @@ Extremwerte, hochdimensionale PCA und Wahrscheinlichkeitskalibrierung nach
 Resampling müssen in der Studie gesondert beurteilt werden. SMOTE und
 dezentrale Varianten sind nicht Bestandteil dieser Erweiterung.
 
+### Individuelle Vorverarbeitung je Rohmerkmal
+
+Spaltenregeln überschreiben Datensatzstandards, etwa:
+
+```toml
+[dataset.preprocessing]
+scaling = "standard"
+outlier_method = "iqr"
+outlier_iqr_factor = 1.5
+
+[dataset.preprocessing.columns.Amount]
+scaling = "robust"
+outlier_method = "none"
+```
+
+Numerische Spalten unterstützen Imputation, Füllwert, Skalierung und IQR-Regeln.
+Kategorische Spalten unterstützen Imputation, Füllwert, Encoding, One-Hot-Mindestfrequenz
+und eine explizite `category_order` für Ordinal-Encoding. Der Datentyp wird weiterhin
+über `categorical` bestimmt. `--outlier-method none` deaktiviert globales Clipping,
+nicht explizite lokale IQR-Regeln. Bei aktiver IQR-Erweiterung gilt weiterhin central-only.
+Die vorhandenen Datensatzprofile wurden nicht automatisch verändert.
+Ein vollständiges synthetisches Beispiel:
+
+```powershell
+python -m project_v train --profile examples/development/preprocessing-columns.toml
+python -m unittest discover -s tests -p "test_preprocessing_settings.py" -v
+```
+
+[Details der Einstellungen](docs/preprocessing/preprocessing_settings.README.md).
+Die zukünftige Tabelle `preprocessing_execution` ist weiterhin ein Entwurf.
+
 ## Gemeinsames vertikales Training in Klartext
 
 Die lineare SVM, Random Forest, das neuronale Netz (MLP), Gaussian Naive Bayes und kNN unterstützen `vertical_plaintext` mit festen Parametern sowie `vertical_transfer` und `vertical_hpo`. Transfer und HPO verwenden dieselbe Kandidatenliste und dieselben inneren Folds wie die automatisch eingeplante zentrale Suche. Der Transfer übernimmt deren Gewinner. Die vertikale HPO wählt ihren eigenen Gewinner nach Macro-F1. Für einen Vergleich innerhalb derselben Implementierung ist auch ein Kontrolllauf mit `--parties 1` möglich.

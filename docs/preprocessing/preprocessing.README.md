@@ -15,3 +15,7 @@ Lars' ColumnPreparation behandelt jede Rohspalte unabhängig. Das macht die Tran
 - select(columns): projiziert bereits gelernte Transformationen auf die gewünschten Ausgabespalten. Das ist kein neuer unabhängiger lokaler Fit.
 
 IQR-Grenzen werden nach Imputation und vor Skalierung gelernt. Kategorische Spalten werden nicht geclippt. Feature Selection und PCA folgen erst nach dieser Klasse, Resampling beim Modellfit. Die bisherige zentrale Partitionierung bleibt unverändert; die erweiterten Optionen sind aktuell nur zentral freigegeben.
+
+## Merkmalsspezifische Erweiterung
+
+ColumnPreparation nutzt jetzt column_settings für jede Rohspalte; dadurch sind unterschiedliche Skalierungen, Imputation, Encoding und IQR-Grenzen konfigurierbar.

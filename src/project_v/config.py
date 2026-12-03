@@ -6,6 +6,7 @@ from itertools import product
 from pathlib import Path, PureWindowsPath
 
 from .advanced_preprocessing import ADVANCED_KEYS, advanced_enabled, validate_advanced
+from .preprocessing_settings import column_settings, validate_column_settings
 from .partition_strategies import HYBRID_WEIGHTS, INFORMATION_TARGETS, STRATEGIES
 from .registry import (CENTRAL_DEFAULTS, PLAINTEXT_PAIRED_ARMS, SECUREBOOST_ARM, SECUREBOOST_ARMS, SECUREBOOST_PAIRED_ARMS,
                        VERTICAL_ARMS, validate_arms)
@@ -237,7 +238,8 @@ def parse_profile(raw):
         raise ValueError("Advanced preprocessing is currently supported only for central training")
     if trainer["family"] == "linear_svm" and (preparation or {}).get("class_imbalance", "none") != "none":
         raise ValueError("Resampling with calibrated linear SVM is not supported yet")
-    can_expand = bool(preparation and preparation["encoding"] == "onehot" and preparation["categorical"])
+    can_expand = bool(preparation and any(column_settings(preparation, column)["encoding"] == "onehot"
+                                          for column in preparation["categorical"]))
     excluded = ()
     if matrix:
         partitions, excluded = partition_matrix(raw["partition_matrix"], data["features"], can_expand)
@@ -339,7 +341,7 @@ def parse_preprocessing(table, features):
     }
     check_keys(table, (), "preprocessing", (*methods, "categorical", "missing_tokens",
                                           "numeric_fill", "categorical_fill", "categories",
-                                          "onehot_min_frequency", *ADVANCED_KEYS))
+                                          "onehot_min_frequency", "outlier_method", "columns", *ADVANCED_KEYS))
     settings = table.copy()
     for name, choices in methods.items():
         settings.setdefault(name, choices[0])
@@ -358,13 +360,7 @@ def parse_preprocessing(table, features):
         raise ValueError("preprocessing.numeric_fill: expected a finite number")
     if not isinstance(settings.setdefault("categorical_fill", "<missing>"), str):
         raise ValueError("preprocessing.categorical_fill: expected a string")
-    minimum = settings.get("onehot_min_frequency")
-    if minimum is not None and (settings["encoding"] != "onehot" or type(minimum) is not int or minimum < 2):
-        raise ValueError("onehot_min_frequency requires One-Hot encoding and an integer >= 2")
-    categories = settings.setdefault("categories", {})
-    expected = categorical if settings["encoding"] == "ordinal" else ()
-    check_keys(categories, expected, "preprocessing.categories")
-    for feature, order in categories.items():
-        string_list(order, f"preprocessing.categories.{feature}")
+    settings.setdefault("categories", {})
+    validate_column_settings(settings, features)
     validate_advanced(settings)
     return settings

@@ -19,3 +19,11 @@ Die vier Verfahren sind optional. Ohne neue Optionen bleibt die vorhandene Basis
 
 - [Vertikales Preprocessing: Konfigurations- und Forschungsentwurf](vertical-design.md)
 - [TOML-Konfigurationsbeispiel (noch nicht lauffähig)](vertical-preprocessing.example.toml)
+
+## Merkmalsspezifische TOML-Regeln
+
+- [preprocessing_settings.py – Auflösung und Validierung](preprocessing_settings.README.md)
+- [test_preprocessing_settings.py – neue Tests](test_preprocessing_settings.README.md)
+- [Ausführbares synthetisches Beispiel](../../examples/development/preprocessing-columns.toml)
+
+Spaltenregeln sind implementiert; die neue Tabelle preprocessing_execution bleibt ein Entwurf.
