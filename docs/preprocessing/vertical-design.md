@@ -41,3 +41,7 @@ Die effektive Konfiguration gehört in RunSpec, Manifest, Laufidentität und rel
 ## Forschungsentscheidung
 
 Vorgeschlagener Mindestumfang: vertikale sequenzielle Simulation mit echten lokalen Fits, globaler ANOVA-Auswahl in Klartext, koordinierter Samplinglogik und lokaler PCA, danach Parallelisierung. Ergebnisgleichheit bei spaltenweisen Verfahren, globaler ANOVA und identischem Samplingplan prüfen; lokale PCA als eigenständige Methode bewerten. Geschützte Protokolle und globale kooperative PCA separat priorisieren. Noch nicht entschieden ist, ob reale getrennte Rechner, ein Sicherheitsmodell und kryptografische Verfahren Teil des verpflichtenden Forschungsumfangs werden.
+
+## Implementierungsfortschritt
+
+Lokale PCA und lokale ANOVA mit proportionalem ganzzahligem Gesamtbudget (mindestens eine Ausgabe pro Partei), sequenziellen oder parallelen Fits und explizitem Benchmark-Join sind nun als eigenständige API verfügbar. Siehe [vertical_preprocessing.py](vertical_preprocessing.README.md). Die frühere Idee eines lokalen k pro Partei wurde für den ersten fairen Vergleich durch das Gesamtbudget ersetzt; ein lokaler Varianzanteil bleibt bei PCA möglich. Die TOML-Ausführungsoptionen und Hauptpipeline sind weiterhin nicht angebunden.

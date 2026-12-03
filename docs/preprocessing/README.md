@@ -27,3 +27,10 @@ Die vier Verfahren sind optional. Ohne neue Optionen bleibt die vorhandene Basis
 - [Ausführbares synthetisches Beispiel](../../examples/development/preprocessing-columns.toml)
 
 Spaltenregeln sind implementiert; die neue Tabelle preprocessing_execution bleibt ein Entwurf.
+
+## Lokale vertikale Dimensionsreduktion
+
+- [vertical_preprocessing.py – lokale PCA, ANOVA und Ausführung](vertical_preprocessing.README.md)
+- [test_vertical_preprocessing.py – sieben Funktionstests](test_vertical_preprocessing.README.md)
+
+Eigenständige API für vorbereitete Blöcke; zentrale Referenz unverändert. TOML-/Runner-Integration folgt separat.
