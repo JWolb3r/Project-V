@@ -69,6 +69,8 @@ candidates = [{ max_depth = 3 }, { max_depth = 6 }, { max_depth = 9 }]
 
 ## Erweitertes zentrales Preprocessing (Joel/Preprocessing)
 
+**[Dateibezogene Entwickler-READMEs](docs/preprocessing/README.md)** – Algorithmen, Designentscheidungen, Schnittstellen und Tests im Detail.
+
 Vier optionale Stufen erweitern die bisherige spaltenweise Vorverarbeitung.
 Ohne neue Optionen bleibt die vorhandene Pipeline unverändert. Die Erweiterung
 ist bewusst nur für den zentralen Trainingsarm freigegeben; partitionierte
