@@ -14,6 +14,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC
 
+from ..advanced_preprocessing import advanced_enabled, advanced_steps
 from ..preprocessing import ColumnPreparation
 
 def make_estimator(spec, seed):
@@ -38,7 +39,7 @@ def make_estimator(spec, seed):
 
 def make_pipeline_for_model(spec, seed, preprocessing=None):
     transformer = StandardScaler() if preprocessing is None else ColumnPreparation(preprocessing)
-    return make_pipeline(transformer, make_estimator(spec, seed))
+    return make_pipeline(transformer, *advanced_steps(preprocessing, make_estimator(spec, seed), seed, spec.family))
 
 
 def _fit(model, features, labels):
@@ -59,6 +60,8 @@ def fit_model(spec, seed, features, labels, preprocessing=None):
 
 
 def fit_preparation(raw_fit, preprocessing=None):
+    if advanced_enabled(preprocessing):
+        raise ValueError("Advanced preprocessing is currently supported only for central training")
     if preprocessing is not None:
         transformer = ColumnPreparation(preprocessing)
         prepared = transformer.fit_transform(raw_fit)

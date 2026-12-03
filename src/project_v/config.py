@@ -5,6 +5,7 @@ from dataclasses import fields
 from itertools import product
 from pathlib import Path, PureWindowsPath
 
+from .advanced_preprocessing import ADVANCED_KEYS, advanced_enabled, validate_advanced
 from .partition_strategies import HYBRID_WEIGHTS, INFORMATION_TARGETS, STRATEGIES
 from .registry import (CENTRAL_DEFAULTS, PLAINTEXT_PAIRED_ARMS, SECUREBOOST_ARM, SECUREBOOST_ARMS, SECUREBOOST_PAIRED_ARMS,
                        VERTICAL_ARMS, validate_arms)
@@ -232,6 +233,10 @@ def parse_profile(raw):
     if (matrix or "partition" in raw) != any(arm != "central" for arm in arms):
         raise ValueError("A partition is required exactly when local arms are selected")
     preparation = data.get("preprocessing")
+    if advanced_enabled(preparation) and any(arm != "central" for arm in arms):
+        raise ValueError("Advanced preprocessing is currently supported only for central training")
+    if trainer["family"] == "linear_svm" and (preparation or {}).get("class_imbalance", "none") != "none":
+        raise ValueError("Resampling with calibrated linear SVM is not supported yet")
     can_expand = bool(preparation and preparation["encoding"] == "onehot" and preparation["categorical"])
     excluded = ()
     if matrix:
@@ -334,7 +339,7 @@ def parse_preprocessing(table, features):
     }
     check_keys(table, (), "preprocessing", (*methods, "categorical", "missing_tokens",
                                           "numeric_fill", "categorical_fill", "categories",
-                                          "onehot_min_frequency"))
+                                          "onehot_min_frequency", *ADVANCED_KEYS))
     settings = table.copy()
     for name, choices in methods.items():
         settings.setdefault(name, choices[0])
@@ -361,4 +366,5 @@ def parse_preprocessing(table, features):
     check_keys(categories, expected, "preprocessing.categories")
     for feature, order in categories.items():
         string_list(order, f"preprocessing.categories.{feature}")
+    validate_advanced(settings)
     return settings

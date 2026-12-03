@@ -10,6 +10,13 @@ from .config import load_profile
 from .planning import build_manifest, read_manifest, shard_ids, write_manifest
 
 
+def parse_pca_components(value):
+    try:
+        return int(value)
+    except ValueError:
+        return float(value)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="project_v", description="Project V experiment runner")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -47,6 +54,10 @@ def main(argv=None):
     train.add_argument("--scaling", choices=("standard", "minmax", "robust", "none"))
     train.add_argument("--encoding", choices=("onehot", "ordinal"),
                        help="Ordinal encoding requires category order in the dataset contract")
+    train.add_argument("--outlier-iqr-factor", type=float, help="Clip numeric outliers using fitted IQR fences")
+    train.add_argument("--feature-selection-k", type=int, help="Select k prepared features by ANOVA F-score")
+    train.add_argument("--pca-components", type=parse_pca_components, help="Component count or variance fraction, e.g. 0.95")
+    train.add_argument("--class-imbalance", choices=("none", "random_over", "random_under"))
     train.add_argument("--dry-run", action="store_true", help="Show resolved runs without writing or fitting")
     train.add_argument("--resume", action="store_true", help="Reuse verified attempts")
     plan = commands.add_parser("plan", help="Freeze an experiment profile into a manifest")
@@ -150,7 +161,9 @@ def run_selected(args):
                                                args.max_iter, args.parties, args.label_holder, args.strategy,
                                                args.information_distribution, args.partition_unit, args.target_weights,
                                                args.numeric_imputation, args.categorical_imputation,
-                                               args.scaling, args.encoding, args.n_estimators, args.max_depth,
+                                               args.scaling, args.encoding, args.outlier_iqr_factor,
+                                               args.feature_selection_k, args.pca_components, args.class_imbalance,
+                                               args.n_estimators, args.max_depth,
                                                args.learning_rate, args.hidden_width, args.alpha,
                                                args.var_smoothing, args.n_neighbors, args.distance_p)):
             raise ValueError("Set experiment options in the saved profile when using --profile")

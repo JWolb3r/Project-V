@@ -67,6 +67,42 @@ candidates = [{ max_depth = 3 }, { max_depth = 6 }, { max_depth = 9 }]
 
 `candidates.json` dokumentiert die Fold-Ergebnisse. `winner.json` enthält die Parameter des anschließenden Fits. Bei `party_local` zählt der mittlere Macro-F1 der Parteien pro Fold. Nach diesem Fit werden die drei Fusionsregeln auf separaten Selektionsdaten bestimmt.
 
+## Erweitertes zentrales Preprocessing (Joel/Preprocessing)
+
+Vier optionale Stufen erweitern die bisherige spaltenweise Vorverarbeitung.
+Ohne neue Optionen bleibt die vorhandene Pipeline unverändert. Die Erweiterung
+ist bewusst nur für den zentralen Trainingsarm freigegeben; partitionierte
+Arme werden mit diesen Optionen abgelehnt, bis die vertikalen Semantiken
+implementiert sind.
+
+| Option in `[dataset.preprocessing]` | CLI | Verfahren |
+|---|---|---|
+| `outlier_iqr_factor = 1.5` | `--outlier-iqr-factor 1.5` | Numerische IQR-Grenzen nach Imputation, vor Skalierung; Clipping statt Zeilenentfernung. Bei IQR = 0 bleibt die Spalte ungeclippt. |
+| `feature_selection_k = 15` | `--feature-selection-k 15` | Supervised SelectKBest mit ANOVA-F-Wert auf vorbereiteten Spalten; k darf deren Anzahl nicht überschreiten. |
+| `pca_components = 0.95` | `--pca-components 0.95` | PCA mit deterministischem Full-SVD; alternativ ganzzahlige Komponentenanzahl, begrenzt durch die Fitmatrix. |
+| `class_imbalance = "random_over"` | `--class-imbalance random_over` | Zufälliges Über- bzw. Untersampling (`random_under`) auf gleiche Klassengrößen; `none` deaktiviert es. |
+
+Reihenfolge: numerische Imputation → optionales Clipping → Skalierung,
+kategorische Imputation → Encoding, anschließend optionale Merkmalsauswahl →
+PCA → Resampling → Modellfit. PCA kann auch kodierte Kategorien enthalten.
+Jede lernende Transformation wird nur auf den jeweiligen Fitdaten trainiert;
+die unveränderten Validierungs- und Testzeilen werden nur transformiert, nie
+resampled. Die Auswahl verwendet Fitlabels. Resampling mit der intern
+kalibrierten linearen SVM wird vorerst abgelehnt, um Duplikat-Leakage zwischen
+Kalibrierungsfolds zu vermeiden. Sampling-Indizes und Klassenanzahlen werden
+im trainierten Modell gespeichert; die übrigen Fitobjekte ebenso.
+
+```powershell
+python -m project_v train --dataset breast-cancer-wisconsin --arm central --outlier-iqr-factor 1.5 --feature-selection-k 15 --pca-components 0.95 --class-imbalance random_over --search
+python -m unittest discover -s tests -p "test_advanced*.py" -v
+```
+
+Die Methoden sind erste Baselines, keine automatisch geeigneten
+Voreinstellungen für alle Datensätze. Insbesondere seltene legitime
+Extremwerte, hochdimensionale PCA und Wahrscheinlichkeitskalibrierung nach
+Resampling müssen in der Studie gesondert beurteilt werden. SMOTE und
+dezentrale Varianten sind nicht Bestandteil dieser Erweiterung.
+
 ## Gemeinsames vertikales Training in Klartext
 
 Die lineare SVM, Random Forest, das neuronale Netz (MLP), Gaussian Naive Bayes und kNN unterstützen `vertical_plaintext` mit festen Parametern sowie `vertical_transfer` und `vertical_hpo`. Transfer und HPO verwenden dieselbe Kandidatenliste und dieselben inneren Folds wie die automatisch eingeplante zentrale Suche. Der Transfer übernimmt deren Gewinner. Die vertikale HPO wählt ihren eigenen Gewinner nach Macro-F1. Für einen Vergleich innerhalb derselben Implementierung ist auch ein Kontrolllauf mit `--parties 1` möglich.

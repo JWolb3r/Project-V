@@ -26,7 +26,8 @@ def select_profile(args):
         raise ValueError("Dataset ID must match its catalog filename")
     overrides = {name: getattr(args, name) for name in (
         "numeric_imputation", "categorical_imputation", "scaling", "encoding",
-    ) if getattr(args, name) is not None}
+        "outlier_iqr_factor", "feature_selection_k", "pca_components", "class_imbalance",
+    ) if getattr(args, name, None) is not None}
     parameters = {
         "n_estimators": args.n_estimators, "max_depth": args.max_depth,
         "learning_rate": args.learning_rate, "hidden_width": args.hidden_width,

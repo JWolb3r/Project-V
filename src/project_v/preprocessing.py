@@ -10,6 +10,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import MinMaxScaler, OneHotEncoder, OrdinalEncoder, RobustScaler, StandardScaler
 
 
+from .advanced_preprocessing import IQRClipper
+
+
 SCALERS = {"standard": StandardScaler, "minmax": MinMaxScaler, "robust": RobustScaler}
 
 
@@ -43,7 +46,12 @@ class ColumnPreparation(TransformerMixin, BaseEstimator):
             strategy = "constant" if all_missing else self.settings["numeric_imputation"]
             imputation = SimpleImputer(strategy=strategy, fill_value=self.settings["numeric_fill"])
             scaler = SCALERS.get(self.settings["scaling"])
-            return make_pipeline(imputation, scaler()) if scaler else make_pipeline(imputation)
+            steps = [imputation]
+            if "outlier_iqr_factor" in self.settings:
+                steps.append(IQRClipper(self.settings["outlier_iqr_factor"]))
+            if scaler:
+                steps.append(scaler())
+            return make_pipeline(*steps)
         strategy = "constant" if all_missing else self.settings["categorical_imputation"]
         imputation = SimpleImputer(strategy=strategy, fill_value=self.settings["categorical_fill"])
         if self.settings["encoding"] == "onehot":
