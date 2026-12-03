@@ -1,0 +1,48 @@
+# KONZEPTENTWURF – noch kein lauffähiges Project-V-Profil.
+# Illustrativer Ausschnitt für Credit Card Fraud, keine empirisch optimierte Empfehlung.
+# In einem späteren vollständigen Profil bleiben Dataset-Metadaten, Split,
+# Trainer, Seeds und Partitionsvertrag wie bisher erhalten.
+
+[dataset.preprocessing]
+numeric_imputation = "median"
+categorical_imputation = "most_frequent"
+numeric_fill = 0
+categorical_fill = "unknown"
+missing_tokens = [""]
+scaling = "standard"
+encoding = "onehot"
+# Optionale Schritte: Auskommentieren bedeutet deaktiviert.
+# outlier_iqr_factor = 1.5
+# feature_selection_k = 15
+# pca_components = 0.95
+class_imbalance = "none"
+
+# Neue Rohspalten-Overrides: noch nicht vom Parser unterstützt.
+[dataset.preprocessing.columns.Amount]
+scaling = "robust"
+outlier_method = "none"
+
+[dataset.preprocessing.columns.Time]
+scaling = "minmax"
+outlier_method = "none"
+
+[dataset.preprocessing.columns.V1]
+scaling = "standard"
+outlier_method = "iqr"
+outlier_iqr_factor = 3.0
+
+# Neue Versuchsoptionen: noch nicht vom Parser unterstützt.
+[preprocessing_execution]
+partitioned_mode = "vertical"
+execution = "sequential"
+# workers = 3  # nur bei execution = "parallel"
+feature_selection_scope = "global"
+pca_scope = "local"
+label_access = "holder_only"
+
+[partition]
+parties = 2
+label_holder = 0
+strategy = "RANDOM"
+information_distribution = "UNCONTROLLED"
+partition_units = ["raw_feature_group"]

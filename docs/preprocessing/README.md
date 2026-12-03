@@ -14,3 +14,8 @@ Die folgenden dateibezogenen READMEs erklären den zentral-sequenziellen Stand d
 | cli.py | [README](cli.README.md) |
 
 Die vier Verfahren sind optional. Ohne neue Optionen bleibt die vorhandene Basisvorverarbeitung bestehen. Vertikale Umsetzung, vollständige Regressionstests und reale Benchmarks sind separate nächste Schritte. Testbeschreibungen sind keine ausgeführten Testprotokolle.
+
+## Nächster Entwicklungsschritt (Entwurf)
+
+- [Vertikales Preprocessing: Konfigurations- und Forschungsentwurf](vertical-design.md)
+- [TOML-Konfigurationsbeispiel (noch nicht lauffähig)](vertical-preprocessing.example.toml)
