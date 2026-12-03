@@ -75,11 +75,6 @@ def validate_column_settings(settings, features):
         raise ValueError("preprocessing.categories: expected categorical raw features")
     for column, order in categories.items():
         _validate_order(order, f"preprocessing.categories.{column}")
-    if "onehot_min_frequency" in settings:
-        _validate_frequency(settings["onehot_min_frequency"], "preprocessing.onehot_min_frequency")
-        if settings["encoding"] == "ordinal" and not any(
-                column_settings(settings, column)["encoding"] == "onehot" for column in categorical):
-            raise ValueError("onehot_min_frequency requires One-Hot encoding")
     for column, override in overrides.items():
         context = f"preprocessing.columns.{column}"
         options = CATEGORICAL_OPTIONS if column in categorical else NUMERIC_OPTIONS
@@ -104,6 +99,11 @@ def validate_column_settings(settings, features):
                 if type(value) not in (int, float) or not math.isfinite(value):
                     raise ValueError(f"{context}.numeric_fill: expected finite number")
             _validate_outlier(override, context)
+    if "onehot_min_frequency" in settings:
+        _validate_frequency(settings["onehot_min_frequency"], "preprocessing.onehot_min_frequency")
+        if settings["encoding"] == "ordinal" and not any(
+                column_settings(settings, column)["encoding"] == "onehot" for column in categorical):
+            raise ValueError("onehot_min_frequency requires One-Hot encoding")
     for column in categorical:
         effective = column_settings(settings, column)
         if effective["encoding"] == "ordinal":

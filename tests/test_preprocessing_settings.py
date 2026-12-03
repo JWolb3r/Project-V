@@ -61,6 +61,7 @@ class ColumnSettingsTest(unittest.TestCase):
     def test_invalid_options(self):
         base = {"categorical": ["contract", "tier"]}
         for overrides in ({"missing": {"scaling": "none"}},
+                          {"tier": "ordinal"},
                           {"contract": {"scaling": "none"}},
                           {"Amount": {"encoding": "onehot"}},
                           {"Amount": {"outlier_method": "none", "outlier_iqr_factor": 2}},
@@ -69,6 +70,12 @@ class ColumnSettingsTest(unittest.TestCase):
                           {"tier": {"onehot_min_frequency": 1}}):
             with self.subTest(overrides=overrides), self.assertRaises(ValueError):
                 parse_preprocessing({**base, "columns": overrides}, self.features.columns)
+
+    def test_global_ordinal_malformed_override(self):
+        with self.assertRaises(ValueError):
+            parse_preprocessing({"categorical": ["tier"], "encoding": "ordinal",
+                                 "onehot_min_frequency": 2, "columns": {"tier": "onehot"}},
+                                self.features.columns)
 
     def test_activation_and_default_factor(self):
         settings = parse_preprocessing({"outlier_method": "none", "columns": {
