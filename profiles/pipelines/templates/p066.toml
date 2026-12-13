@@ -1,0 +1,16 @@
+# Pipeline P066: kombinierbar mit jedem Datenvertrag der Studie.
+schema_version = 1
+repeats = [42, 123, 456, 789, 1024]
+
+[trainer]
+family = "random_forest"
+arms = ["central", "label_holder_local", "party_local"]
+parameters = { n_estimators = 100, max_depth = 12 }
+
+[partition]
+strategy = "CORRELATION_DISPERSION"
+information_distribution = "UNCONTROLLED"
+parties = 2
+label_holder = 0
+partition_units = ["raw_feature_group"]
+

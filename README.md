@@ -4,6 +4,8 @@ Project V untersucht, wie sich vertikale Featurepartitionierung auf Modellqualit
 
 **[Entwicklungsbeispiel ausführen](examples/development/README.md)** · **[Implementierungsplan und Abnahmestand](docs/IMPLEMENTIERUNGSPLAN.md)**
 
+**[Pipeline-Konfigurationen und Aufgabenaufteilung](profiles/pipelines/README.md)**
+
 ## Python-Umgebung
 
 Die Standardumgebung für Project V liegt unter `.venv` im Projektverzeichnis und verwendet Python 3.11. Unter Windows lässt sich der Interpreter direkt aufrufen.

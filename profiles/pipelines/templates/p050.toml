@@ -1,0 +1,16 @@
+# Pipeline P050: kombinierbar mit jedem Datenvertrag der Studie.
+schema_version = 1
+repeats = [42, 123, 456, 789, 1024]
+
+[trainer]
+family = "naive_bayes"
+arms = ["central", "label_holder_local", "party_local"]
+parameters = { var_smoothing = 1e-9 }
+
+[partition]
+strategy = "FEATURE_IMPORTANCE_CONCENTRATION"
+information_distribution = "CONCENTRATED"
+parties = 3
+label_holder = 0
+partition_units = ["raw_feature_group"]
+

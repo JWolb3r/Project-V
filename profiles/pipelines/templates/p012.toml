@@ -1,0 +1,17 @@
+# Pipeline P012: kombinierbar mit jedem Datenvertrag der Studie.
+schema_version = 1
+repeats = [42, 123, 456, 789, 1024]
+
+[trainer]
+family = "logistic"
+arms = ["central", "label_holder_local", "party_local"]
+C = 1.0
+max_iter = 500
+
+[partition]
+strategy = "RANDOM"
+information_distribution = "UNCONTROLLED"
+parties = 3
+label_holder = 0
+partition_units = ["raw_feature_group"]
+
