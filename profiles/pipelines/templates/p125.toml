@@ -1,0 +1,16 @@
+# Pipeline P125: kombinierbar mit jedem Datenvertrag der Studie.
+schema_version = 1
+repeats = [42, 123, 456, 789, 1024]
+
+[trainer]
+family = "xgboost"
+arms = ["central", "label_holder_local", "party_local"]
+parameters = { n_estimators = 100, max_depth = 6, learning_rate = 0.1 }
+
+[partition]
+strategy = "CORRELATION_DISPERSION"
+information_distribution = "UNCONTROLLED"
+parties = 2
+label_holder = 0
+partition_units = ["encoded_column"]
+

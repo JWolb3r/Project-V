@@ -1,0 +1,16 @@
+# Pipeline P104: kombinierbar mit jedem Datenvertrag der Studie.
+schema_version = 1
+repeats = [42, 123, 456, 789, 1024]
+
+[trainer]
+family = "linear_svm"
+arms = ["central", "label_holder_local", "party_local"]
+parameters = { C = 1.0, max_iter = 2000 }
+
+[partition]
+strategy = "CORRELATION_GROUPING"
+information_distribution = "UNCONTROLLED"
+parties = 3
+label_holder = 0
+partition_units = ["raw_feature_group"]
+

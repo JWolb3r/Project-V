@@ -1,0 +1,16 @@
+# Pipeline P209: kombinierbar mit jedem Datenvertrag der Studie.
+schema_version = 1
+repeats = [42, 123, 456, 789, 1024]
+
+[trainer]
+family = "knn"
+arms = ["central", "label_holder_local", "party_local"]
+parameters = { n_neighbors = 5, p = 2 }
+
+[partition]
+strategy = "FEATURE_IMPORTANCE_CONCENTRATION"
+information_distribution = "CONCENTRATED"
+parties = 5
+label_holder = 0
+partition_units = ["encoded_column"]
+

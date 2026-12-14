@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Combine the 90 pipeline TOMLs with the dataset catalog."""
+"""Combine the 210 pipeline TOMLs with the dataset catalog."""
 
 import argparse
 import csv
@@ -24,8 +24,8 @@ def load_toml(path):
 
 def records():
     templates = sorted(TEMPLATES.glob("p[0-9][0-9][0-9].toml"))
-    if [p.stem for p in templates] != [f"p{i:03d}" for i in range(1, 91)]:
-        raise ValueError("Expected exactly templates p001.toml through p090.toml")
+    if [p.stem for p in templates] != [f"p{i:03d}" for i in range(1, 211)]:
+        raise ValueError("Expected exactly templates p001.toml through p210.toml")
     for dataset_path in sorted(CATALOG.glob("*.toml")):
         dataset = load_toml(dataset_path)
         if dataset["dataset"]["id"] != dataset_path.stem:
@@ -92,7 +92,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("list", "validate", "materialize", "command", "run"))
     parser.add_argument("--dataset")
-    parser.add_argument("--pipeline", help="Pipeline ID p001 through p090")
+    parser.add_argument("--pipeline", help="Pipeline ID p001 through p210")
     parser.add_argument("--person", type=int, choices=(1, 2, 3))
     parser.add_argument("--all", action="store_true", help="Materialize all selected profiles")
     parser.add_argument("--data-root", type=Path, default=ROOT / "Data")

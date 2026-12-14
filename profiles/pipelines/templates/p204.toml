@@ -1,0 +1,16 @@
+# Pipeline P204: kombinierbar mit jedem Datenvertrag der Studie.
+schema_version = 1
+repeats = [42, 123, 456, 789, 1024]
+
+[trainer]
+family = "knn"
+arms = ["central", "label_holder_local", "party_local"]
+parameters = { n_neighbors = 5, p = 2 }
+
+[partition]
+strategy = "CORRELATION_GROUPING"
+information_distribution = "UNCONTROLLED"
+parties = 5
+label_holder = 0
+partition_units = ["raw_feature_group"]
+
