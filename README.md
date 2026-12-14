@@ -4,6 +4,39 @@ Project V untersucht, wie sich vertikale Featurepartitionierung auf Modellqualit
 
 **[Entwicklungsbeispiel ausführen](examples/development/README.md)** · **[Implementierungsplan und Abnahmestand](docs/IMPLEMENTIERUNGSPLAN.md)**
 
+## Joels Preprocessing-Erweiterung – Stand 14.12.2026
+
+Dieser Abschnitt dokumentiert die Erweiterung im Fork auf `Joel/Preprocessing`, getrennt von der bestehenden Trainings- und Experimentpipeline. Upstream: [Project V (main)](https://github.com/Muck3334444/Project-V/tree/main). Die ursprüngliche Pipeline bleibt der Referenzrahmen.
+
+| Bereich | Bestehende Basis (Lars/Team) | Erweiterung (Joel) |
+|---|---|---|
+| Daten und Vorverarbeitung | Datenverträge, Fit-basierte Imputation, Skalierung, Kodierung, Zeilen-IDs, Splits | Optionale IQR-Begrenzung, ANOVA, PCA, Training-only Resampling, Rohfeature-spezifische TOML-Regeln |
+| Vertikale Partitionierung | 12 Strategien, Rohfeature-/kodierte Spalteneinheiten, Partitionsmatrix, Diagnostik und Statistikcache | Eigenständige lokale ANOVA/PCA für ausgerichtete Blöcke; proportionale Gesamtbudgets, sequenzielle/parallele Fits |
+| Modelle und HPO | Zentrale/lokale und gemeinsame vertikale Klartextarme, Parametertransfer, HPO, FATE SecureBoost, Modellpersistenz | Numerischer Vergleich Standard/zentral/vertikal mit beliebigem sklearn-klonbarem Klassifikator; RF und logistische Regression über CLI |
+| Suche und Messung | Manifest, Wiederanlauf, Benchmarkbericht, Partitionsspeicher | Budgetierte Random-/Greedy-Suche über Partitionen und ANOVA/PCA-Budgetpaare; fold-lokale Skalierung/F-Scores und LRU-PCA-Cache |
+
+Der am 14.12. gelesene Upstream dokumentiert zusätzlich Ensemble-Selektion nach vertikalem Splitting (12 Regeln, exhaustive Auswahl bis 10 **Parteien**, nicht Features). Das ist Auswahl/Fusion lokaler Modelle, nicht Joels Feature Selection; dieser zusätzliche Upstream-Stand ist hier nicht als integriert abgenommen. Die Zuordnung beschreibt Arbeitsstränge, keine vollständige individuelle Commit-Autorenschaft.
+
+### Eigenständigen Preprocessing-Benchmark starten
+
+Nach Installation der Projektabhängigkeiten im Fork:
+
+```powershell
+python -m project_v.preprocessing_benchmark --dataset wisconsin --model random_forest --parties 3 --budget 15,none --budget none,9 --budget 15,9 --candidates 100 --folds 3 --trees 30 --max-seconds 120 --output bounded_rf.json
+```
+
+Alternativ `--model logistic_regression`; Datensätze: synthetic, wisconsin, wine, digits (integrierte sklearn-Daten, keine Kaggle-Datenverträge). `--budget` kann wiederholt werden; `none` deaktiviert ANOVA bzw. PCA. Für eine getrennte Auswertung der Verfahren je einen Lauf mit nur einem Budgetpaar starten. Python-API: `run_benchmark(X, y, estimator=..., budget_options=[(15,None),(None,9),(15,9)])`.
+
+Max-Prinzip = höchster mittlerer innerer CV-Macro-F1 der tatsächlich ausgewerteten Kandidaten; keine exhaustive Featureteilmengensuche oder globale Optimalitätsgarantie. Maximal Kandidaten × Folds Suchfits plus drei finale Fits, weiches Zeitlimit zwischen Kandidaten. Der zentrale Reduktionsarm übernimmt das Gewinnerbudget, ist nicht separat optimiert. Alle Fit-Transformationen bleiben auf Trainingsdaten begrenzt; der äußere Test dient nur der Endauswertung. PCA ist Dimensionsreduktion, keine Principal Component Regression.
+
+### Abnahme und Grenzen
+
+Am 14.12. wurden laut isoliertem Testprotokoll sechs Benchmarktests erfolgreich ausgeführt; die vollständige Repository-Regression steht aus. Wisconsin (Seed 42, 3 Parteien, 20 Kandidaten, 3 Folds, RF 30 Bäume): beide Modelle wählten PCA 30→9; Test-Macro-F1 Standard/zentral/vertikal RF 0.947330/0.925052/0.932281 und LR 0.985010/0.977601/0.970246. Kein allgemeiner Qualitäts- oder Laufzeitvorteil nachgewiesen.
+
+Der Benchmark ist eine numerische Klartextsimulation mit zentralem sklearn-Training nach Zusammenführung der Blöcke, kein geschütztes VFL-Protokoll. Die vollständige Dataset-/TOML-/Runner-Integration, Upstream-Abgleich, breitere Versuchsreihe und Kommunikationsmessung bleiben offen.
+
+**Einstieg in die Details:** [Preprocessing-Entwicklerdokumentation](docs/preprocessing/README.md) · [Benchmark-API und CLI](docs/preprocessing/preprocessing_benchmark.README.md) · [Vertikale Reduktion](docs/preprocessing/vertical_preprocessing.README.md) · [Implementierungsplan der Basis](docs/IMPLEMENTIERUNGSPLAN.md).
+
 ## Python-Umgebung
 
 Die Standardumgebung für Project V liegt unter `.venv` im Projektverzeichnis und verwendet Python 3.11. Unter Windows lässt sich der Interpreter direkt aufrufen.
