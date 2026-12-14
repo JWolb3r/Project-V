@@ -4,10 +4,10 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import minimize
 from scipy.special import expit
 
 from ..views import align_party_blocks, raw_party_blocks
+from .blockwise import fit_block_model, optimize
 from .sklearn import local_preparation
 
 
@@ -38,8 +38,6 @@ class VerticalModel:
 
 def fit_vertical(spec, blocks, labels, classes, mapping, scaler, seed=None):
     if spec.family != "logistic":
-        from .blockwise import fit_block_model
-
         return fit_block_model(spec, blocks, labels, classes, mapping, scaler, seed)
     aligned = align_party_blocks(blocks, mapping, labels.index)
     if labels.index.hasnans or len(classes) != 2 or set(labels) != set(classes):
@@ -59,10 +57,7 @@ def fit_vertical(spec, blocks, labels, classes, mapping, scaler, seed=None):
         return (loss + penalty * (weights @ weights) / 2,
                 np.append(gradient + penalty * weights, residual.mean()))
 
-    result = minimize(objective, np.zeros(offsets[-1] + 1), jac=True, method="L-BFGS-B",
-                      options={"maxiter": spec.max_iter, "gtol": 1e-4, "ftol": 64 * np.finfo(float).eps,
-                               "maxls": 50})
-    if not result.success:
-        raise ValueError(f"Vertical logistic regression did not converge: {result.message}")
+    params = optimize(objective, np.zeros(offsets[-1] + 1), spec.max_iter,
+                      "Vertical logistic regression", maxls=50)
     return VerticalModel(mapping, {p: local_preparation(scaler, frame.columns) for p, frame in aligned.items()},
-                         {p: result.x[s].copy() for p, s in enumerate(slices)}, float(result.x[-1]), classes)
+                         {p: params[s].copy() for p, s in enumerate(slices)}, float(params[-1]), classes)

@@ -1,5 +1,6 @@
 """Common models over aligned feature blocks in a single plaintext process."""
 
+import warnings
 from dataclasses import dataclass
 
 import numpy as np
@@ -7,6 +8,7 @@ import pandas as pd
 from scipy.optimize import minimize
 from scipy.spatial.distance import cdist
 from scipy.special import expit, logsumexp, softmax
+from sklearn.exceptions import ConvergenceWarning
 from sklearn.model_selection import StratifiedKFold
 
 from ..registry import hidden_layer_sizes
@@ -48,11 +50,16 @@ def fit_block_model(spec, blocks, labels, classes, mapping, scaler, seed):
     return BlockModel(mapping, transforms, classes, model)
 
 
-def optimize(objective, initial, max_iter, algorithm):
+def optimize(objective, initial, max_iter, algorithm, *, maxls=20):
     result = minimize(objective, initial, jac=True, method="L-BFGS-B",
-                      options={"maxiter": max_iter, "gtol": 1e-4, "ftol": 64 * np.finfo(float).eps})
+                      options={"maxiter": max_iter, "gtol": 1e-4, "ftol": 64 * np.finfo(float).eps,
+                               "maxls": maxls})
     if not result.success:
-        raise ValueError(f"{algorithm} did not converge: {result.message}")
+        if (result.status != 1 or result.nit < max_iter or not np.isfinite(result.fun)
+                or not np.isfinite(result.x).all()):
+            raise ValueError(f"{algorithm} did not converge: {result.message}")
+        warnings.warn(f"{algorithm} reached max_iter={max_iter}. Using the last weights.",
+                      ConvergenceWarning, stacklevel=2)
     return result.x
 
 

@@ -16,7 +16,7 @@ CENTRAL_DEFAULTS = {
     "linear_svm": {"C": 1.0, "max_iter": 2000},
     "random_forest": {"n_estimators": 100, "max_depth": 12},
     "xgboost": {"n_estimators": 100, "max_depth": 6, "learning_rate": 0.1},
-    "neural_network": {"hidden_width": [32, 16, 8, 4, 2], "max_iter": 200, "alpha": 0.0001},
+    "neural_network": {"hidden_width": [32, 16, 8, 4, 2], "max_iter": 500, "alpha": 0.0001},
     "naive_bayes": {"var_smoothing": 1e-9},
     "knn": {"n_neighbors": 5, "p": 2},
 }

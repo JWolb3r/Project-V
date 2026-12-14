@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
+from sklearn.exceptions import ConvergenceWarning
 
 from project_v.artifacts import read_json
 from project_v.config import parse_profile
@@ -21,6 +22,26 @@ DATA = Path(__file__).resolve().parents[1] / "examples" / "development"
 
 
 class BlockwiseTraining(unittest.TestCase):
+    def test_iteration_limit_keeps_predictions_and_metrics(self):
+        raw = tomllib.loads((DATA / "comparison.toml").read_text(encoding="utf-8"))
+        raw["partition"]["partition_units"] = ["encoded_column"]
+        raw["trainer"] = {"family": "neural_network", "parameters": {"max_iter": 1},
+                          "arms": ["central", "label_holder_local", "vertical_plaintext"]}
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            manifest = output / "manifest.json"
+            write_manifest(manifest, parse_profile(raw))
+            runs, identity = read_manifest(manifest)
+            for key, run in runs.items():
+                with self.subTest(arm=run.trainer.arm):
+                    with self.assertWarns(ConvergenceWarning):
+                        attempt = execute(key, run, identity, DATA, output)
+                    predictions = pd.read_csv(attempt / "predictions.csv")
+                    metrics = read_json(attempt / "metrics.json")
+                    self.assertEqual(len(predictions), metrics["n_test"])
+                    self.assertTrue(np.isfinite(metrics["macro_f1"]))
+                    self.assertEqual(execute(key, run, identity, DATA, output, resume=True), attempt)
+
     def test_mlp_gradient_through_shared_layers_and_party_blocks(self):
         rng = np.random.default_rng(42)
         blocks = (rng.normal(size=(12, 2)), rng.normal(size=(12, 1)))

@@ -47,6 +47,12 @@ def _fit(model, features, labels):
         raise ValueError("Fit features and labels must have identical, unique IDs in order")
     with warnings.catch_warnings():
         warnings.simplefilter("error", ConvergenceWarning)
+        # Raising inside fit would interrupt the assignment of the final weights.
+        # L-BFGS status 1 alone can also mean the function evaluation limit.
+        warnings.filterwarnings("always", category=ConvergenceWarning,
+                                message=r"(?s)lbfgs failed to converge.*?ITERATIONS REACHED LIMIT")
+        warnings.filterwarnings("always", category=ConvergenceWarning,
+                                message=r"Liblinear failed to converge, increase the number of iterations")
         try:
             model.fit(features, labels)
         except ConvergenceWarning as exc:
