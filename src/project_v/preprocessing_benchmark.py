@@ -1,4 +1,4 @@
-"""Bounded plaintext search for local ANOVA/PCA with a central Random Forest.
+"""Bounded plaintext search for local ANOVA/PCA with a central sklearn estimator.
 
 Numeric, finite data only in this pilot. All learned state is fold-local.
 """
@@ -11,10 +11,12 @@ from time import perf_counter
 
 import numpy as np
 import pandas as pd
-from sklearn.datasets import load_breast_cancer, make_classification
+from sklearn.base import clone
+from sklearn.datasets import load_breast_cancer, load_digits, load_wine, make_classification
 from sklearn.decomposition import PCA
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_selection import f_classif
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
 from sklearn.model_selection import StratifiedKFold, train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -108,23 +110,35 @@ class FoldCache:
         return {key: getattr(self, key) for key in ("hits", "misses", "base_fits", "anova_fits", "pca_fits", "bytes")}
 
 
-def evaluate(fold, groups, k, components, y_valid, trees, seed):
+def evaluate(fold, groups, k, components, y_valid, trees, seed, estimator=None):
     start = perf_counter()
     train, valid = fold.reduce(groups, k, components)
     prep = perf_counter() - start
     start = perf_counter()
-    model = RandomForestClassifier(n_estimators=trees, random_state=seed, n_jobs=1).fit(train, fold.labels)
+    prototype = (RandomForestClassifier(n_estimators=trees, random_state=seed, n_jobs=1)
+                 if estimator is None else estimator)
+    model = clone(prototype).fit(train, fold.labels)
     fit = perf_counter() - start
     start = perf_counter()
     prediction = model.predict(valid)
     score = f1_score(y_valid, prediction, average="macro", zero_division=0)
-    return {"macro_f1": float(score), "features": train.shape[1], "preprocessing_seconds": prep,
-            "rf_fit_seconds": fit, "evaluation_seconds": perf_counter() - start}
+    result = {"macro_f1": float(score), "features": train.shape[1], "preprocessing_seconds": prep,
+              "model_fit_seconds": fit, "evaluation_seconds": perf_counter() - start}
+    if isinstance(model, RandomForestClassifier):
+        result["rf_fit_seconds"] = fit  # backward-compatible RF-only metric
+    return result
 
 
 def run_benchmark(X, y, *, parties=3, k=6, components=3, candidates=20, folds=3,
-                  trees=30, seed=42, cache=True, cache_mb=64, strategy="random", max_seconds=None):
-    """Select only on inner CV; refit winner and two baselines on outer train."""
+                  trees=30, seed=42, cache=True, cache_mb=64, strategy="random", max_seconds=None,
+                  estimator=None, budget_options=None):
+    """Maximize mean inner-CV macro-F1 over a bounded partition/budget search.
+
+    budget_options: optional (ANOVA count or None, PCA count or None) pairs.
+    The candidate cap applies to partition/budget pairs, not each budget separately.
+    estimator: an unfitted, sklearn-cloneable classifier with fit/predict.
+    The same configuration is cloned for every fold and final comparison arm.
+    """
     X, y = np.asarray(X, dtype=float), np.asarray(y)
     if X.ndim != 2 or y.ndim != 1 or len(X) != len(y) or not np.isfinite(X).all() or pd.isna(y).any():
         raise ValueError("Expected finite numeric X and aligned nonmissing labels")
@@ -132,11 +146,26 @@ def run_benchmark(X, y, *, parties=3, k=6, components=3, candidates=20, folds=3,
         raise ValueError("Invalid search dimensions")
     if strategy not in ("random", "greedy") or cache_mb < 0 or (max_seconds is not None and max_seconds <= 0):
         raise ValueError("Invalid search settings")
-    for budget in (k, components):
-        if budget is not None and (type(budget) is not int or not parties <= budget <= X.shape[1]):
-            raise ValueError("Reduction budgets must be integer totals between parties and feature count")
-    if k is not None and components is not None and components > k:
-        raise ValueError("PCA budget exceeds selection budget")
+    options = [(k, components)] if budget_options is None else list(budget_options)
+    if not options:
+        raise ValueError("At least one reduction budget is required")
+    validated = []
+    for pair in options:
+        if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+            raise ValueError("Each reduction budget must be an (ANOVA, PCA) pair")
+        sk, pc = pair
+        for budget in (sk, pc):
+            if budget is not None and (type(budget) is not int or not parties <= budget <= X.shape[1]):
+                raise ValueError("Reduction budgets must be integer totals between parties and feature count")
+        if sk is not None and pc is not None and pc > sk:
+            raise ValueError("PCA budget exceeds selection budget")
+        if (sk, pc) not in validated:
+            validated.append((sk, pc))
+    options = validated
+    if estimator is not None:
+        clone(estimator)  # fail early for incompatible adapters
+        if not callable(getattr(estimator, "fit", None)) or not callable(getattr(estimator, "predict", None)):
+            raise ValueError("Estimator must implement fit and predict")
     rng = np.random.default_rng(seed)
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=seed)
     splits = list(StratifiedKFold(n_splits=folds, shuffle=True, random_state=seed).split(X_train, y_train))
@@ -151,44 +180,71 @@ def run_benchmark(X, y, *, parties=3, k=6, components=3, candidates=20, folds=3,
                 break
             groups = (swap_partition(best["groups"], rng) if strategy == "greedy" and best and rng.random() < 0.8
                       else random_partition(X.shape[1], parties, rng))
-            if groups in seen:
+            sk, pc = options[0] if len(options) == 1 else options[int(rng.integers(len(options)))]
+            key = groups, sk, pc
+            if key in seen:
                 continue
-            seen.add(groups)
-            rows = [evaluate(ctx, groups, k, components, y_train[b], trees, seed) for ctx, (_, b) in zip(contexts, splits)]
-            row = {"groups": groups, "cv_macro_f1": float(np.mean([r["macro_f1"] for r in rows])), "folds": rows}
+            seen.add(key)
+            rows = [evaluate(ctx, groups, sk, pc, y_train[b], trees, seed, estimator)
+                    for ctx, (_, b) in zip(contexts, splits)]
+            row = {"groups": groups, "k": sk, "components": pc,
+                   "cv_macro_f1": float(np.mean([r["macro_f1"] for r in rows])), "folds": rows}
             results.append(row)
             if best is None or row["cv_macro_f1"] > best["cv_macro_f1"]:
                 best = row
         search_seconds = perf_counter() - started
         stats = {name: sum(ctx.stats()[name] for ctx in contexts) for name in contexts[0].stats()}
+        k, components = best["k"], best["components"]
         global_group = (tuple(range(X.shape[1])),)
         final = {}
         for name, groups, sk, pc in (("baseline", global_group, None, None),
                                      ("central", global_group, k, components),
                                      ("vertical", best["groups"], k, components)):
             context = FoldCache(X_train, X_test, y_train, False, 0)
-            final[name] = evaluate(context, groups, sk, pc, y_test, trees, seed)
+            final[name] = evaluate(context, groups, sk, pc, y_test, trees, seed, estimator)
     return {"seed": seed, "parties": parties, "k": k, "components": components, "trees": trees,
+            "estimator": "RandomForestClassifier" if estimator is None else type(estimator).__name__,
+            "budget_options": options, "selection_objective": "max_mean_cv_macro_f1",
+            "search_model_fits": len(results) * folds, "final_model_fits": len(final),
+            "search_model_fit_limit": candidates * folds,
             "strategy": strategy, "cache": cache, "cache_mb": cache_mb, "max_seconds": max_seconds,
             "requested_candidates": candidates, "cv_folds": folds, "evaluated_candidates": len(results),
             "search_seconds": search_seconds, "cache_stats": stats, "winner": best, "test": final,
             "candidates": results}
 
 
+def optional_count(value):
+    return None if value.lower() == "none" else int(value)
+
+
+def budget_pair(value):
+    try:
+        left, right = value.split(",")
+        return optional_count(left), optional_count(right)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("Use ANOVA,PCA, e.g. 15,9 or none,9") from exc
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", choices=("synthetic", "wisconsin"), default="synthetic")
+    parser.add_argument("--dataset", choices=("synthetic", "wisconsin", "wine", "digits"), default="synthetic")
     for name, default in (("parties", 3), ("k", 6), ("components", 3), ("candidates", 20), ("folds", 3), ("trees", 30), ("seed", 42), ("cache-mb", 64)):
-        parser.add_argument("--" + name, type=int, default=default)
+        parser.add_argument("--" + name, type=optional_count if name in ("k", "components") else int, default=default)
+    parser.add_argument("--budget", dest="budget_options", type=budget_pair, action="append",
+                        help="Optional candidate budget ANOVA,PCA; repeat for multiple pairs")
+    parser.add_argument("--model", choices=("random_forest", "logistic_regression"), default="random_forest")
     parser.add_argument("--strategy", choices=("random", "greedy"), default="random")
     parser.add_argument("--max-seconds", type=float)
     parser.add_argument("--no-cache", action="store_true")
     parser.add_argument("--output", type=Path)
     args = vars(parser.parse_args())
     dataset, output, cache = args.pop("dataset"), args.pop("output"), not args.pop("no_cache")
+    model = args.pop("model")
+    loaders = {"wisconsin": load_breast_cancer, "wine": load_wine, "digits": load_digits}
     X, y = (make_classification(n_samples=240, n_features=10, n_informative=5, n_redundant=3, random_state=42)
-            if dataset == "synthetic" else load_breast_cancer(return_X_y=True))
-    result = run_benchmark(X, y, cache=cache, **args)
+            if dataset == "synthetic" else loaders[dataset](return_X_y=True))
+    estimator = None if model == "random_forest" else LogisticRegression(max_iter=1000, random_state=args["seed"])
+    result = run_benchmark(X, y, cache=cache, estimator=estimator, **args)
     result["dataset"] = dataset
     rendered = json.dumps(result, indent=2)
     if output:
