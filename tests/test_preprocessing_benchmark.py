@@ -4,6 +4,7 @@ import json
 import numpy as np
 import pandas as pd
 from sklearn.datasets import make_classification
+from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
 from project_v.preprocessing_benchmark import FoldCache, canonical, run_benchmark
@@ -56,6 +57,43 @@ class BenchmarkTest(unittest.TestCase):
         self.assertEqual(result["winner"]["cv_macro_f1"], max(x["cv_macro_f1"] for x in result["candidates"]))
         with self.assertRaises(ValueError):
             run_benchmark(self.X, self.y, k=2)
+
+    def test_adapter_and_global_candidate_cap(self):
+        estimator = LogisticRegression(max_iter=1000, random_state=42)
+        options = [(6, None), (None, 3), (6, 3), (6, 3)]
+        result = run_benchmark(self.X, self.y, candidates=7, folds=2,
+                               estimator=estimator, budget_options=options)
+        self.assertFalse(hasattr(estimator, "classes_"))
+        self.assertEqual(result["estimator"], "LogisticRegression")
+        self.assertEqual(result["evaluated_candidates"], 7)
+        self.assertEqual(result["search_model_fits"], 14)
+        self.assertEqual(result["search_model_fit_limit"], 14)
+        self.assertEqual(result["final_model_fits"], 3)
+        self.assertEqual(result["winner"]["cv_macro_f1"],
+                         max(row["cv_macro_f1"] for row in result["candidates"]))
+        keys = {(canonical(row["groups"]), row["k"], row["components"])
+                for row in result["candidates"]}
+        self.assertEqual(len(keys), 7)
+        for row in result["candidates"]:
+            self.assertIn((row["k"], row["components"]), options)
+        self.assertEqual((result["k"], result["components"]),
+                         (result["winner"]["k"], result["winner"]["components"]))
+        self.assertEqual(result["test"]["central"]["features"], result["test"]["vertical"]["features"])
+        self.assertIn("model_fit_seconds", result["test"]["vertical"])
+        self.assertNotIn("rf_fit_seconds", result["test"]["vertical"])
+        json.dumps(result)
+
+    def test_isolated_reductions_and_soft_time_limit(self):
+        for k, components in ((6, None), (None, 3)):
+            result = run_benchmark(self.X, self.y, k=k, components=components,
+                                   candidates=100, folds=2, trees=3, max_seconds=1e-12)
+            self.assertEqual(result["evaluated_candidates"], 1)
+            self.assertEqual(result["test"]["vertical"]["features"], components or k)
+            self.assertIn("rf_fit_seconds", result["test"]["vertical"])
+        with self.assertRaises(ValueError):
+            run_benchmark(self.X, self.y, budget_options=[(3, 6)])
+        with self.assertRaises(ValueError):
+            run_benchmark(self.X, self.y, budget_options=[])
 
 
 if __name__ == "__main__":
