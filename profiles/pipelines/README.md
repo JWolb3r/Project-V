@@ -29,7 +29,8 @@ Seeds (42, 123, 456), Labelhalter 0 und die Arme `central`,
 logistische Regression mit `C=1`, `max_iter=500`; Naive Bayes mit
 `var_smoothing=1e-9`; Random Forest mit 100 Bäumen und maximaler Tiefe 12;
 lineare SVM mit `C=1`, `max_iter=2000`; XGBoost mit 100 Bäumen, Tiefe 6 und
-Lernrate 0,1; neuronales Netz mit 32 versteckten Einheiten, `max_iter=200`,
+Lernrate 0,1; neuronales Netz mit fünf versteckten ReLU-Schichten
+(32 → 16 → 8 → 4 → 2), `max_iter=200`,
 `alpha=0.0001`; kNN mit fünf Nachbarn und `p=2`.
 Damit entstehen **6.930 Konfiguration-Seed-Kombinationen** und wesentlich mehr
 einzelne Modellfits. Ein vollständiger Lauf kann je nach Datensatz und Rechner

@@ -9,6 +9,7 @@ from scipy.spatial.distance import cdist
 from scipy.special import expit, logsumexp, softmax
 from sklearn.model_selection import StratifiedKFold
 
+from ..registry import hidden_layer_sizes
 from ..views import align_party_blocks, raw_party_blocks
 from .sklearn import local_preparation
 
@@ -155,10 +156,15 @@ class SplitMLP:
     hidden_bias: np.ndarray
     output_weights: np.ndarray
     output_bias: np.ndarray
+    hidden_layers: tuple = ()
 
     def logits(self, blocks):
         hidden = np.maximum(0, add_partials(blocks, self.input_weights, self.hidden_bias))
-        return hidden @ self.output_weights + self.output_bias, hidden
+        activations = [hidden]
+        for weights, bias in self.hidden_layers:
+            hidden = np.maximum(0, hidden @ weights + bias)
+            activations.append(hidden)
+        return hidden @ self.output_weights + self.output_bias, activations
 
     def predict(self, blocks):
         logits, _ = self.logits(blocks)
@@ -168,33 +174,34 @@ class SplitMLP:
 
 
 def fit_mlp(blocks, target, classes, params, seed, feature_ids):
-    width = params["hidden_width"]
+    widths = hidden_layer_sizes(params["hidden_width"])
     outputs = 1 if classes == 2 else classes
-    shapes = weight_shapes(blocks, width)
     feature_count = sum(block.shape[1] for block in blocks)
     penalty = params["alpha"] / len(target)
     rows = np.arange(len(target))
     rng = np.random.RandomState(seed)
-    bound = np.sqrt(6 / (feature_count + width))
-    # Draw parameters in the canonical feature order, then assign rows to blocks.
-    # Per-block draws would otherwise change initial weights when ownership changes.
-    first = rng.uniform(-bound, bound, (feature_count, width))
-    bias = rng.uniform(-bound, bound, width)
-    bound = np.sqrt(6 / (width + outputs))
-    head = rng.uniform(-bound, bound, (width, outputs))
-    output_bias = rng.uniform(-bound, bound, outputs)
-    initial = np.concatenate([*(first[ids].ravel() for ids in feature_ids),
-                              bias, head.ravel(), output_bias])
+    # Draw the first layer in canonical feature order before splitting by party.
+    bound = np.sqrt(6 / (feature_count + widths[0]))
+    first = rng.uniform(-bound, bound, (feature_count, widths[0]))
+    initial = [first[ids] for ids in feature_ids]
+    initial.append(rng.uniform(-bound, bound, widths[0]))
+    for inputs, units in zip(widths, (*widths[1:], outputs), strict=True):
+        bound = np.sqrt(6 / (inputs + units))
+        initial.extend((rng.uniform(-bound, bound, (inputs, units)),
+                        rng.uniform(-bound, bound, units)))
+    shapes = [(array.shape, array.size) for array in initial]
+    initial = np.concatenate([array.ravel() for array in initial])
 
     def unpack(flat):
-        weights, rest = unpack_weights(flat, shapes)
-        return SplitMLP(weights, rest[:width],
-                        rest[width:width + width * outputs].reshape(width, outputs),
-                        rest[-outputs:])
+        parts, _ = unpack_weights(flat, shapes)
+        count = len(blocks)
+        shared = parts[count + 1:-2]
+        layers = tuple(zip(shared[::2], shared[1::2], strict=True))
+        return SplitMLP(parts[:count], parts[count], parts[-2], parts[-1], layers)
 
     def objective(flat):
         model = unpack(flat)
-        logits, hidden = model.logits(blocks)
+        logits, activations = model.logits(blocks)
         if outputs == 1:
             loss = np.logaddexp(0, logits[:, 0]) - target * logits[:, 0]
             residual = expit(logits) - target[:, None]
@@ -203,14 +210,20 @@ def fit_mlp(blocks, target, classes, params, seed, feature_ids):
             residual = softmax(logits, axis=1)
             residual[rows, target] -= 1
         residual /= len(target)
-        hidden_gradient = (residual @ model.output_weights.T) * (hidden > 0)
-        weights = [*model.input_weights, model.output_weights]
-        loss = loss.mean() + penalty / 2 * sum(np.square(weight).sum() for weight in weights)
-        gradients = [(block.T @ hidden_gradient + penalty * weight).ravel()
+        weights = [w for w, _ in model.hidden_layers] + [model.output_weights]
+        loss = loss.mean() + penalty / 2 * sum(
+            np.square(w).sum() for w in (*model.input_weights, *weights))
+        # Backpropagate through shared layers, then distribute the first gradient.
+        dense_gradients = []
+        for hidden, weight in zip(reversed(activations), reversed(weights), strict=True):
+            dense_gradients.append(((hidden.T @ residual + penalty * weight).ravel(),
+                                    residual.sum(axis=0)))
+            residual = (residual @ weight.T) * (hidden > 0)
+        gradients = [(block.T @ residual + penalty * weight).ravel()
                      for block, weight in zip(blocks, model.input_weights, strict=True)]
-        gradients.extend((hidden_gradient.sum(axis=0),
-                          (hidden.T @ residual + penalty * model.output_weights).ravel(),
-                          residual.sum(axis=0)))
+        gradients.append(residual.sum(axis=0))
+        for pair in reversed(dense_gradients):
+            gradients.extend(pair)
         return loss, np.concatenate(gradients)
 
     return unpack(optimize(objective, initial, params["max_iter"], "Vertical MLP"))

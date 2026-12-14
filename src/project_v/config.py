@@ -5,9 +5,10 @@ from dataclasses import fields
 from itertools import product
 from pathlib import Path, PureWindowsPath
 
+from .artifacts import digest
 from .partition_strategies import HYBRID_WEIGHTS, INFORMATION_TARGETS, STRATEGIES
 from .registry import (CENTRAL_DEFAULTS, PLAINTEXT_PAIRED_ARMS, SECUREBOOST_ARM, SECUREBOOST_ARMS, SECUREBOOST_PAIRED_ARMS,
-                       VERTICAL_ARMS, validate_arms)
+                       VERTICAL_ARMS, hidden_layer_sizes, validate_arms)
 from .specs import (CentralEstimatorSpec, CsvDatasetSpec, DatasetSpec, ExperimentProfile, PreparedDatasetSpec,
                     OptimizedPartitionSpec, RandomPartitionSpec, SearchEstimatorSpec, SplitSpec, TrainerSpec)
 
@@ -284,7 +285,7 @@ def parse_trainer(trainer, arms, classes, partitions):
             raise ValueError("trainer.candidates: expected a nonempty ordered list of tables")
         candidates = tuple(estimator_parameters(parameters, choice, f"trainer.candidates[{i}]")
                            for i, choice in enumerate(choices))
-        if len({tuple(sorted(choice.items())) for choice in candidates}) != len(candidates):
+        if len({digest(choice) for choice in candidates}) != len(candidates):
             raise ValueError("trainer.candidates: duplicate resolved parameter set")
         return SearchEstimatorSpec(family, trainer["arm"], parameters, candidates)
 
@@ -313,6 +314,9 @@ def estimator_parameters(defaults, overrides, context):
     check_keys(overrides, (), context, defaults)
     parameters = {**defaults, **overrides}
     for key, value in parameters.items():
+        if key == "hidden_width":
+            sizes = hidden_layer_sizes(value)
+            parameters[key] = sizes[0] if len(sizes) == 1 else list(sizes)
         if type(defaults[key]) is int and (type(value) is not int or value < 1):
             raise ValueError(f"{context}.{key}: expected a positive integer")
         if type(defaults[key]) is float:

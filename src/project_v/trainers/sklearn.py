@@ -15,6 +15,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC
 
 from ..preprocessing import ColumnPreparation
+from ..registry import hidden_layer_sizes
 
 def make_estimator(spec, seed):
     if spec.family == "linear_svm":
@@ -23,8 +24,8 @@ def make_estimator(spec, seed):
         return RandomForestClassifier(**spec.parameters, random_state=seed)
     if spec.family == "neural_network":
         parameters = spec.parameters.copy()
-        width = parameters.pop("hidden_width")
-        return MLPClassifier(hidden_layer_sizes=(width,), random_state=seed, solver="lbfgs", **parameters)
+        sizes = hidden_layer_sizes(parameters.pop("hidden_width"))
+        return MLPClassifier(hidden_layer_sizes=sizes, random_state=seed, solver="lbfgs", **parameters)
     if spec.family == "naive_bayes":
         return GaussianNB(**spec.parameters)
     if spec.family == "knn":

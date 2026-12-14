@@ -2,6 +2,7 @@ import tempfile
 import tomllib
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -11,6 +12,7 @@ from project_v.config import parse_profile
 from project_v.planning import read_manifest, write_manifest
 from project_v.registry import BLOCKWISE_FAMILIES
 from project_v.runner import execute
+from project_v.trainers.blockwise import fit_mlp
 from project_v.trainers.sklearn import load_model
 from project_v.views import raw_party_blocks
 
@@ -19,6 +21,26 @@ DATA = Path(__file__).resolve().parents[1] / "examples" / "development"
 
 
 class BlockwiseTraining(unittest.TestCase):
+    def test_mlp_gradient_through_shared_layers_and_party_blocks(self):
+        rng = np.random.default_rng(42)
+        blocks = (rng.normal(size=(12, 2)), rng.normal(size=(12, 1)))
+        ids = (np.array([0, 2]), np.array([1]))
+        params = {"hidden_width": [5, 4, 3, 2, 2], "alpha": 0.01, "max_iter": 200}
+
+        def check_gradient(objective, initial, *args):
+            point = rng.uniform(0.05, 0.3, size=initial.size)
+            _, gradient = objective(point)
+            step = 1e-6
+            for direction in np.eye(point.size):
+                plus, _ = objective(point + step * direction)
+                minus, _ = objective(point - step * direction)
+                self.assertAlmostEqual((plus - minus) / (2 * step), gradient @ direction, places=6)
+            return point
+
+        with patch("project_v.trainers.blockwise.optimize", side_effect=check_gradient):
+            for classes in (2, 3):
+                fit_mlp(blocks, np.arange(12) % classes, classes, params, 42, ids)
+
     def test_common_models_replay_aligned_block_inference(self):
         with (DATA / "comparison.toml").open("rb") as stream:
             raw = tomllib.load(stream)
@@ -34,7 +56,7 @@ class BlockwiseTraining(unittest.TestCase):
                 with self.subTest(family=family):
                     settings = {
                         "random_forest": {"n_estimators": 7, "max_depth": 4},
-                        "neural_network": {"hidden_width": 8, "max_iter": 500},
+                        "neural_network": {"max_iter": 500},
                     }.get(family, {})
                     raw["trainer"] = {"family": family, "arms": ["central", "vertical_plaintext"],
                                       "parameters": settings}
@@ -44,6 +66,11 @@ class BlockwiseTraining(unittest.TestCase):
                                 for key, run in runs.items()}
                     vertical = attempts["vertical_plaintext"]
                     model, _ = load_model(vertical / "model.joblib")
+                    if family == "neural_network":
+                        central, _ = load_model(attempts["central"] / "model.joblib")
+                        self.assertEqual([w.shape[1] for w in central[-1].coefs_], [32, 16, 8, 4, 2, 1])
+                        shared = [w.shape[1] for w, _ in model.model.hidden_layers]
+                        self.assertEqual([model.model.hidden_bias.size, *shared], [32, 16, 8, 4, 2])
                     ids = read_json(vertical / "split.json")["parts"]["test"]
                     expected = pd.read_csv(vertical / "predictions.csv", dtype={"sample_id": str})
                     self.assertEqual(list(expected.sample_id), ids)

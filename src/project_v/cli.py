@@ -31,7 +31,7 @@ def main(argv=None):
     train.add_argument("--n-estimators", type=int)
     train.add_argument("--max-depth", type=int)
     train.add_argument("--learning-rate", type=float)
-    train.add_argument("--hidden-width", type=int)
+    train.add_argument("--hidden-width", type=int, nargs="+", help="Neurons per hidden layer (default: 32 16 8 4 2)")
     train.add_argument("--alpha", type=float)
     train.add_argument("--var-smoothing", type=float)
     train.add_argument("--n-neighbors", type=int)
