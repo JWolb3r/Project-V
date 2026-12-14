@@ -1,6 +1,6 @@
 # Preprocessing – Entwicklerdokumentation
 
-Die folgenden dateibezogenen READMEs erklären den zentral-sequenziellen Stand der Erweiterung auf Joel/Preprocessing: Was macht die jeweilige Datei, warum wurde die Lösung gewählt und wie funktioniert sie? Die drei neu erstellten Python-Dateien sind zuerst aufgeführt; zusätzlich sind die fünf angepassten Python-Dateien dokumentiert.
+Die folgenden dateibezogenen READMEs erklären die zentrale und eigenständige vertikale Erweiterung auf Joel/Preprocessing: Was macht die jeweilige Datei, warum wurde die Lösung gewählt und wie funktioniert sie? Die erste Tabelle beschreibt die zentrale Erweiterung; darunter folgen die vertikale Reduktion und die begrenzte Benchmark-Suche. Für die Abgrenzung zur bestehenden Lars-/Team-Pipeline und den Schnellstart siehe [Projekt-README](../../README.md#joels-preprocessing-erweiterung--stand-14122026).
 
 | Datei | Dokumentation |
 |---|---|
@@ -13,7 +13,7 @@ Die folgenden dateibezogenen READMEs erklären den zentral-sequenziellen Stand d
 | catalog.py | [README](catalog.README.md) |
 | cli.py | [README](cli.README.md) |
 
-Die vier Verfahren sind optional. Ohne neue Optionen bleibt die vorhandene Basisvorverarbeitung bestehen. Vertikale Umsetzung, vollständige Regressionstests und reale Benchmarks sind separate nächste Schritte. Testbeschreibungen sind keine ausgeführten Testprotokolle.
+Die vier Verfahren sind optional. Ohne neue Optionen bleibt die vorhandene Basisvorverarbeitung bestehen. Die eigenständige vertikale Reduktion und der numerische Benchmark sind inzwischen implementiert; Hauptpipeline-Integration, vollständige Regressionstests und die breitere Versuchsreihe bleiben separate nächste Schritte. Testbeschreibungen sind keine ausgeführten Testprotokolle.
 
 ## Nächster Entwicklungsschritt (Entwurf)
 
@@ -40,4 +40,4 @@ Eigenständige API für vorbereitete Blöcke; zentrale Referenz unverändert. TO
 - [preprocessing_benchmark.py – begrenzte Random-/Greedy-Suche und Caching](preprocessing_benchmark.README.md)
 - [test_preprocessing_benchmark.py – Prototyp-Tests](test_preprocessing_benchmark.README.md)
 
-Eigenständiger numerischer Pilot mit zentralem Random Forest; noch keine Hauptpipeline-Integration.
+Eigenständiger numerischer Pilot mit zentralem Random Forest bzw. austauschbarem sklearn-Klassifikator (CLI auch logistische Regression). Seit 14.12.2026 gemeinsame begrenzte Suche über Partitionen und ANOVA-/PCA-Budgetpaare nach maximalem innerem CV-Macro-F1; sechs isolierte Benchmarktests laut Testprotokoll bestanden. Keine exhaustive Suche, kein geschütztes VFL und noch keine Hauptpipeline-Integration.
