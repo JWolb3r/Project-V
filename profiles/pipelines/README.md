@@ -23,15 +23,15 @@ Dokument gehören nicht zu den 210 Studienvorlagen.
 | Partitionierung | `RANDOM`, `CORRELATION_GROUPING`, `CORRELATION_DISPERSION`, `FEATURE_IMPORTANCE_BALANCING`, `FEATURE_IMPORTANCE_CONCENTRATION` | Zufällige Zuordnung, korrelierte Merkmale zusammen oder getrennt und zwei Informationsszenarien vergleichen. |
 | Zuordnungseinheit | `encoded_column`, `raw_feature_group` | Einzelne transformierte Spalten gegenüber zusammengehaltenen Rohmerkmalgruppen vergleichen. |
 
-Das vollständige Raster ergibt **7 × 3 × 5 × 2 = 210** Vorlagen. Jede hat fünf
-Seeds (42, 123, 456, 789, 1024), Labelhalter 0 und die Arme `central`,
+Das vollständige Raster ergibt **7 × 3 × 5 × 2 = 210** Vorlagen. Jede hat drei
+Seeds (42, 123, 456), Labelhalter 0 und die Arme `central`,
 `label_holder_local` und `party_local`. Die Modellparameter sind festgelegt:
 logistische Regression mit `C=1`, `max_iter=500`; Naive Bayes mit
 `var_smoothing=1e-9`; Random Forest mit 100 Bäumen und maximaler Tiefe 12;
 lineare SVM mit `C=1`, `max_iter=2000`; XGBoost mit 100 Bäumen, Tiefe 6 und
 Lernrate 0,1; neuronales Netz mit 32 versteckten Einheiten, `max_iter=200`,
 `alpha=0.0001`; kNN mit fünf Nachbarn und `p=2`.
-Damit entstehen **11.550 Konfiguration-Seed-Kombinationen** und wesentlich mehr
+Damit entstehen **6.930 Konfiguration-Seed-Kombinationen** und wesentlich mehr
 einzelne Modellfits. Ein vollständiger Lauf kann je nach Datensatz und Rechner
 sehr viel Zeit und Arbeitsspeicher benötigen.
 
