@@ -100,11 +100,14 @@ Die vollständigen TOMLs liegen danach unter
 `outputs/study990/profiles/<datensatz>/<pipeline>.toml`. Der Verzeichnisname
 bleibt aus Kompatibilitätsgründen erhalten. Existierende Profile
 mit abweichendem Inhalt werden nicht überschrieben; bei geänderten Vorlagen oder
-Datenverträgen ein neues `--output`-Verzeichnis wählen. Unter `outputs/` werden
-nur die exportierten Batch-Ergebnisse in `outputs/study990/batches/` versioniert.
-Materialisierte Profile, Trainingsartefakte, Modelle und Caches bleiben lokal;
-für die gemeinsame Übergabe Vorlagen und Datenverträge versionieren und die
-vollständigen Profile erneut erzeugen.
+Datenverträgen ein neues `--output`-Verzeichnis wählen. Die Experimentausgaben
+unter `outputs/` werden einschließlich materialisierter Profile,
+Trainingsartefakte, Modelle, Caches und Batch-Ergebnisse versioniert.
+Die Rohdatensätze unter `Data/` bleiben ignoriert. Artefakte vor dem Commit auf
+Größe und sensible Inhalte prüfen; insbesondere Modelle und Caches können bei
+größeren Studien erheblich wachsen.
+Git verändert unter `outputs/` keine Zeilenenden, damit die gespeicherten
+Artefakte und ihre Prüfsummen bytegenau erhalten bleiben.
 
 Eine Konfiguration ausführen; `run` erzeugt ihr vollständiges Profil bei Bedarf:
 
@@ -159,9 +162,10 @@ Neue Batch-Berichte liegen unter `outputs/study990/batches/<batch-id>/`:
 `status.csv` (eine Zeile pro bearbeiteter Konfiguration), `summary.csv`
 (Mittelwert und Stichprobenstandardabweichung von Macro-F1 und Accuracy
 je Datensatz, Pipeline, Arm, Party und Fusionsregel), `logs/` und `reports/`.
-Diese Batch-Dateien einschließlich der Logs werden von Git erfasst; temporäre
-`*.tmp`-Dateien bleiben ignoriert. Die Exporte können ohne lokale Modellartefakte
-gelesen werden, enthalten aber auch absolute Pfade und Hostnamen des Messrechners.
+Diese Batch-Dateien einschließlich der Logs werden von Git erfasst. Temporäre
+`*.tmp`-Dateien nur nach Abschluss des Laufs und bei Bedarf übernehmen.
+Die Exporte können ohne lokale Modellartefakte gelesen werden, enthalten aber
+auch absolute Pfade und Hostnamen des Messrechners.
 Fehlende Seeds einer Regel werden über `completed_seeds`, `expected_seeds`
 und `complete` gekennzeichnet. Die Auswahl der Fusionsregel bleibt Sache
 des bestehenden Verfahrens; verschiedene Regeln werden nicht gemittelt.
