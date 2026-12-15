@@ -119,6 +119,62 @@ benötigt die Datendatei. Ergebnisse und Manifest liegen getrennt unter
 `outputs/study990/runs/<datensatz>/<pipeline>/`. `--resume` verwendet
 verifizierte vorhandene Läufe wieder.
 
+## Paralleler Batch-Lauf
+
+`run --all` startet alle durch Dataset, Person und/oder den inklusiven
+Pipeline-Nummernbereich ausgewählten Konfigurationen. Beispiel:
+
+```powershell
+python profiles/pipelines/study.py list --from 1 --to 70
+python profiles/pipelines/study.py run --from 1 --to 70 --all --workers 4
+python profiles/pipelines/study.py run --person 1 --all --workers 4
+python profiles/pipelines/study.py run --dataset breast-cancer-wisconsin --from 1 --to 4 --all --workers 2
+```
+
+Der Nummernbereich 1–70 ist **nicht** identisch mit der dokumentierten
+Person-1-Zuteilung. Filter werden kombiniert. Ohne weitere Filter umfasst
+`run --all` alle 2.310 Konfigurationen. Im Batch-Modus gibt `--dry-run`
+nur geplante Befehle aus (keine Materialisierung, Datenprüfung oder Fits).
+`validate` prüft weiterhin die zusammengesetzten Profile.
+Für die sieben Modellfamilien wird auch die optionale XGBoost-Abhängigkeit
+benötigt: `python -m pip install -e ".[xgboost]"`.
+
+Jeder Worker überwacht einen separaten Python-Prozess, der eine komplette
+Konfiguration inklusive aller Seeds und Arme sequenziell trainiert. Danach
+erzeugt er mit dem bestehenden `benchmark-report` einen verifizierten Bericht
+einschließlich der Testauswertung der Fusionsregeln. Die Anzahl gleichzeitig
+aktiver Kindprozesse ist auf `--workers` begrenzt; BLAS-/OpenMP-Threadvariablen
+werden für die Kinder auf 1 gesetzt. Standard ist ein Worker. Keine
+verschachtelten Prozesspools, keine Änderung der Modelle, Seeds, Splits oder
+Suchräume. RAM- und Datenträgerbedarf können mit der Workerzahl steigen;
+zunächst 2–4 Worker anhand der tatsächlichen Last testen. Batch-Laufzeiten
+enthalten auch Berichterstellung und sind keine isolierten Fit-Zeiten.
+
+Ergebnisse verbleiben in den bisherigen, nach Datensatz und Pipeline
+getrennten Ausgabeverzeichnissen. `--resume` wird automatisch gesetzt; nur
+die vorhandene verifizierte Resume-Logik entscheidet über Wiederverwendung.
+Neue Batch-Berichte liegen unter `outputs/study990/batches/<batch-id>/`:
+`status.csv` (eine Zeile pro bearbeiteter Konfiguration), `summary.csv`
+(Mittelwert und Stichprobenstandardabweichung von Macro-F1 und Accuracy
+je Datensatz, Pipeline, Arm, Party und Fusionsregel), `logs/` und `reports/`.
+Fehlende Seeds einer Regel werden über `completed_seeds`, `expected_seeds`
+und `complete` gekennzeichnet. Die Auswahl der Fusionsregel bleibt Sache
+des bestehenden Verfahrens; verschiedene Regeln werden nicht gemittelt.
+Der Elternprozess aktualisiert die beiden CSVs nach jeder Konfiguration.
+Fehlgeschlagene Konfigurationen werden protokolliert, weitere laufen weiter;
+der Batch liefert bei mindestens einem Fehler Exitcode 1. Erneuter Aufruf
+mit gleichem Ausgabeordner nutzt vorhandene verifizierte Trainingsversuche.
+Nicht mehrere Batch-Instanzen mit überlappender Auswahl und demselben
+Ausgabeverzeichnis gleichzeitig ausführen.
+
+Der Batch teilt kein neu gefittetes Preprocessing zwischen Konfigurationen.
+Fit-only-Imputation, Skalierung und Encoding sowie bestehende Caches bleiben
+unverändert. Auch zentrale Referenzen in getrennten Pipeline-Ordnern können
+erneut trainiert werden. Ein konfigurationsübergreifender Cache wäre ein
+separater Schritt und muss an identischen Trainingssplit, Datenvertrag und
+Preprocessing-Einstellungen gebunden sein; niemals auf dem gesamten
+Datensatz fitten.
+
 ## Auswirkungen auswerten
 
 Pro Datensatz, Seed und Modellfamilie nur einen Faktor gleichzeitig ändern:
