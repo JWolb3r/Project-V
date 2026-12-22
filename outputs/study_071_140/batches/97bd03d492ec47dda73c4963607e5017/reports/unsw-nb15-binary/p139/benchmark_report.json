@@ -1,0 +1,4632 @@
+{
+  "equivalent_partitions": [],
+  "manifest_sha256": "7554816ce9aa61327e946b7a1dbe992796f821418bd340ff1130ed01734405fb",
+  "pair_summaries": [
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "0",
+            "1"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "ignored_columns": [
+              "attack_cat"
+            ],
+            "test_filename": "UNSW_NB15_testing-set.csv",
+            "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+          },
+          "features": [
+            "dur",
+            "proto",
+            "service",
+            "state",
+            "spkts",
+            "dpkts",
+            "sbytes",
+            "dbytes",
+            "rate",
+            "sttl",
+            "dttl",
+            "sload",
+            "dload",
+            "sloss",
+            "dloss",
+            "sinpkt",
+            "dinpkt",
+            "sjit",
+            "djit",
+            "swin",
+            "stcpb",
+            "dtcpb",
+            "dwin",
+            "tcprtt",
+            "synack",
+            "ackdat",
+            "smean",
+            "dmean",
+            "trans_depth",
+            "response_body_len",
+            "ct_srv_src",
+            "ct_state_ttl",
+            "ct_dst_ltm",
+            "ct_src_dport_ltm",
+            "ct_dst_sport_ltm",
+            "ct_dst_src_ltm",
+            "is_ftp_login",
+            "ct_ftp_cmd",
+            "ct_flw_http_mthd",
+            "ct_src_ltm",
+            "ct_srv_dst",
+            "is_sm_ips_ports"
+          ],
+          "filename": "UNSW_NB15_training-set.csv",
+          "id": "unsw-nb15-binary",
+          "id_column": "id",
+          "preprocessing": {
+            "categorical": [
+              "proto",
+              "service",
+              "state"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "scaling": "standard"
+          },
+          "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+          "target": "label",
+          "version": "sha256-734fe6642edf"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "CONCENTRATED",
+          "label_holder": 0,
+          "parties": 3,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+          "target_weights": [],
+          "unit": "encoded_column"
+        },
+        "reference_arm": "central",
+        "rule": "forward_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "official",
+          "test_fraction": 0
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.007832357140277154,
+          "sample_sd": 0.00668069494592694
+        },
+        "macro_f1": {
+          "mean": 0.007885224107522903,
+          "sample_sd": 0.006662624951117473
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "0",
+            "1"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "ignored_columns": [
+              "attack_cat"
+            ],
+            "test_filename": "UNSW_NB15_testing-set.csv",
+            "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+          },
+          "features": [
+            "dur",
+            "proto",
+            "service",
+            "state",
+            "spkts",
+            "dpkts",
+            "sbytes",
+            "dbytes",
+            "rate",
+            "sttl",
+            "dttl",
+            "sload",
+            "dload",
+            "sloss",
+            "dloss",
+            "sinpkt",
+            "dinpkt",
+            "sjit",
+            "djit",
+            "swin",
+            "stcpb",
+            "dtcpb",
+            "dwin",
+            "tcprtt",
+            "synack",
+            "ackdat",
+            "smean",
+            "dmean",
+            "trans_depth",
+            "response_body_len",
+            "ct_srv_src",
+            "ct_state_ttl",
+            "ct_dst_ltm",
+            "ct_src_dport_ltm",
+            "ct_dst_sport_ltm",
+            "ct_dst_src_ltm",
+            "is_ftp_login",
+            "ct_ftp_cmd",
+            "ct_flw_http_mthd",
+            "ct_src_ltm",
+            "ct_srv_dst",
+            "is_sm_ips_ports"
+          ],
+          "filename": "UNSW_NB15_training-set.csv",
+          "id": "unsw-nb15-binary",
+          "id_column": "id",
+          "preprocessing": {
+            "categorical": [
+              "proto",
+              "service",
+              "state"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "scaling": "standard"
+          },
+          "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+          "target": "label",
+          "version": "sha256-734fe6642edf"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "CONCENTRATED",
+          "label_holder": 0,
+          "parties": 3,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+          "target_weights": [],
+          "unit": "encoded_column"
+        },
+        "reference_arm": "central",
+        "rule": "equal_weights",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "official",
+          "test_fraction": 0
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.012632527475034405,
+          "sample_sd": 0.001091841092108679
+        },
+        "macro_f1": {
+          "mean": 0.012313103899128874,
+          "sample_sd": 0.0014019848345740236
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "0",
+            "1"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "ignored_columns": [
+              "attack_cat"
+            ],
+            "test_filename": "UNSW_NB15_testing-set.csv",
+            "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+          },
+          "features": [
+            "dur",
+            "proto",
+            "service",
+            "state",
+            "spkts",
+            "dpkts",
+            "sbytes",
+            "dbytes",
+            "rate",
+            "sttl",
+            "dttl",
+            "sload",
+            "dload",
+            "sloss",
+            "dloss",
+            "sinpkt",
+            "dinpkt",
+            "sjit",
+            "djit",
+            "swin",
+            "stcpb",
+            "dtcpb",
+            "dwin",
+            "tcprtt",
+            "synack",
+            "ackdat",
+            "smean",
+            "dmean",
+            "trans_depth",
+            "response_body_len",
+            "ct_srv_src",
+            "ct_state_ttl",
+            "ct_dst_ltm",
+            "ct_src_dport_ltm",
+            "ct_dst_sport_ltm",
+            "ct_dst_src_ltm",
+            "is_ftp_login",
+            "ct_ftp_cmd",
+            "ct_flw_http_mthd",
+            "ct_src_ltm",
+            "ct_srv_dst",
+            "is_sm_ips_ports"
+          ],
+          "filename": "UNSW_NB15_training-set.csv",
+          "id": "unsw-nb15-binary",
+          "id_column": "id",
+          "preprocessing": {
+            "categorical": [
+              "proto",
+              "service",
+              "state"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "scaling": "standard"
+          },
+          "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+          "target": "label",
+          "version": "sha256-734fe6642edf"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "CONCENTRATED",
+          "label_holder": 0,
+          "parties": 3,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+          "target_weights": [],
+          "unit": "encoded_column"
+        },
+        "reference_arm": "central",
+        "rule": "cost_aware",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "official",
+          "test_fraction": 0
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.008554759012438629,
+          "sample_sd": 0.007300869671222525
+        },
+        "macro_f1": {
+          "mean": 0.008473037921685004,
+          "sample_sd": 0.007169535863703308
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "0",
+            "1"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "ignored_columns": [
+              "attack_cat"
+            ],
+            "test_filename": "UNSW_NB15_testing-set.csv",
+            "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+          },
+          "features": [
+            "dur",
+            "proto",
+            "service",
+            "state",
+            "spkts",
+            "dpkts",
+            "sbytes",
+            "dbytes",
+            "rate",
+            "sttl",
+            "dttl",
+            "sload",
+            "dload",
+            "sloss",
+            "dloss",
+            "sinpkt",
+            "dinpkt",
+            "sjit",
+            "djit",
+            "swin",
+            "stcpb",
+            "dtcpb",
+            "dwin",
+            "tcprtt",
+            "synack",
+            "ackdat",
+            "smean",
+            "dmean",
+            "trans_depth",
+            "response_body_len",
+            "ct_srv_src",
+            "ct_state_ttl",
+            "ct_dst_ltm",
+            "ct_src_dport_ltm",
+            "ct_dst_sport_ltm",
+            "ct_dst_src_ltm",
+            "is_ftp_login",
+            "ct_ftp_cmd",
+            "ct_flw_http_mthd",
+            "ct_src_ltm",
+            "ct_srv_dst",
+            "is_sm_ips_ports"
+          ],
+          "filename": "UNSW_NB15_training-set.csv",
+          "id": "unsw-nb15-binary",
+          "id_column": "id",
+          "preprocessing": {
+            "categorical": [
+              "proto",
+              "service",
+              "state"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "scaling": "standard"
+          },
+          "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+          "target": "label",
+          "version": "sha256-734fe6642edf"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "CONCENTRATED",
+          "label_holder": 0,
+          "parties": 3,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+          "target_weights": [],
+          "unit": "encoded_column"
+        },
+        "reference_arm": "central",
+        "rule": "exhaustive_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "official",
+          "test_fraction": 0
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.007832357140277154,
+          "sample_sd": 0.00668069494592694
+        },
+        "macro_f1": {
+          "mean": 0.007885224107522903,
+          "sample_sd": 0.006662624951117473
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "0",
+            "1"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "ignored_columns": [
+              "attack_cat"
+            ],
+            "test_filename": "UNSW_NB15_testing-set.csv",
+            "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+          },
+          "features": [
+            "dur",
+            "proto",
+            "service",
+            "state",
+            "spkts",
+            "dpkts",
+            "sbytes",
+            "dbytes",
+            "rate",
+            "sttl",
+            "dttl",
+            "sload",
+            "dload",
+            "sloss",
+            "dloss",
+            "sinpkt",
+            "dinpkt",
+            "sjit",
+            "djit",
+            "swin",
+            "stcpb",
+            "dtcpb",
+            "dwin",
+            "tcprtt",
+            "synack",
+            "ackdat",
+            "smean",
+            "dmean",
+            "trans_depth",
+            "response_body_len",
+            "ct_srv_src",
+            "ct_state_ttl",
+            "ct_dst_ltm",
+            "ct_src_dport_ltm",
+            "ct_dst_sport_ltm",
+            "ct_dst_src_ltm",
+            "is_ftp_login",
+            "ct_ftp_cmd",
+            "ct_flw_http_mthd",
+            "ct_src_ltm",
+            "ct_srv_dst",
+            "is_sm_ips_ports"
+          ],
+          "filename": "UNSW_NB15_training-set.csv",
+          "id": "unsw-nb15-binary",
+          "id_column": "id",
+          "preprocessing": {
+            "categorical": [
+              "proto",
+              "service",
+              "state"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "scaling": "standard"
+          },
+          "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+          "target": "label",
+          "version": "sha256-734fe6642edf"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "CONCENTRATED",
+          "label_holder": 0,
+          "parties": 3,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+          "target_weights": [],
+          "unit": "encoded_column"
+        },
+        "reference_arm": "central",
+        "rule": "diversity_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "official",
+          "test_fraction": 0
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.007832357140277154,
+          "sample_sd": 0.00668069494592694
+        },
+        "macro_f1": {
+          "mean": 0.007885224107522903,
+          "sample_sd": 0.006662624951117473
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "0",
+            "1"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "ignored_columns": [
+              "attack_cat"
+            ],
+            "test_filename": "UNSW_NB15_testing-set.csv",
+            "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+          },
+          "features": [
+            "dur",
+            "proto",
+            "service",
+            "state",
+            "spkts",
+            "dpkts",
+            "sbytes",
+            "dbytes",
+            "rate",
+            "sttl",
+            "dttl",
+            "sload",
+            "dload",
+            "sloss",
+            "dloss",
+            "sinpkt",
+            "dinpkt",
+            "sjit",
+            "djit",
+            "swin",
+            "stcpb",
+            "dtcpb",
+            "dwin",
+            "tcprtt",
+            "synack",
+            "ackdat",
+            "smean",
+            "dmean",
+            "trans_depth",
+            "response_body_len",
+            "ct_srv_src",
+            "ct_state_ttl",
+            "ct_dst_ltm",
+            "ct_src_dport_ltm",
+            "ct_dst_sport_ltm",
+            "ct_dst_src_ltm",
+            "is_ftp_login",
+            "ct_ftp_cmd",
+            "ct_flw_http_mthd",
+            "ct_src_ltm",
+            "ct_srv_dst",
+            "is_sm_ips_ports"
+          ],
+          "filename": "UNSW_NB15_training-set.csv",
+          "id": "unsw-nb15-binary",
+          "id_column": "id",
+          "preprocessing": {
+            "categorical": [
+              "proto",
+              "service",
+              "state"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "scaling": "standard"
+          },
+          "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+          "target": "label",
+          "version": "sha256-734fe6642edf"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "CONCENTRATED",
+          "label_holder": 0,
+          "parties": 3,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+          "target_weights": [],
+          "unit": "encoded_column"
+        },
+        "reference_arm": "central",
+        "rule": "top_k",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "official",
+          "test_fraction": 0
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.007832357140277154,
+          "sample_sd": 0.00668069494592694
+        },
+        "macro_f1": {
+          "mean": 0.007885224107522903,
+          "sample_sd": 0.006662624951117473
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "0",
+            "1"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "ignored_columns": [
+              "attack_cat"
+            ],
+            "test_filename": "UNSW_NB15_testing-set.csv",
+            "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+          },
+          "features": [
+            "dur",
+            "proto",
+            "service",
+            "state",
+            "spkts",
+            "dpkts",
+            "sbytes",
+            "dbytes",
+            "rate",
+            "sttl",
+            "dttl",
+            "sload",
+            "dload",
+            "sloss",
+            "dloss",
+            "sinpkt",
+            "dinpkt",
+            "sjit",
+            "djit",
+            "swin",
+            "stcpb",
+            "dtcpb",
+            "dwin",
+            "tcprtt",
+            "synack",
+            "ackdat",
+            "smean",
+            "dmean",
+            "trans_depth",
+            "response_body_len",
+            "ct_srv_src",
+            "ct_state_ttl",
+            "ct_dst_ltm",
+            "ct_src_dport_ltm",
+            "ct_dst_sport_ltm",
+            "ct_dst_src_ltm",
+            "is_ftp_login",
+            "ct_ftp_cmd",
+            "ct_flw_http_mthd",
+            "ct_src_ltm",
+            "ct_srv_dst",
+            "is_sm_ips_ports"
+          ],
+          "filename": "UNSW_NB15_training-set.csv",
+          "id": "unsw-nb15-binary",
+          "id_column": "id",
+          "preprocessing": {
+            "categorical": [
+              "proto",
+              "service",
+              "state"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "scaling": "standard"
+          },
+          "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+          "target": "label",
+          "version": "sha256-734fe6642edf"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "CONCENTRATED",
+          "label_holder": 0,
+          "parties": 3,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+          "target_weights": [],
+          "unit": "encoded_column"
+        },
+        "reference_arm": "central",
+        "rule": "stacking",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "official",
+          "test_fraction": 0
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.013453784340228517,
+          "sample_sd": 0.009457402915297626
+        },
+        "macro_f1": {
+          "mean": 0.013571224333587742,
+          "sample_sd": 0.009541702869763217
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "0",
+            "1"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "ignored_columns": [
+              "attack_cat"
+            ],
+            "test_filename": "UNSW_NB15_testing-set.csv",
+            "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+          },
+          "features": [
+            "dur",
+            "proto",
+            "service",
+            "state",
+            "spkts",
+            "dpkts",
+            "sbytes",
+            "dbytes",
+            "rate",
+            "sttl",
+            "dttl",
+            "sload",
+            "dload",
+            "sloss",
+            "dloss",
+            "sinpkt",
+            "dinpkt",
+            "sjit",
+            "djit",
+            "swin",
+            "stcpb",
+            "dtcpb",
+            "dwin",
+            "tcprtt",
+            "synack",
+            "ackdat",
+            "smean",
+            "dmean",
+            "trans_depth",
+            "response_body_len",
+            "ct_srv_src",
+            "ct_state_ttl",
+            "ct_dst_ltm",
+            "ct_src_dport_ltm",
+            "ct_dst_sport_ltm",
+            "ct_dst_src_ltm",
+            "is_ftp_login",
+            "ct_ftp_cmd",
+            "ct_flw_http_mthd",
+            "ct_src_ltm",
+            "ct_srv_dst",
+            "is_sm_ips_ports"
+          ],
+          "filename": "UNSW_NB15_training-set.csv",
+          "id": "unsw-nb15-binary",
+          "id_column": "id",
+          "preprocessing": {
+            "categorical": [
+              "proto",
+              "service",
+              "state"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "scaling": "standard"
+          },
+          "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+          "target": "label",
+          "version": "sha256-734fe6642edf"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "CONCENTRATED",
+          "label_holder": 0,
+          "parties": 3,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+          "target_weights": [],
+          "unit": "encoded_column"
+        },
+        "reference_arm": "central",
+        "rule": "best_party",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "official",
+          "test_fraction": 0
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.008554759012438629,
+          "sample_sd": 0.007300869671222525
+        },
+        "macro_f1": {
+          "mean": 0.008473037921685004,
+          "sample_sd": 0.007169535863703308
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "0",
+            "1"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "ignored_columns": [
+              "attack_cat"
+            ],
+            "test_filename": "UNSW_NB15_testing-set.csv",
+            "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+          },
+          "features": [
+            "dur",
+            "proto",
+            "service",
+            "state",
+            "spkts",
+            "dpkts",
+            "sbytes",
+            "dbytes",
+            "rate",
+            "sttl",
+            "dttl",
+            "sload",
+            "dload",
+            "sloss",
+            "dloss",
+            "sinpkt",
+            "dinpkt",
+            "sjit",
+            "djit",
+            "swin",
+            "stcpb",
+            "dtcpb",
+            "dwin",
+            "tcprtt",
+            "synack",
+            "ackdat",
+            "smean",
+            "dmean",
+            "trans_depth",
+            "response_body_len",
+            "ct_srv_src",
+            "ct_state_ttl",
+            "ct_dst_ltm",
+            "ct_src_dport_ltm",
+            "ct_dst_sport_ltm",
+            "ct_dst_src_ltm",
+            "is_ftp_login",
+            "ct_ftp_cmd",
+            "ct_flw_http_mthd",
+            "ct_src_ltm",
+            "ct_srv_dst",
+            "is_sm_ips_ports"
+          ],
+          "filename": "UNSW_NB15_training-set.csv",
+          "id": "unsw-nb15-binary",
+          "id_column": "id",
+          "preprocessing": {
+            "categorical": [
+              "proto",
+              "service",
+              "state"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "scaling": "standard"
+          },
+          "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+          "target": "label",
+          "version": "sha256-734fe6642edf"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "CONCENTRATED",
+          "label_holder": 0,
+          "parties": 3,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+          "target_weights": [],
+          "unit": "encoded_column"
+        },
+        "reference_arm": "central",
+        "rule": "learned_weights",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "official",
+          "test_fraction": 0
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.00912507627993453,
+          "sample_sd": 0.00787608765872795
+        },
+        "macro_f1": {
+          "mean": 0.009296232355463693,
+          "sample_sd": 0.007989149636800951
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "0",
+            "1"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "ignored_columns": [
+              "attack_cat"
+            ],
+            "test_filename": "UNSW_NB15_testing-set.csv",
+            "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+          },
+          "features": [
+            "dur",
+            "proto",
+            "service",
+            "state",
+            "spkts",
+            "dpkts",
+            "sbytes",
+            "dbytes",
+            "rate",
+            "sttl",
+            "dttl",
+            "sload",
+            "dload",
+            "sloss",
+            "dloss",
+            "sinpkt",
+            "dinpkt",
+            "sjit",
+            "djit",
+            "swin",
+            "stcpb",
+            "dtcpb",
+            "dwin",
+            "tcprtt",
+            "synack",
+            "ackdat",
+            "smean",
+            "dmean",
+            "trans_depth",
+            "response_body_len",
+            "ct_srv_src",
+            "ct_state_ttl",
+            "ct_dst_ltm",
+            "ct_src_dport_ltm",
+            "ct_dst_sport_ltm",
+            "ct_dst_src_ltm",
+            "is_ftp_login",
+            "ct_ftp_cmd",
+            "ct_flw_http_mthd",
+            "ct_src_ltm",
+            "ct_srv_dst",
+            "is_sm_ips_ports"
+          ],
+          "filename": "UNSW_NB15_training-set.csv",
+          "id": "unsw-nb15-binary",
+          "id_column": "id",
+          "preprocessing": {
+            "categorical": [
+              "proto",
+              "service",
+              "state"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "scaling": "standard"
+          },
+          "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+          "target": "label",
+          "version": "sha256-734fe6642edf"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "CONCENTRATED",
+          "label_holder": 0,
+          "parties": 3,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+          "target_weights": [],
+          "unit": "encoded_column"
+        },
+        "reference_arm": "central",
+        "rule": "threshold",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "official",
+          "test_fraction": 0
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.01101662855046263,
+          "sample_sd": 0.005955424112787943
+        },
+        "macro_f1": {
+          "mean": 0.011100740757478281,
+          "sample_sd": 0.0061399439110674985
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "0",
+            "1"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "ignored_columns": [
+              "attack_cat"
+            ],
+            "test_filename": "UNSW_NB15_testing-set.csv",
+            "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+          },
+          "features": [
+            "dur",
+            "proto",
+            "service",
+            "state",
+            "spkts",
+            "dpkts",
+            "sbytes",
+            "dbytes",
+            "rate",
+            "sttl",
+            "dttl",
+            "sload",
+            "dload",
+            "sloss",
+            "dloss",
+            "sinpkt",
+            "dinpkt",
+            "sjit",
+            "djit",
+            "swin",
+            "stcpb",
+            "dtcpb",
+            "dwin",
+            "tcprtt",
+            "synack",
+            "ackdat",
+            "smean",
+            "dmean",
+            "trans_depth",
+            "response_body_len",
+            "ct_srv_src",
+            "ct_state_ttl",
+            "ct_dst_ltm",
+            "ct_src_dport_ltm",
+            "ct_dst_sport_ltm",
+            "ct_dst_src_ltm",
+            "is_ftp_login",
+            "ct_ftp_cmd",
+            "ct_flw_http_mthd",
+            "ct_src_ltm",
+            "ct_srv_dst",
+            "is_sm_ips_ports"
+          ],
+          "filename": "UNSW_NB15_training-set.csv",
+          "id": "unsw-nb15-binary",
+          "id_column": "id",
+          "preprocessing": {
+            "categorical": [
+              "proto",
+              "service",
+              "state"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "scaling": "standard"
+          },
+          "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+          "target": "label",
+          "version": "sha256-734fe6642edf"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "CONCENTRATED",
+          "label_holder": 0,
+          "parties": 3,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+          "target_weights": [],
+          "unit": "encoded_column"
+        },
+        "reference_arm": "central",
+        "rule": "dynamic_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "official",
+          "test_fraction": 0
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.01193864146624768,
+          "sample_sd": 0.004449316677791731
+        },
+        "macro_f1": {
+          "mean": 0.011758914735999437,
+          "sample_sd": 0.004598164210486398
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "0",
+            "1"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "ignored_columns": [
+              "attack_cat"
+            ],
+            "test_filename": "UNSW_NB15_testing-set.csv",
+            "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+          },
+          "features": [
+            "dur",
+            "proto",
+            "service",
+            "state",
+            "spkts",
+            "dpkts",
+            "sbytes",
+            "dbytes",
+            "rate",
+            "sttl",
+            "dttl",
+            "sload",
+            "dload",
+            "sloss",
+            "dloss",
+            "sinpkt",
+            "dinpkt",
+            "sjit",
+            "djit",
+            "swin",
+            "stcpb",
+            "dtcpb",
+            "dwin",
+            "tcprtt",
+            "synack",
+            "ackdat",
+            "smean",
+            "dmean",
+            "trans_depth",
+            "response_body_len",
+            "ct_srv_src",
+            "ct_state_ttl",
+            "ct_dst_ltm",
+            "ct_src_dport_ltm",
+            "ct_dst_sport_ltm",
+            "ct_dst_src_ltm",
+            "is_ftp_login",
+            "ct_ftp_cmd",
+            "ct_flw_http_mthd",
+            "ct_src_ltm",
+            "ct_srv_dst",
+            "is_sm_ips_ports"
+          ],
+          "filename": "UNSW_NB15_training-set.csv",
+          "id": "unsw-nb15-binary",
+          "id_column": "id",
+          "preprocessing": {
+            "categorical": [
+              "proto",
+              "service",
+              "state"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "scaling": "standard"
+          },
+          "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+          "target": "label",
+          "version": "sha256-734fe6642edf"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "CONCENTRATED",
+          "label_holder": 0,
+          "parties": 3,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+          "target_weights": [],
+          "unit": "encoded_column"
+        },
+        "reference_arm": "central",
+        "rule": "backward_elimination",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "official",
+          "test_fraction": 0
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.007832357140277154,
+          "sample_sd": 0.00668069494592694
+        },
+        "macro_f1": {
+          "mean": 0.007885224107522903,
+          "sample_sd": 0.006662624951117473
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "0",
+            "1"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "ignored_columns": [
+              "attack_cat"
+            ],
+            "test_filename": "UNSW_NB15_testing-set.csv",
+            "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+          },
+          "features": [
+            "dur",
+            "proto",
+            "service",
+            "state",
+            "spkts",
+            "dpkts",
+            "sbytes",
+            "dbytes",
+            "rate",
+            "sttl",
+            "dttl",
+            "sload",
+            "dload",
+            "sloss",
+            "dloss",
+            "sinpkt",
+            "dinpkt",
+            "sjit",
+            "djit",
+            "swin",
+            "stcpb",
+            "dtcpb",
+            "dwin",
+            "tcprtt",
+            "synack",
+            "ackdat",
+            "smean",
+            "dmean",
+            "trans_depth",
+            "response_body_len",
+            "ct_srv_src",
+            "ct_state_ttl",
+            "ct_dst_ltm",
+            "ct_src_dport_ltm",
+            "ct_dst_sport_ltm",
+            "ct_dst_src_ltm",
+            "is_ftp_login",
+            "ct_ftp_cmd",
+            "ct_flw_http_mthd",
+            "ct_src_ltm",
+            "ct_srv_dst",
+            "is_sm_ips_ports"
+          ],
+          "filename": "UNSW_NB15_training-set.csv",
+          "id": "unsw-nb15-binary",
+          "id_column": "id",
+          "preprocessing": {
+            "categorical": [
+              "proto",
+              "service",
+              "state"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "scaling": "standard"
+          },
+          "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+          "target": "label",
+          "version": "sha256-734fe6642edf"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "CONCENTRATED",
+          "label_holder": 0,
+          "parties": 3,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+          "target_weights": [],
+          "unit": "encoded_column"
+        },
+        "reference_arm": "central",
+        "rule": null,
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "official",
+          "test_fraction": 0
+        },
+        "trainer": {
+          "arm": "label_holder_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          },
+          "party": 0
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.008554759012438629,
+          "sample_sd": 0.007300869671222525
+        },
+        "macro_f1": {
+          "mean": 0.008473037921685004,
+          "sample_sd": 0.007169535863703308
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "accuracy": 0.011394939004568228,
+      "macro_f1": 0.01154306802739824,
+      "reference_arm": "central",
+      "reference_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+      "rule": "backward_elimination",
+      "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.01288346707273258,
+      "macro_f1": 0.012695273275501018,
+      "reference_arm": "central",
+      "reference_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+      "rule": "best_party",
+      "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.01288346707273258,
+      "macro_f1": 0.012695273275501018,
+      "reference_arm": "central",
+      "reference_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+      "rule": "cost_aware",
+      "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.011394939004568228,
+      "macro_f1": 0.01154306802739824,
+      "reference_arm": "central",
+      "reference_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+      "rule": "diversity_selection",
+      "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.013505112894303117,
+      "macro_f1": 0.01323814259899092,
+      "reference_arm": "central",
+      "reference_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+      "rule": "dynamic_selection",
+      "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.013892928636200286,
+      "macro_f1": 0.013870335770864495,
+      "reference_arm": "central",
+      "reference_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+      "rule": "equal_weights",
+      "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.011394939004568228,
+      "macro_f1": 0.01154306802739824,
+      "reference_arm": "central",
+      "reference_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+      "rule": "exhaustive_selection",
+      "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.011394939004568228,
+      "macro_f1": 0.01154306802739824,
+      "reference_arm": "central",
+      "reference_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+      "rule": "forward_selection",
+      "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.012489948158160402,
+      "macro_f1": 0.012542580473046239,
+      "reference_arm": "central",
+      "reference_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+      "rule": "learned_weights",
+      "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.018307184286618705,
+      "macro_f1": 0.018405732077864112,
+      "reference_arm": "central",
+      "reference_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+      "rule": "stacking",
+      "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.013892928636200286,
+      "macro_f1": 0.013870335770864495,
+      "reference_arm": "central",
+      "reference_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+      "rule": "threshold",
+      "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.011394939004568228,
+      "macro_f1": 0.01154306802739824,
+      "reference_arm": "central",
+      "reference_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+      "rule": "top_k",
+      "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.01288346707273258,
+      "macro_f1": 0.012695273275501018,
+      "reference_arm": "central",
+      "reference_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+      "rule": null,
+      "run_id": "3273e6d444e2bbf9674c24d9f2b3be6a193b19d954fa55a062591bdcde5db82b",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.012655340165734219,
+      "macro_f1": 0.012528912296309702,
+      "reference_arm": "central",
+      "reference_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+      "rule": null,
+      "run_id": "353800d85813058bc657dca550de92dc08dda4196a22e93b8d82db24ee4b1901",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.00012546979884908716,
+      "macro_f1": 0.00019492819324429256,
+      "reference_arm": "central",
+      "reference_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+      "rule": null,
+      "run_id": "35f5e390fc5ddefc0b39fe4ee6c88fc948fe0a59fff366cb097a4a64a386d867",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.00012546979884908716,
+      "macro_f1": 0.00019492819324429256,
+      "reference_arm": "central",
+      "reference_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+      "rule": "backward_elimination",
+      "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.00012546979884908716,
+      "macro_f1": 0.00019492819324429256,
+      "reference_arm": "central",
+      "reference_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+      "rule": "best_party",
+      "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.00012546979884908716,
+      "macro_f1": 0.00019492819324429256,
+      "reference_arm": "central",
+      "reference_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+      "rule": "cost_aware",
+      "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.00012546979884908716,
+      "macro_f1": 0.00019492819324429256,
+      "reference_arm": "central",
+      "reference_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+      "rule": "diversity_selection",
+      "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.0069179484547253756,
+      "macro_f1": 0.006603190773762813,
+      "reference_arm": "central",
+      "reference_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+      "rule": "dynamic_selection",
+      "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.012027991171488783,
+      "macro_f1": 0.01115129982459595,
+      "reference_arm": "central",
+      "reference_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+      "rule": "equal_weights",
+      "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.00012546979884908716,
+      "macro_f1": 0.00019492819324429256,
+      "reference_arm": "central",
+      "reference_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+      "rule": "exhaustive_selection",
+      "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.00012546979884908716,
+      "macro_f1": 0.00019492819324429256,
+      "reference_arm": "central",
+      "reference_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+      "rule": "forward_selection",
+      "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.00012546979884908716,
+      "macro_f1": 0.00019492819324429256,
+      "reference_arm": "central",
+      "reference_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+      "rule": "learned_weights",
+      "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.002555021358381704,
+      "macro_f1": 0.0025798964701810867,
+      "reference_arm": "central",
+      "reference_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+      "rule": "stacking",
+      "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.004169019225395143,
+      "macro_f1": 0.0040638711681393325,
+      "reference_arm": "central",
+      "reference_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+      "rule": "threshold",
+      "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.00012546979884908716,
+      "macro_f1": 0.00019492819324429256,
+      "reference_arm": "central",
+      "reference_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+      "rule": "top_k",
+      "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.011976662617414147,
+      "macro_f1": 0.011917676101926178,
+      "reference_arm": "central",
+      "reference_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+      "rule": "backward_elimination",
+      "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.012655340165734219,
+      "macro_f1": 0.012528912296309702,
+      "reference_arm": "central",
+      "reference_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+      "rule": "best_party",
+      "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.012655340165734219,
+      "macro_f1": 0.012528912296309702,
+      "reference_arm": "central",
+      "reference_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+      "rule": "cost_aware",
+      "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.011976662617414147,
+      "macro_f1": 0.011917676101926178,
+      "reference_arm": "central",
+      "reference_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+      "rule": "diversity_selection",
+      "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.015392863049714545,
+      "macro_f1": 0.015435410835244578,
+      "reference_arm": "central",
+      "reference_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+      "rule": "dynamic_selection",
+      "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.011976662617414147,
+      "macro_f1": 0.011917676101926178,
+      "reference_arm": "central",
+      "reference_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+      "rule": "equal_weights",
+      "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.011976662617414147,
+      "macro_f1": 0.011917676101926178,
+      "reference_arm": "central",
+      "reference_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+      "rule": "exhaustive_selection",
+      "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.011976662617414147,
+      "macro_f1": 0.011917676101926178,
+      "reference_arm": "central",
+      "reference_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+      "rule": "forward_selection",
+      "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.0147598108827941,
+      "macro_f1": 0.015151188400100546,
+      "reference_arm": "central",
+      "reference_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+      "rule": "learned_weights",
+      "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.019499147375685144,
+      "macro_f1": 0.01972804445271803,
+      "reference_arm": "central",
+      "reference_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+      "rule": "stacking",
+      "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.01498793778979246,
+      "macro_f1": 0.015368015333431018,
+      "reference_arm": "central",
+      "reference_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+      "rule": "threshold",
+      "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.011976662617414147,
+      "macro_f1": 0.011917676101926178,
+      "reference_arm": "central",
+      "reference_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+      "rule": "top_k",
+      "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+      "status": "paired"
+    }
+  ],
+  "runs": {
+    "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b": {
+      "arm": "party_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "unsw-nb15-binary",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "fusion_rules": [
+        "backward_elimination",
+        "best_party",
+        "cost_aware",
+        "diversity_selection",
+        "dynamic_selection",
+        "equal_weights",
+        "exhaustive_selection",
+        "forward_selection",
+        "learned_weights",
+        "stacking",
+        "threshold",
+        "top_k"
+      ],
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "CONCENTRATED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+        "target_weights": [],
+        "unit": "encoded_column"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.5297263494498915,
+        "cross_party_interaction_ratio": 0.6867842791873233,
+        "cross_party_mutual_information_ratio": 0.5093518354408831,
+        "feature_balance": 0.9999748295053448,
+        "information_balance": 0.7298504634081954,
+        "information_target_deviation": 8.047530752897103e-06,
+        "inter_party_correlation": 0.013248705874146996,
+        "intra_party_correlation": 0.023898907166322852,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 1.1802019579999978,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": false
+      },
+      "phases": [
+        {
+          "attempt_id": "62fb6ce0780246b3abd8f0e0a85b45f4",
+          "cpu_seconds": 1.2087240000000001,
+          "phase": "preparation",
+          "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+          "started_utc": "2026-12-18T09:08:16.944920+00:00",
+          "status": "ok",
+          "wall_seconds": 1.2101752090002265
+        },
+        {
+          "attempt_id": "62fb6ce0780246b3abd8f0e0a85b45f4",
+          "cpu_seconds": 1.523859999999999,
+          "phase": "partition",
+          "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+          "started_utc": "2026-12-18T09:08:18.155530+00:00",
+          "status": "ok",
+          "wall_seconds": 1.5281419580001057
+        },
+        {
+          "attempt_id": "62fb6ce0780246b3abd8f0e0a85b45f4",
+          "cpu_seconds": 2.2288759999999996,
+          "phase": "fit",
+          "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+          "started_utc": "2026-12-18T09:08:19.683775+00:00",
+          "status": "ok",
+          "wall_seconds": 2.2363329580002755
+        },
+        {
+          "attempt_id": "62fb6ce0780246b3abd8f0e0a85b45f4",
+          "cpu_seconds": 0.2677790000000009,
+          "phase": "selection_scores",
+          "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+          "started_utc": "2026-12-18T09:08:21.920196+00:00",
+          "status": "ok",
+          "wall_seconds": 0.268899374999819
+        },
+        {
+          "attempt_id": "62fb6ce0780246b3abd8f0e0a85b45f4",
+          "cpu_seconds": 1.8625159999999994,
+          "phase": "fusion",
+          "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+          "started_utc": "2026-12-18T09:08:22.189264+00:00",
+          "status": "ok",
+          "wall_seconds": 1.9204902910000783
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/unsw-nb15-binary/p139/runs/07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b/62fb6ce0780246b3abd8f0e0a85b45f4",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.9098898717356465,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54647,
+                1353
+              ],
+              [
+                14447,
+                104894
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9018278974462282,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8736949813740067,
+                "recall": 0.9758392857142857,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9299608135184496,
+                "recall": 0.8789435315608215,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.8101086249998843,
+          "rule": "backward_elimination",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9113783998038109,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54107,
+                1893
+              ],
+              [
+                13646,
+                105695
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9029801026943309,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8744353672234209,
+                "recall": 0.9661964285714286,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9315248381652411,
+                "recall": 0.8856553908547775,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.4071477910001704,
+          "rule": "best_party",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9113783998038109,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54107,
+                1893
+              ],
+              [
+                13646,
+                105695
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9029801026943309,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8744353672234209,
+                "recall": 0.9661964285714286,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9315248381652411,
+                "recall": 0.8856553908547775,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.4567942920002679,
+          "rule": "cost_aware",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9098898717356465,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54647,
+                1353
+              ],
+              [
+                14447,
+                104894
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9018278974462282,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8736949813740067,
+                "recall": 0.9758392857142857,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9299608135184496,
+                "recall": 0.8789435315608215,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.7745190419996106,
+          "rule": "diversity_selection",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9120000456253814,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                53968,
+                2032
+              ],
+              [
+                13398,
+                105943
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9035229720178208,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8749250198596048,
+                "recall": 0.9637142857142857,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9321209241760369,
+                "recall": 0.8877334696374255,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.1687649579998833,
+          "rule": "dynamic_selection",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9123878613672786,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54295,
+                1705
+              ],
+              [
+                13657,
+                105684
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9041551651896944,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8760649283593649,
+                "recall": 0.9695535714285715,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9322454020200238,
+                "recall": 0.8855632180055472,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.1574412499999198,
+          "rule": "equal_weights",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9098898717356465,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54647,
+                1353
+              ],
+              [
+                14447,
+                104894
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9018278974462282,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8736949813740067,
+                "recall": 0.9758392857142857,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9299608135184496,
+                "recall": 0.8789435315608215,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.7982607500002814,
+          "rule": "exhaustive_selection",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9098898717356465,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54647,
+                1353
+              ],
+              [
+                14447,
+                104894
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9018278974462282,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8736949813740067,
+                "recall": 0.9758392857142857,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9299608135184496,
+                "recall": 0.8789435315608215,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.7701007089999621,
+          "rule": "forward_selection",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9109848808892387,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54465,
+                1535
+              ],
+              [
+                14073,
+                105268
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9028274098918762,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8746727906341839,
+                "recall": 0.9725892857142857,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9309820291495684,
+                "recall": 0.8820774084346537,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.318128875000184,
+          "rule": "learned_weights",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.916802117017697,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54246,
+                1754
+              ],
+              [
+                12834,
+                106507
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.908690561496694,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8814754631134222,
+                "recall": 0.9686785714285714,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9359056598799659,
+                "recall": 0.8924594229979638,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.2063020000000506,
+          "rule": "stacking",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9123878613672786,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54295,
+                1705
+              ],
+              [
+                13657,
+                105684
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9041551651896944,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8760649283593649,
+                "recall": 0.9695535714285715,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9322454020200238,
+                "recall": 0.8855632180055472,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.2851120840000476,
+          "rule": "threshold",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9098898717356465,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54647,
+                1353
+              ],
+              [
+                14447,
+                104894
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9018278974462282,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8736949813740067,
+                "recall": 0.9758392857142857,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9299608135184496,
+                "recall": 0.8789435315608215,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.9603635829998893,
+          "rule": "top_k",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        }
+      ],
+      "run_id": "07a725f532249a8d6655d86cacfb7403077cc9658debe9b580285ea56589df6b",
+      "seed": 123,
+      "selected_fusion_rule": "stacking",
+      "skipped_fusion_rules": {},
+      "split_sha256": "d9a14342fb20f62478ad70e0574cd13791958f6fa7b98c1f2ac29ccb6c2d5ab2",
+      "status": "complete",
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0": {
+      "arm": "central",
+      "communication": "not_applicable_central",
+      "communication_bytes": null,
+      "dataset": "unsw-nb15-binary",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "phases": [
+        {
+          "attempt_id": "30c4cc954cf64f558b4834d76607981c",
+          "cpu_seconds": 1.594654999999996,
+          "phase": "preparation",
+          "run_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+          "started_utc": "2026-12-18T09:08:28.593754+00:00",
+          "status": "ok",
+          "wall_seconds": 1.6229020410000885
+        },
+        {
+          "attempt_id": "30c4cc954cf64f558b4834d76607981c",
+          "cpu_seconds": 2.4046299999999974,
+          "phase": "fit",
+          "run_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+          "started_utc": "2026-12-18T09:08:30.216991+00:00",
+          "status": "ok",
+          "wall_seconds": 2.4097705839999435
+        },
+        {
+          "attempt_id": "30c4cc954cf64f558b4834d76607981c",
+          "cpu_seconds": 0.535693000000002,
+          "phase": "inference",
+          "run_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+          "started_utc": "2026-12-18T09:08:32.627100+00:00",
+          "status": "ok",
+          "wall_seconds": 0.5363944169998831
+        },
+        {
+          "attempt_id": "30c4cc954cf64f558b4834d76607981c",
+          "cpu_seconds": 1.3422089999999969,
+          "phase": "evaluation",
+          "run_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+          "started_utc": "2026-12-18T09:08:33.163723+00:00",
+          "status": "ok",
+          "wall_seconds": 1.3433620839996365
+        },
+        {
+          "attempt_id": "30c4cc954cf64f558b4834d76607981c",
+          "cpu_seconds": 0.2975890000000021,
+          "phase": "persistence",
+          "run_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+          "started_utc": "2026-12-18T09:08:34.507311+00:00",
+          "status": "ok",
+          "wall_seconds": 0.2980185830001574
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/unsw-nb15-binary/p139/runs/20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0/30c4cc954cf64f558b4834d76607981c",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.8989625928904249,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54866,
+                1134
+              ],
+              [
+                16582,
+                102759
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8908168085004373,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.860994287866424,
+                "recall": 0.97975,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9206393291344508,
+                "recall": 0.8610536194602023,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        }
+      ],
+      "run_id": "20faf137b44e2ce3898ea6c099d1a0ea39f47a957e478024dedfb0858f3e09a0",
+      "seed": 456,
+      "split_sha256": "81798ec03d0347ea5f7d6c880d193b041fbf592932535f5342457cebe2f68cb1",
+      "status": "complete",
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "3273e6d444e2bbf9674c24d9f2b3be6a193b19d954fa55a062591bdcde5db82b": {
+      "arm": "label_holder_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "unsw-nb15-binary",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "CONCENTRATED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+        "target_weights": [],
+        "unit": "encoded_column"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.5297263494498915,
+        "cross_party_interaction_ratio": 0.6867842791873233,
+        "cross_party_mutual_information_ratio": 0.5093518354408831,
+        "feature_balance": 0.9999748295053448,
+        "information_balance": 0.7298504634081954,
+        "information_target_deviation": 8.047530752897103e-06,
+        "inter_party_correlation": 0.013248705874146996,
+        "intra_party_correlation": 0.023898907166322852,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 0.06603387499990276,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": true
+      },
+      "phases": [
+        {
+          "attempt_id": "8b599fc167404cf1b99fb7fe0c627e3c",
+          "cpu_seconds": 1.4845240000000004,
+          "phase": "preparation",
+          "run_id": "3273e6d444e2bbf9674c24d9f2b3be6a193b19d954fa55a062591bdcde5db82b",
+          "started_utc": "2026-12-18T09:08:24.176692+00:00",
+          "status": "ok",
+          "wall_seconds": 1.5311880419999397
+        },
+        {
+          "attempt_id": "8b599fc167404cf1b99fb7fe0c627e3c",
+          "cpu_seconds": 0.45474699999999757,
+          "phase": "partition",
+          "run_id": "3273e6d444e2bbf9674c24d9f2b3be6a193b19d954fa55a062591bdcde5db82b",
+          "started_utc": "2026-12-18T09:08:25.708441+00:00",
+          "status": "ok",
+          "wall_seconds": 0.4587042090001887
+        },
+        {
+          "attempt_id": "8b599fc167404cf1b99fb7fe0c627e3c",
+          "cpu_seconds": 0.012551000000001977,
+          "phase": "fit",
+          "run_id": "3273e6d444e2bbf9674c24d9f2b3be6a193b19d954fa55a062591bdcde5db82b",
+          "started_utc": "2026-12-18T09:08:26.167248+00:00",
+          "status": "ok",
+          "wall_seconds": 0.012680416999955924
+        },
+        {
+          "attempt_id": "8b599fc167404cf1b99fb7fe0c627e3c",
+          "cpu_seconds": 0.5629249999999999,
+          "phase": "inference",
+          "run_id": "3273e6d444e2bbf9674c24d9f2b3be6a193b19d954fa55a062591bdcde5db82b",
+          "started_utc": "2026-12-18T09:08:26.180037+00:00",
+          "status": "ok",
+          "wall_seconds": 0.5906927500000165
+        },
+        {
+          "attempt_id": "8b599fc167404cf1b99fb7fe0c627e3c",
+          "cpu_seconds": 1.4325309999999973,
+          "phase": "evaluation",
+          "run_id": "3273e6d444e2bbf9674c24d9f2b3be6a193b19d954fa55a062591bdcde5db82b",
+          "started_utc": "2026-12-18T09:08:26.771044+00:00",
+          "status": "ok",
+          "wall_seconds": 1.4418286250001984
+        },
+        {
+          "attempt_id": "8b599fc167404cf1b99fb7fe0c627e3c",
+          "cpu_seconds": 0.3087670000000031,
+          "phase": "persistence",
+          "run_id": "3273e6d444e2bbf9674c24d9f2b3be6a193b19d954fa55a062591bdcde5db82b",
+          "started_utc": "2026-12-18T09:08:28.213187+00:00",
+          "status": "ok",
+          "wall_seconds": 0.3117817079996712
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/unsw-nb15-binary/p139/runs/3273e6d444e2bbf9674c24d9f2b3be6a193b19d954fa55a062591bdcde5db82b/8b599fc167404cf1b99fb7fe0c627e3c",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.9113783998038109,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54107,
+                1893
+              ],
+              [
+                13646,
+                105695
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9029801026943309,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8744353672234209,
+                "recall": 0.9661964285714286,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9315248381652411,
+                "recall": 0.8856553908547775,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        }
+      ],
+      "run_id": "3273e6d444e2bbf9674c24d9f2b3be6a193b19d954fa55a062591bdcde5db82b",
+      "seed": 123,
+      "split_sha256": "d9a14342fb20f62478ad70e0574cd13791958f6fa7b98c1f2ac29ccb6c2d5ab2",
+      "status": "complete",
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      },
+      "verified_copies": 1
+    },
+    "353800d85813058bc657dca550de92dc08dda4196a22e93b8d82db24ee4b1901": {
+      "arm": "label_holder_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "unsw-nb15-binary",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "CONCENTRATED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+        "target_weights": [],
+        "unit": "encoded_column"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.5582884041851518,
+        "cross_party_interaction_ratio": 0.511984905161645,
+        "cross_party_mutual_information_ratio": 0.45400312059182596,
+        "feature_balance": 0.9999748295053448,
+        "information_balance": 0.7298510103121666,
+        "information_target_deviation": 6.869669048434335e-06,
+        "inter_party_correlation": 0.013568863309591245,
+        "intra_party_correlation": 0.02181369186568976,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 0.06474033299991788,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": true
+      },
+      "phases": [
+        {
+          "attempt_id": "71fedc11f88f4d71be9988263917d3e1",
+          "cpu_seconds": 1.2098390000000006,
+          "phase": "preparation",
+          "run_id": "353800d85813058bc657dca550de92dc08dda4196a22e93b8d82db24ee4b1901",
+          "started_utc": "2026-12-18T09:08:06.557437+00:00",
+          "status": "ok",
+          "wall_seconds": 1.2143280000000232
+        },
+        {
+          "attempt_id": "71fedc11f88f4d71be9988263917d3e1",
+          "cpu_seconds": 0.3887450000000001,
+          "phase": "partition",
+          "run_id": "353800d85813058bc657dca550de92dc08dda4196a22e93b8d82db24ee4b1901",
+          "started_utc": "2026-12-18T09:08:07.772246+00:00",
+          "status": "ok",
+          "wall_seconds": 0.39244337499985704
+        },
+        {
+          "attempt_id": "71fedc11f88f4d71be9988263917d3e1",
+          "cpu_seconds": 0.012357000000001506,
+          "phase": "fit",
+          "run_id": "353800d85813058bc657dca550de92dc08dda4196a22e93b8d82db24ee4b1901",
+          "started_utc": "2026-12-18T09:08:08.164784+00:00",
+          "status": "ok",
+          "wall_seconds": 0.012460375000046042
+        },
+        {
+          "attempt_id": "71fedc11f88f4d71be9988263917d3e1",
+          "cpu_seconds": 0.5116129999999988,
+          "phase": "inference",
+          "run_id": "353800d85813058bc657dca550de92dc08dda4196a22e93b8d82db24ee4b1901",
+          "started_utc": "2026-12-18T09:08:08.177338+00:00",
+          "status": "ok",
+          "wall_seconds": 0.5135201250000136
+        },
+        {
+          "attempt_id": "71fedc11f88f4d71be9988263917d3e1",
+          "cpu_seconds": 1.3712930000000014,
+          "phase": "evaluation",
+          "run_id": "353800d85813058bc657dca550de92dc08dda4196a22e93b8d82db24ee4b1901",
+          "started_utc": "2026-12-18T09:08:08.691100+00:00",
+          "status": "ok",
+          "wall_seconds": 1.3752169160002268
+        },
+        {
+          "attempt_id": "71fedc11f88f4d71be9988263917d3e1",
+          "cpu_seconds": 0.28823500000000024,
+          "phase": "persistence",
+          "run_id": "353800d85813058bc657dca550de92dc08dda4196a22e93b8d82db24ee4b1901",
+          "started_utc": "2026-12-18T09:08:10.066579+00:00",
+          "status": "ok",
+          "wall_seconds": 0.28894674999992276
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/unsw-nb15-binary/p139/runs/353800d85813058bc657dca550de92dc08dda4196a22e93b8d82db24ee4b1901/71fedc11f88f4d71be9988263917d3e1",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.9108194888816649,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54205,
+                1795
+              ],
+              [
+                13842,
+                105499
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9024732685363388,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8739429409820472,
+                "recall": 0.9679464285714285,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9310035960906303,
+                "recall": 0.8840130382684911,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        }
+      ],
+      "run_id": "353800d85813058bc657dca550de92dc08dda4196a22e93b8d82db24ee4b1901",
+      "seed": 42,
+      "split_sha256": "e54005d830351b77e4f681cf9566067c6e5812fbc99403ab1f6db8eb73604deb",
+      "status": "complete",
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      },
+      "verified_copies": 1
+    },
+    "35f5e390fc5ddefc0b39fe4ee6c88fc948fe0a59fff366cb097a4a64a386d867": {
+      "arm": "label_holder_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "unsw-nb15-binary",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "CONCENTRATED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+        "target_weights": [],
+        "unit": "encoded_column"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.5283669007669508,
+        "cross_party_interaction_ratio": 0.527284315270347,
+        "cross_party_mutual_information_ratio": 0.5137466257482591,
+        "feature_balance": 0.9999999999999998,
+        "information_balance": 0.7298337782327773,
+        "information_target_deviation": 1.5195157453504193e-05,
+        "inter_party_correlation": 0.013006795395755319,
+        "intra_party_correlation": 0.02359488347263417,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 0.058571959000346396,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": true
+      },
+      "phases": [
+        {
+          "attempt_id": "f33d636f74e4416ea8562df57d0e3ec1",
+          "cpu_seconds": 1.1608319999999992,
+          "phase": "preparation",
+          "run_id": "35f5e390fc5ddefc0b39fe4ee6c88fc948fe0a59fff366cb097a4a64a386d867",
+          "started_utc": "2026-12-18T09:08:41.847904+00:00",
+          "status": "ok",
+          "wall_seconds": 1.1613042080002742
+        },
+        {
+          "attempt_id": "f33d636f74e4416ea8562df57d0e3ec1",
+          "cpu_seconds": 0.3914610000000067,
+          "phase": "partition",
+          "run_id": "35f5e390fc5ddefc0b39fe4ee6c88fc948fe0a59fff366cb097a4a64a386d867",
+          "started_utc": "2026-12-18T09:08:43.009614+00:00",
+          "status": "ok",
+          "wall_seconds": 0.3916149160004352
+        },
+        {
+          "attempt_id": "f33d636f74e4416ea8562df57d0e3ec1",
+          "cpu_seconds": 0.009878000000000497,
+          "phase": "fit",
+          "run_id": "35f5e390fc5ddefc0b39fe4ee6c88fc948fe0a59fff366cb097a4a64a386d867",
+          "started_utc": "2026-12-18T09:08:43.401340+00:00",
+          "status": "ok",
+          "wall_seconds": 0.009915000000091823
+        },
+        {
+          "attempt_id": "f33d636f74e4416ea8562df57d0e3ec1",
+          "cpu_seconds": 0.501421999999998,
+          "phase": "inference",
+          "run_id": "35f5e390fc5ddefc0b39fe4ee6c88fc948fe0a59fff366cb097a4a64a386d867",
+          "started_utc": "2026-12-18T09:08:43.411341+00:00",
+          "status": "ok",
+          "wall_seconds": 0.5015598330001012
+        },
+        {
+          "attempt_id": "f33d636f74e4416ea8562df57d0e3ec1",
+          "cpu_seconds": 1.4032759999999982,
+          "phase": "evaluation",
+          "run_id": "35f5e390fc5ddefc0b39fe4ee6c88fc948fe0a59fff366cb097a4a64a386d867",
+          "started_utc": "2026-12-18T09:08:43.913093+00:00",
+          "status": "ok",
+          "wall_seconds": 1.4048615829997289
+        },
+        {
+          "attempt_id": "f33d636f74e4416ea8562df57d0e3ec1",
+          "cpu_seconds": 0.3024479999999983,
+          "phase": "persistence",
+          "run_id": "35f5e390fc5ddefc0b39fe4ee6c88fc948fe0a59fff366cb097a4a64a386d867",
+          "started_utc": "2026-12-18T09:08:45.318181+00:00",
+          "status": "ok",
+          "wall_seconds": 0.30263279199971294
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/unsw-nb15-binary/p139/runs/35f5e390fc5ddefc0b39fe4ee6c88fc948fe0a59fff366cb097a4a64a386d867/f33d636f74e4416ea8562df57d0e3ec1",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.899088062689274,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54958,
+                1042
+              ],
+              [
+                16652,
+                102689
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8910117366936816,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8613431549251626,
+                "recall": 0.9813928571428572,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9206803184622006,
+                "recall": 0.8604670649651001,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        }
+      ],
+      "run_id": "35f5e390fc5ddefc0b39fe4ee6c88fc948fe0a59fff366cb097a4a64a386d867",
+      "seed": 456,
+      "split_sha256": "81798ec03d0347ea5f7d6c880d193b041fbf592932535f5342457cebe2f68cb1",
+      "status": "complete",
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      },
+      "verified_copies": 1
+    },
+    "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f": {
+      "arm": "party_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "unsw-nb15-binary",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "fusion_rules": [
+        "backward_elimination",
+        "best_party",
+        "cost_aware",
+        "diversity_selection",
+        "dynamic_selection",
+        "equal_weights",
+        "exhaustive_selection",
+        "forward_selection",
+        "learned_weights",
+        "stacking",
+        "threshold",
+        "top_k"
+      ],
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "CONCENTRATED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+        "target_weights": [],
+        "unit": "encoded_column"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.5283669007669508,
+        "cross_party_interaction_ratio": 0.527284315270347,
+        "cross_party_mutual_information_ratio": 0.5137466257482591,
+        "feature_balance": 0.9999999999999998,
+        "information_balance": 0.7298337782327773,
+        "information_target_deviation": 1.5195157453504193e-05,
+        "inter_party_correlation": 0.013006795395755319,
+        "intra_party_correlation": 0.02359488347263417,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 1.1595256249997874,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": false
+      },
+      "phases": [
+        {
+          "attempt_id": "f443a838949f42b293ac28d1ccae11de",
+          "cpu_seconds": 1.1766450000000006,
+          "phase": "preparation",
+          "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+          "started_utc": "2026-12-18T09:08:34.865272+00:00",
+          "status": "ok",
+          "wall_seconds": 1.1779507910000575
+        },
+        {
+          "attempt_id": "f443a838949f42b293ac28d1ccae11de",
+          "cpu_seconds": 1.4779490000000024,
+          "phase": "partition",
+          "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+          "started_utc": "2026-12-18T09:08:36.043715+00:00",
+          "status": "ok",
+          "wall_seconds": 1.4865474160001213
+        },
+        {
+          "attempt_id": "f443a838949f42b293ac28d1ccae11de",
+          "cpu_seconds": 2.2231469999999973,
+          "phase": "fit",
+          "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+          "started_utc": "2026-12-18T09:08:37.530377+00:00",
+          "status": "ok",
+          "wall_seconds": 2.2397557499998584
+        },
+        {
+          "attempt_id": "f443a838949f42b293ac28d1ccae11de",
+          "cpu_seconds": 0.27021399999999574,
+          "phase": "selection_scores",
+          "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+          "started_utc": "2026-12-18T09:08:39.770256+00:00",
+          "status": "ok",
+          "wall_seconds": 0.27182900000025256
+        },
+        {
+          "attempt_id": "f443a838949f42b293ac28d1ccae11de",
+          "cpu_seconds": 1.7525899999999979,
+          "phase": "fusion",
+          "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+          "started_utc": "2026-12-18T09:08:40.042234+00:00",
+          "status": "ok",
+          "wall_seconds": 1.7535890829999516
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/unsw-nb15-binary/p139/runs/3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f/f443a838949f42b293ac28d1ccae11de",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.899088062689274,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54958,
+                1042
+              ],
+              [
+                16652,
+                102689
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8910117366936816,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8613431549251626,
+                "recall": 0.9813928571428572,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9206803184622006,
+                "recall": 0.8604670649651001,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.49608245799981887,
+          "rule": "backward_elimination",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.899088062689274,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54958,
+                1042
+              ],
+              [
+                16652,
+                102689
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8910117366936816,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8613431549251626,
+                "recall": 0.9813928571428572,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9206803184622006,
+                "recall": 0.8604670649651001,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.42663191600013306,
+          "rule": "best_party",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.899088062689274,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54958,
+                1042
+              ],
+              [
+                16652,
+                102689
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8910117366936816,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8613431549251626,
+                "recall": 0.9813928571428572,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9206803184622006,
+                "recall": 0.8604670649651001,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.4182037499999751,
+          "rule": "cost_aware",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.899088062689274,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54958,
+                1042
+              ],
+              [
+                16652,
+                102689
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8910117366936816,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8613431549251626,
+                "recall": 0.9813928571428572,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9206803184622006,
+                "recall": 0.8604670649651001,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.4179438339997432,
+          "rule": "diversity_selection",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9058805413451503,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54241,
+                1759
+              ],
+              [
+                14744,
+                104597
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8974199992742001,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8679601552186262,
+                "recall": 0.9685892857142857,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.926879843329774,
+                "recall": 0.8764548646316018,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.243851000000177,
+          "rule": "dynamic_selection",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9109905840619137,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                53270,
+                2730
+              ],
+              [
+                12877,
+                106464
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9019681083250333,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8722277256093068,
+                "recall": 0.95125,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9317084910407596,
+                "recall": 0.8920991109509724,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.2296149999997397,
+          "rule": "equal_weights",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.899088062689274,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54958,
+                1042
+              ],
+              [
+                16652,
+                102689
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8910117366936816,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8613431549251626,
+                "recall": 0.9813928571428572,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9206803184622006,
+                "recall": 0.8604670649651001,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.47182312499990076,
+          "rule": "exhaustive_selection",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.899088062689274,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54958,
+                1042
+              ],
+              [
+                16652,
+                102689
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8910117366936816,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8613431549251626,
+                "recall": 0.9813928571428572,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9206803184622006,
+                "recall": 0.8604670649651001,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.4293783330003862,
+          "rule": "forward_selection",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.899088062689274,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54958,
+                1042
+              ],
+              [
+                16652,
+                102689
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8910117366936816,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8613431549251626,
+                "recall": 0.9813928571428572,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9206803184622006,
+                "recall": 0.8604670649651001,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.297861957999885,
+          "rule": "learned_weights",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9015176142488066,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54839,
+                1161
+              ],
+              [
+                16107,
+                103234
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8933967049706184,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8639736580908418,
+                "recall": 0.9792678571428571,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9228197518503951,
+                "recall": 0.8650338106769677,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.2727053749999868,
+          "rule": "stacking",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.90313161211582,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54616,
+                1384
+              ],
+              [
+                15601,
+                103740
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8948806796685767,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8654301718468986,
+                "recall": 0.9752857142857143,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9243311874902546,
+                "recall": 0.8692737617415641,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.9004726670000309,
+          "rule": "threshold",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.899088062689274,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54958,
+                1042
+              ],
+              [
+                16652,
+                102689
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8910117366936816,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8613431549251626,
+                "recall": 0.9813928571428572,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9206803184622006,
+                "recall": 0.8604670649651001,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.4487955839999813,
+          "rule": "top_k",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        }
+      ],
+      "run_id": "3d0fa8821fb91c393c3f811ea00b56e20b4dc11d8b1746dcb5ca7ea48f4e539f",
+      "seed": 456,
+      "selected_fusion_rule": "backward_elimination",
+      "skipped_fusion_rules": {},
+      "split_sha256": "81798ec03d0347ea5f7d6c880d193b041fbf592932535f5342457cebe2f68cb1",
+      "status": "complete",
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b": {
+      "arm": "central",
+      "communication": "not_applicable_central",
+      "communication_bytes": null,
+      "dataset": "unsw-nb15-binary",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "phases": [
+        {
+          "attempt_id": "ad27c7bad4964edd905fd81a50006a13",
+          "cpu_seconds": 1.509723000000001,
+          "phase": "preparation",
+          "run_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+          "started_utc": "2026-12-18T09:08:10.416735+00:00",
+          "status": "ok",
+          "wall_seconds": 1.5194560420000016
+        },
+        {
+          "attempt_id": "ad27c7bad4964edd905fd81a50006a13",
+          "cpu_seconds": 2.5250090000000007,
+          "phase": "fit",
+          "run_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+          "started_utc": "2026-12-18T09:08:11.936534+00:00",
+          "status": "ok",
+          "wall_seconds": 2.625072750000072
+        },
+        {
+          "attempt_id": "ad27c7bad4964edd905fd81a50006a13",
+          "cpu_seconds": 0.5836319999999979,
+          "phase": "inference",
+          "run_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+          "started_utc": "2026-12-18T09:08:14.561901+00:00",
+          "status": "ok",
+          "wall_seconds": 0.6089527079998334
+        },
+        {
+          "attempt_id": "ad27c7bad4964edd905fd81a50006a13",
+          "cpu_seconds": 1.4031940000000027,
+          "phase": "evaluation",
+          "run_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+          "started_utc": "2026-12-18T09:08:15.171135+00:00",
+          "status": "ok",
+          "wall_seconds": 1.407916374999786
+        },
+        {
+          "attempt_id": "ad27c7bad4964edd905fd81a50006a13",
+          "cpu_seconds": 0.3042200000000008,
+          "phase": "persistence",
+          "run_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+          "started_utc": "2026-12-18T09:08:16.579312+00:00",
+          "status": "ok",
+          "wall_seconds": 0.3047704169998724
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/unsw-nb15-binary/p139/runs/6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b/ad27c7bad4964edd905fd81a50006a13",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.8984949327310783,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54789,
+                1211
+              ],
+              [
+                16587,
+                102754
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8902848294188299,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8602719507599548,
+                "recall": 0.978375,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9202977080777051,
+                "recall": 0.8610117227105522,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        }
+      ],
+      "run_id": "6ce4e1c01ca3b7b4d2d747c468c4bfe4516d302ff32186e8b29ff9e28d0fef3b",
+      "seed": 123,
+      "split_sha256": "d9a14342fb20f62478ad70e0574cd13791958f6fa7b98c1f2ac29ccb6c2d5ab2",
+      "status": "complete",
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222": {
+      "arm": "central",
+      "communication": "not_applicable_central",
+      "communication_bytes": null,
+      "dataset": "unsw-nb15-binary",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "phases": [
+        {
+          "attempt_id": "b579e94a2e6a4297b9192eb4a55da313",
+          "cpu_seconds": 1.4344290000000002,
+          "phase": "preparation",
+          "run_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+          "started_utc": "2026-12-18T09:07:53.068779+00:00",
+          "status": "ok",
+          "wall_seconds": 1.4369535410000935
+        },
+        {
+          "attempt_id": "b579e94a2e6a4297b9192eb4a55da313",
+          "cpu_seconds": 2.3638799999999995,
+          "phase": "fit",
+          "run_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+          "started_utc": "2026-12-18T09:07:54.506061+00:00",
+          "status": "ok",
+          "wall_seconds": 2.3658322090000183
+        },
+        {
+          "attempt_id": "b579e94a2e6a4297b9192eb4a55da313",
+          "cpu_seconds": 0.5131350000000001,
+          "phase": "inference",
+          "run_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+          "started_utc": "2026-12-18T09:07:56.872167+00:00",
+          "status": "ok",
+          "wall_seconds": 0.5137082910000572
+        },
+        {
+          "attempt_id": "b579e94a2e6a4297b9192eb4a55da313",
+          "cpu_seconds": 1.3678589999999993,
+          "phase": "evaluation",
+          "run_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+          "started_utc": "2026-12-18T09:07:57.386077+00:00",
+          "status": "ok",
+          "wall_seconds": 1.369556083000134
+        },
+        {
+          "attempt_id": "b579e94a2e6a4297b9192eb4a55da313",
+          "cpu_seconds": 0.30152100000000015,
+          "phase": "persistence",
+          "run_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+          "started_utc": "2026-12-18T09:07:58.755901+00:00",
+          "status": "ok",
+          "wall_seconds": 0.30308779199958735
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/unsw-nb15-binary/p139/runs/a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222/b579e94a2e6a4297b9192eb4a55da313",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.8981641487159306,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54783,
+                1217
+              ],
+              [
+                16639,
+                102702
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.8899443562400291,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8598672128831756,
+                "recall": 0.9782678571428571,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9200214995968825,
+                "recall": 0.8605759965141905,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        }
+      ],
+      "run_id": "a0fc6acbbdfd0ddbe1ca0fa1852980fb70a1ba48947b29a95728b8f399f4c222",
+      "seed": 42,
+      "split_sha256": "e54005d830351b77e4f681cf9566067c6e5812fbc99403ab1f6db8eb73604deb",
+      "status": "complete",
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f": {
+      "arm": "party_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "unsw-nb15-binary",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "fusion_rules": [
+        "backward_elimination",
+        "best_party",
+        "cost_aware",
+        "diversity_selection",
+        "dynamic_selection",
+        "equal_weights",
+        "exhaustive_selection",
+        "forward_selection",
+        "learned_weights",
+        "stacking",
+        "threshold",
+        "top_k"
+      ],
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "CONCENTRATED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+        "target_weights": [],
+        "unit": "encoded_column"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.5582884041851518,
+        "cross_party_interaction_ratio": 0.511984905161645,
+        "cross_party_mutual_information_ratio": 0.45400312059182596,
+        "feature_balance": 0.9999748295053448,
+        "information_balance": 0.7298510103121666,
+        "information_target_deviation": 6.869669048434335e-06,
+        "inter_party_correlation": 0.013568863309591245,
+        "intra_party_correlation": 0.02181369186568976,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 1.1881602500002373,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": false
+      },
+      "phases": [
+        {
+          "attempt_id": "3028afebf2094a9aa0a688adfe87cbcb",
+          "cpu_seconds": 1.193105,
+          "phase": "preparation",
+          "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+          "started_utc": "2026-12-18T09:07:59.119227+00:00",
+          "status": "ok",
+          "wall_seconds": 1.1969297499999811
+        },
+        {
+          "attempt_id": "3028afebf2094a9aa0a688adfe87cbcb",
+          "cpu_seconds": 1.5149740000000005,
+          "phase": "partition",
+          "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+          "started_utc": "2026-12-18T09:08:00.316597+00:00",
+          "status": "ok",
+          "wall_seconds": 1.5310173749999194
+        },
+        {
+          "attempt_id": "3028afebf2094a9aa0a688adfe87cbcb",
+          "cpu_seconds": 2.3733780000000007,
+          "phase": "fit",
+          "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+          "started_utc": "2026-12-18T09:08:01.847726+00:00",
+          "status": "ok",
+          "wall_seconds": 2.466842999999699
+        },
+        {
+          "attempt_id": "3028afebf2094a9aa0a688adfe87cbcb",
+          "cpu_seconds": 0.28622700000000023,
+          "phase": "selection_scores",
+          "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+          "started_utc": "2026-12-18T09:08:04.314729+00:00",
+          "status": "ok",
+          "wall_seconds": 0.3110934169999382
+        },
+        {
+          "attempt_id": "3028afebf2094a9aa0a688adfe87cbcb",
+          "cpu_seconds": 1.8703990000000008,
+          "phase": "fusion",
+          "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+          "started_utc": "2026-12-18T09:08:04.626010+00:00",
+          "status": "ok",
+          "wall_seconds": 1.8760280420001436
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/unsw-nb15-binary/p139/runs/d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f/3028afebf2094a9aa0a688adfe87cbcb",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.9101408113333448,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54329,
+                1671
+              ],
+              [
+                14085,
+                105256
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9018620323419553,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8733583037278763,
+                "recall": 0.9701607142857143,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9303657609560344,
+                "recall": 0.8819768562354933,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.3030980410003394,
+          "rule": "backward_elimination",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9108194888816649,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54205,
+                1795
+              ],
+              [
+                13842,
+                105499
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9024732685363388,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8739429409820472,
+                "recall": 0.9679464285714285,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9310035960906303,
+                "recall": 0.8840130382684911,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.4358505410000362,
+          "rule": "best_party",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9108194888816649,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54205,
+                1795
+              ],
+              [
+                13842,
+                105499
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9024732685363388,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8739429409820472,
+                "recall": 0.9679464285714285,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9310035960906303,
+                "recall": 0.8840130382684911,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.4281126660002883,
+          "rule": "cost_aware",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9101408113333448,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54329,
+                1671
+              ],
+              [
+                14085,
+                105256
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9018620323419553,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8733583037278763,
+                "recall": 0.9701607142857143,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9303657609560344,
+                "recall": 0.8819768562354933,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.1502136670001164,
+          "rule": "diversity_selection",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9135570117656452,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54319,
+                1681
+              ],
+              [
+                13476,
+                105865
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9053797670752737,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8775637142049356,
+                "recall": 0.9699821428571429,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9331958199456117,
+                "recall": 0.887079880342883,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.191897458999847,
+          "rule": "dynamic_selection",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9101408113333448,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54329,
+                1671
+              ],
+              [
+                14085,
+                105256
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9018620323419553,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8733583037278763,
+                "recall": 0.9701607142857143,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9303657609560344,
+                "recall": 0.8819768562354933,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.1929077500003586,
+          "rule": "equal_weights",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9101408113333448,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54329,
+                1671
+              ],
+              [
+                14085,
+                105256
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9018620323419553,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8733583037278763,
+                "recall": 0.9701607142857143,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9303657609560344,
+                "recall": 0.8819768562354933,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.2143181659998845,
+          "rule": "exhaustive_selection",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9101408113333448,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54329,
+                1671
+              ],
+              [
+                14085,
+                105256
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9018620323419553,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8733583037278763,
+                "recall": 0.9701607142857143,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9303657609560344,
+                "recall": 0.8819768562354933,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.2113365420000264,
+          "rule": "forward_selection",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9129239595987247,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54857,
+                1143
+              ],
+              [
+                14125,
+                105216
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9050955446401296,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8778384087308573,
+                "recall": 0.9795892857142857,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9323526805494019,
+                "recall": 0.881641682238292,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.1863650410000446,
+          "rule": "learned_weights",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9176632960916158,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54376,
+                1624
+              ],
+              [
+                12813,
+                106528
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9096724006927471,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8828060947000138,
+                "recall": 0.971,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9365387066854804,
+                "recall": 0.8926353893464944,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.244469792000018,
+          "rule": "stacking",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9131520865057231,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54830,
+                1170
+              ],
+              [
+                14058,
+                105283
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9053123715734601,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8780667478060342,
+                "recall": 0.9791071428571428,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9325579953408859,
+                "recall": 0.8822030986836041,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.8103356669998902,
+          "rule": "threshold",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.9101408113333448,
+            "classes": [
+              "0",
+              "1"
+            ],
+            "confusion_matrix": [
+              [
+                54329,
+                1671
+              ],
+              [
+                14085,
+                105256
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.9018620323419553,
+            "n_test": 175341,
+            "per_class": {
+              "0": {
+                "f1": 0.8733583037278763,
+                "recall": 0.9701607142857143,
+                "support": 56000
+              },
+              "1": {
+                "f1": 0.9303657609560344,
+                "recall": 0.8819768562354933,
+                "support": 119341
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 1.1936652079998566,
+          "rule": "top_k",
+          "test_cases_sha256": "3d20a9339b977d37ba662027d516b93f4030e00a65370ae1347dd5098ecddeeb"
+        }
+      ],
+      "run_id": "d422c366dfc1430238f57ab1256448f5b875ab68c6724d7ba496dcf8139d898f",
+      "seed": 42,
+      "selected_fusion_rule": "stacking",
+      "skipped_fusion_rules": {},
+      "split_sha256": "e54005d830351b77e4f681cf9566067c6e5812fbc99403ab1f6db8eb73604deb",
+      "status": "complete",
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    }
+  }
+}
