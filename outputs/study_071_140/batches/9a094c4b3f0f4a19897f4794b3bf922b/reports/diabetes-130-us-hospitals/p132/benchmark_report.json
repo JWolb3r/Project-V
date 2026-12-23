@@ -1,0 +1,5680 @@
+{
+  "equivalent_partitions": [],
+  "manifest_sha256": "48deeb4c3ac48b93d87a651a927390d94bd232ca3acaa5353c679c426804d8ee",
+  "pair_summaries": [
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "NO",
+            ">30",
+            "<30"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "group_column": "patient_nbr",
+            "ignored_columns": [
+              "patient_nbr"
+            ]
+          },
+          "features": [
+            "race",
+            "gender",
+            "age",
+            "weight",
+            "admission_type_id",
+            "discharge_disposition_id",
+            "admission_source_id",
+            "time_in_hospital",
+            "payer_code",
+            "medical_specialty",
+            "num_lab_procedures",
+            "num_procedures",
+            "num_medications",
+            "number_outpatient",
+            "number_emergency",
+            "number_inpatient",
+            "diag_1",
+            "diag_2",
+            "diag_3",
+            "number_diagnoses",
+            "max_glu_serum",
+            "A1Cresult",
+            "metformin",
+            "repaglinide",
+            "nateglinide",
+            "chlorpropamide",
+            "glimepiride",
+            "acetohexamide",
+            "glipizide",
+            "glyburide",
+            "tolbutamide",
+            "pioglitazone",
+            "rosiglitazone",
+            "acarbose",
+            "miglitol",
+            "troglitazone",
+            "tolazamide",
+            "examide",
+            "citoglipton",
+            "insulin",
+            "glyburide-metformin",
+            "glipizide-metformin",
+            "glimepiride-pioglitazone",
+            "metformin-rosiglitazone",
+            "metformin-pioglitazone",
+            "change",
+            "diabetesMed"
+          ],
+          "filename": "diabetic_data.csv",
+          "id": "diabetes-130-us-hospitals",
+          "id_column": "encounter_id",
+          "preprocessing": {
+            "categorical": [
+              "race",
+              "gender",
+              "age",
+              "weight",
+              "admission_type_id",
+              "discharge_disposition_id",
+              "admission_source_id",
+              "payer_code",
+              "medical_specialty",
+              "diag_1",
+              "diag_2",
+              "diag_3",
+              "max_glu_serum",
+              "A1Cresult",
+              "metformin",
+              "repaglinide",
+              "nateglinide",
+              "chlorpropamide",
+              "glimepiride",
+              "acetohexamide",
+              "glipizide",
+              "glyburide",
+              "tolbutamide",
+              "pioglitazone",
+              "rosiglitazone",
+              "acarbose",
+              "miglitol",
+              "troglitazone",
+              "tolazamide",
+              "examide",
+              "citoglipton",
+              "insulin",
+              "glyburide-metformin",
+              "glipizide-metformin",
+              "glimepiride-pioglitazone",
+              "metformin-rosiglitazone",
+              "metformin-pioglitazone",
+              "change",
+              "diabetesMed"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              "",
+              "?"
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "onehot_min_frequency": 50,
+            "scaling": "standard"
+          },
+          "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+          "target": "readmitted",
+          "version": "sha256-0689e7ec0312"
+        },
+        "partition": {
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 3,
+          "strategy": "RANDOM",
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "learned_weights",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "grouped",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.013280668960518346,
+          "sample_sd": 0.005490669798621453
+        },
+        "macro_f1": {
+          "mean": -0.04611982182710014,
+          "sample_sd": 0.02222000577643504
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "NO",
+            ">30",
+            "<30"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "group_column": "patient_nbr",
+            "ignored_columns": [
+              "patient_nbr"
+            ]
+          },
+          "features": [
+            "race",
+            "gender",
+            "age",
+            "weight",
+            "admission_type_id",
+            "discharge_disposition_id",
+            "admission_source_id",
+            "time_in_hospital",
+            "payer_code",
+            "medical_specialty",
+            "num_lab_procedures",
+            "num_procedures",
+            "num_medications",
+            "number_outpatient",
+            "number_emergency",
+            "number_inpatient",
+            "diag_1",
+            "diag_2",
+            "diag_3",
+            "number_diagnoses",
+            "max_glu_serum",
+            "A1Cresult",
+            "metformin",
+            "repaglinide",
+            "nateglinide",
+            "chlorpropamide",
+            "glimepiride",
+            "acetohexamide",
+            "glipizide",
+            "glyburide",
+            "tolbutamide",
+            "pioglitazone",
+            "rosiglitazone",
+            "acarbose",
+            "miglitol",
+            "troglitazone",
+            "tolazamide",
+            "examide",
+            "citoglipton",
+            "insulin",
+            "glyburide-metformin",
+            "glipizide-metformin",
+            "glimepiride-pioglitazone",
+            "metformin-rosiglitazone",
+            "metformin-pioglitazone",
+            "change",
+            "diabetesMed"
+          ],
+          "filename": "diabetic_data.csv",
+          "id": "diabetes-130-us-hospitals",
+          "id_column": "encounter_id",
+          "preprocessing": {
+            "categorical": [
+              "race",
+              "gender",
+              "age",
+              "weight",
+              "admission_type_id",
+              "discharge_disposition_id",
+              "admission_source_id",
+              "payer_code",
+              "medical_specialty",
+              "diag_1",
+              "diag_2",
+              "diag_3",
+              "max_glu_serum",
+              "A1Cresult",
+              "metformin",
+              "repaglinide",
+              "nateglinide",
+              "chlorpropamide",
+              "glimepiride",
+              "acetohexamide",
+              "glipizide",
+              "glyburide",
+              "tolbutamide",
+              "pioglitazone",
+              "rosiglitazone",
+              "acarbose",
+              "miglitol",
+              "troglitazone",
+              "tolazamide",
+              "examide",
+              "citoglipton",
+              "insulin",
+              "glyburide-metformin",
+              "glipizide-metformin",
+              "glimepiride-pioglitazone",
+              "metformin-rosiglitazone",
+              "metformin-pioglitazone",
+              "change",
+              "diabetesMed"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              "",
+              "?"
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "onehot_min_frequency": 50,
+            "scaling": "standard"
+          },
+          "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+          "target": "readmitted",
+          "version": "sha256-0689e7ec0312"
+        },
+        "partition": {
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 3,
+          "strategy": "RANDOM",
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "stacking",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "grouped",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.0026893899710234517,
+          "sample_sd": 0.0017984348684671077
+        },
+        "macro_f1": {
+          "mean": 0.001330703918599463,
+          "sample_sd": 0.001100083678338605
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "NO",
+            ">30",
+            "<30"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "group_column": "patient_nbr",
+            "ignored_columns": [
+              "patient_nbr"
+            ]
+          },
+          "features": [
+            "race",
+            "gender",
+            "age",
+            "weight",
+            "admission_type_id",
+            "discharge_disposition_id",
+            "admission_source_id",
+            "time_in_hospital",
+            "payer_code",
+            "medical_specialty",
+            "num_lab_procedures",
+            "num_procedures",
+            "num_medications",
+            "number_outpatient",
+            "number_emergency",
+            "number_inpatient",
+            "diag_1",
+            "diag_2",
+            "diag_3",
+            "number_diagnoses",
+            "max_glu_serum",
+            "A1Cresult",
+            "metformin",
+            "repaglinide",
+            "nateglinide",
+            "chlorpropamide",
+            "glimepiride",
+            "acetohexamide",
+            "glipizide",
+            "glyburide",
+            "tolbutamide",
+            "pioglitazone",
+            "rosiglitazone",
+            "acarbose",
+            "miglitol",
+            "troglitazone",
+            "tolazamide",
+            "examide",
+            "citoglipton",
+            "insulin",
+            "glyburide-metformin",
+            "glipizide-metformin",
+            "glimepiride-pioglitazone",
+            "metformin-rosiglitazone",
+            "metformin-pioglitazone",
+            "change",
+            "diabetesMed"
+          ],
+          "filename": "diabetic_data.csv",
+          "id": "diabetes-130-us-hospitals",
+          "id_column": "encounter_id",
+          "preprocessing": {
+            "categorical": [
+              "race",
+              "gender",
+              "age",
+              "weight",
+              "admission_type_id",
+              "discharge_disposition_id",
+              "admission_source_id",
+              "payer_code",
+              "medical_specialty",
+              "diag_1",
+              "diag_2",
+              "diag_3",
+              "max_glu_serum",
+              "A1Cresult",
+              "metformin",
+              "repaglinide",
+              "nateglinide",
+              "chlorpropamide",
+              "glimepiride",
+              "acetohexamide",
+              "glipizide",
+              "glyburide",
+              "tolbutamide",
+              "pioglitazone",
+              "rosiglitazone",
+              "acarbose",
+              "miglitol",
+              "troglitazone",
+              "tolazamide",
+              "examide",
+              "citoglipton",
+              "insulin",
+              "glyburide-metformin",
+              "glipizide-metformin",
+              "glimepiride-pioglitazone",
+              "metformin-rosiglitazone",
+              "metformin-pioglitazone",
+              "change",
+              "diabetesMed"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              "",
+              "?"
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "onehot_min_frequency": 50,
+            "scaling": "standard"
+          },
+          "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+          "target": "readmitted",
+          "version": "sha256-0689e7ec0312"
+        },
+        "partition": {
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 3,
+          "strategy": "RANDOM",
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "dynamic_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "grouped",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.02722707409285685,
+          "sample_sd": 0.0027782270574413966
+        },
+        "macro_f1": {
+          "mean": -0.09586534875811824,
+          "sample_sd": 0.0038528552608034982
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "NO",
+            ">30",
+            "<30"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "group_column": "patient_nbr",
+            "ignored_columns": [
+              "patient_nbr"
+            ]
+          },
+          "features": [
+            "race",
+            "gender",
+            "age",
+            "weight",
+            "admission_type_id",
+            "discharge_disposition_id",
+            "admission_source_id",
+            "time_in_hospital",
+            "payer_code",
+            "medical_specialty",
+            "num_lab_procedures",
+            "num_procedures",
+            "num_medications",
+            "number_outpatient",
+            "number_emergency",
+            "number_inpatient",
+            "diag_1",
+            "diag_2",
+            "diag_3",
+            "number_diagnoses",
+            "max_glu_serum",
+            "A1Cresult",
+            "metformin",
+            "repaglinide",
+            "nateglinide",
+            "chlorpropamide",
+            "glimepiride",
+            "acetohexamide",
+            "glipizide",
+            "glyburide",
+            "tolbutamide",
+            "pioglitazone",
+            "rosiglitazone",
+            "acarbose",
+            "miglitol",
+            "troglitazone",
+            "tolazamide",
+            "examide",
+            "citoglipton",
+            "insulin",
+            "glyburide-metformin",
+            "glipizide-metformin",
+            "glimepiride-pioglitazone",
+            "metformin-rosiglitazone",
+            "metformin-pioglitazone",
+            "change",
+            "diabetesMed"
+          ],
+          "filename": "diabetic_data.csv",
+          "id": "diabetes-130-us-hospitals",
+          "id_column": "encounter_id",
+          "preprocessing": {
+            "categorical": [
+              "race",
+              "gender",
+              "age",
+              "weight",
+              "admission_type_id",
+              "discharge_disposition_id",
+              "admission_source_id",
+              "payer_code",
+              "medical_specialty",
+              "diag_1",
+              "diag_2",
+              "diag_3",
+              "max_glu_serum",
+              "A1Cresult",
+              "metformin",
+              "repaglinide",
+              "nateglinide",
+              "chlorpropamide",
+              "glimepiride",
+              "acetohexamide",
+              "glipizide",
+              "glyburide",
+              "tolbutamide",
+              "pioglitazone",
+              "rosiglitazone",
+              "acarbose",
+              "miglitol",
+              "troglitazone",
+              "tolazamide",
+              "examide",
+              "citoglipton",
+              "insulin",
+              "glyburide-metformin",
+              "glipizide-metformin",
+              "glimepiride-pioglitazone",
+              "metformin-rosiglitazone",
+              "metformin-pioglitazone",
+              "change",
+              "diabetesMed"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              "",
+              "?"
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "onehot_min_frequency": 50,
+            "scaling": "standard"
+          },
+          "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+          "target": "readmitted",
+          "version": "sha256-0689e7ec0312"
+        },
+        "partition": {
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 3,
+          "strategy": "RANDOM",
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "equal_weights",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "grouped",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.01983208625956186,
+          "sample_sd": 0.0034851145265375103
+        },
+        "macro_f1": {
+          "mean": -0.07748050527902138,
+          "sample_sd": 0.005424429721186492
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "NO",
+            ">30",
+            "<30"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "group_column": "patient_nbr",
+            "ignored_columns": [
+              "patient_nbr"
+            ]
+          },
+          "features": [
+            "race",
+            "gender",
+            "age",
+            "weight",
+            "admission_type_id",
+            "discharge_disposition_id",
+            "admission_source_id",
+            "time_in_hospital",
+            "payer_code",
+            "medical_specialty",
+            "num_lab_procedures",
+            "num_procedures",
+            "num_medications",
+            "number_outpatient",
+            "number_emergency",
+            "number_inpatient",
+            "diag_1",
+            "diag_2",
+            "diag_3",
+            "number_diagnoses",
+            "max_glu_serum",
+            "A1Cresult",
+            "metformin",
+            "repaglinide",
+            "nateglinide",
+            "chlorpropamide",
+            "glimepiride",
+            "acetohexamide",
+            "glipizide",
+            "glyburide",
+            "tolbutamide",
+            "pioglitazone",
+            "rosiglitazone",
+            "acarbose",
+            "miglitol",
+            "troglitazone",
+            "tolazamide",
+            "examide",
+            "citoglipton",
+            "insulin",
+            "glyburide-metformin",
+            "glipizide-metformin",
+            "glimepiride-pioglitazone",
+            "metformin-rosiglitazone",
+            "metformin-pioglitazone",
+            "change",
+            "diabetesMed"
+          ],
+          "filename": "diabetic_data.csv",
+          "id": "diabetes-130-us-hospitals",
+          "id_column": "encounter_id",
+          "preprocessing": {
+            "categorical": [
+              "race",
+              "gender",
+              "age",
+              "weight",
+              "admission_type_id",
+              "discharge_disposition_id",
+              "admission_source_id",
+              "payer_code",
+              "medical_specialty",
+              "diag_1",
+              "diag_2",
+              "diag_3",
+              "max_glu_serum",
+              "A1Cresult",
+              "metformin",
+              "repaglinide",
+              "nateglinide",
+              "chlorpropamide",
+              "glimepiride",
+              "acetohexamide",
+              "glipizide",
+              "glyburide",
+              "tolbutamide",
+              "pioglitazone",
+              "rosiglitazone",
+              "acarbose",
+              "miglitol",
+              "troglitazone",
+              "tolazamide",
+              "examide",
+              "citoglipton",
+              "insulin",
+              "glyburide-metformin",
+              "glipizide-metformin",
+              "glimepiride-pioglitazone",
+              "metformin-rosiglitazone",
+              "metformin-pioglitazone",
+              "change",
+              "diabetesMed"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              "",
+              "?"
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "onehot_min_frequency": 50,
+            "scaling": "standard"
+          },
+          "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+          "target": "readmitted",
+          "version": "sha256-0689e7ec0312"
+        },
+        "partition": {
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 3,
+          "strategy": "RANDOM",
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "forward_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "grouped",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.014490665494508689,
+          "sample_sd": 0.006315571462702238
+        },
+        "macro_f1": {
+          "mean": -0.029090859097429738,
+          "sample_sd": 0.015831656379788554
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "NO",
+            ">30",
+            "<30"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "group_column": "patient_nbr",
+            "ignored_columns": [
+              "patient_nbr"
+            ]
+          },
+          "features": [
+            "race",
+            "gender",
+            "age",
+            "weight",
+            "admission_type_id",
+            "discharge_disposition_id",
+            "admission_source_id",
+            "time_in_hospital",
+            "payer_code",
+            "medical_specialty",
+            "num_lab_procedures",
+            "num_procedures",
+            "num_medications",
+            "number_outpatient",
+            "number_emergency",
+            "number_inpatient",
+            "diag_1",
+            "diag_2",
+            "diag_3",
+            "number_diagnoses",
+            "max_glu_serum",
+            "A1Cresult",
+            "metformin",
+            "repaglinide",
+            "nateglinide",
+            "chlorpropamide",
+            "glimepiride",
+            "acetohexamide",
+            "glipizide",
+            "glyburide",
+            "tolbutamide",
+            "pioglitazone",
+            "rosiglitazone",
+            "acarbose",
+            "miglitol",
+            "troglitazone",
+            "tolazamide",
+            "examide",
+            "citoglipton",
+            "insulin",
+            "glyburide-metformin",
+            "glipizide-metformin",
+            "glimepiride-pioglitazone",
+            "metformin-rosiglitazone",
+            "metformin-pioglitazone",
+            "change",
+            "diabetesMed"
+          ],
+          "filename": "diabetic_data.csv",
+          "id": "diabetes-130-us-hospitals",
+          "id_column": "encounter_id",
+          "preprocessing": {
+            "categorical": [
+              "race",
+              "gender",
+              "age",
+              "weight",
+              "admission_type_id",
+              "discharge_disposition_id",
+              "admission_source_id",
+              "payer_code",
+              "medical_specialty",
+              "diag_1",
+              "diag_2",
+              "diag_3",
+              "max_glu_serum",
+              "A1Cresult",
+              "metformin",
+              "repaglinide",
+              "nateglinide",
+              "chlorpropamide",
+              "glimepiride",
+              "acetohexamide",
+              "glipizide",
+              "glyburide",
+              "tolbutamide",
+              "pioglitazone",
+              "rosiglitazone",
+              "acarbose",
+              "miglitol",
+              "troglitazone",
+              "tolazamide",
+              "examide",
+              "citoglipton",
+              "insulin",
+              "glyburide-metformin",
+              "glipizide-metformin",
+              "glimepiride-pioglitazone",
+              "metformin-rosiglitazone",
+              "metformin-pioglitazone",
+              "change",
+              "diabetesMed"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              "",
+              "?"
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "onehot_min_frequency": 50,
+            "scaling": "standard"
+          },
+          "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+          "target": "readmitted",
+          "version": "sha256-0689e7ec0312"
+        },
+        "partition": {
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 3,
+          "strategy": "RANDOM",
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": null,
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "grouped",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "label_holder_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          },
+          "party": 0
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.03269059809871718,
+          "sample_sd": 0.0017243806822239433
+        },
+        "macro_f1": {
+          "mean": -0.06559574542167189,
+          "sample_sd": 0.004128285852088592
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "NO",
+            ">30",
+            "<30"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "group_column": "patient_nbr",
+            "ignored_columns": [
+              "patient_nbr"
+            ]
+          },
+          "features": [
+            "race",
+            "gender",
+            "age",
+            "weight",
+            "admission_type_id",
+            "discharge_disposition_id",
+            "admission_source_id",
+            "time_in_hospital",
+            "payer_code",
+            "medical_specialty",
+            "num_lab_procedures",
+            "num_procedures",
+            "num_medications",
+            "number_outpatient",
+            "number_emergency",
+            "number_inpatient",
+            "diag_1",
+            "diag_2",
+            "diag_3",
+            "number_diagnoses",
+            "max_glu_serum",
+            "A1Cresult",
+            "metformin",
+            "repaglinide",
+            "nateglinide",
+            "chlorpropamide",
+            "glimepiride",
+            "acetohexamide",
+            "glipizide",
+            "glyburide",
+            "tolbutamide",
+            "pioglitazone",
+            "rosiglitazone",
+            "acarbose",
+            "miglitol",
+            "troglitazone",
+            "tolazamide",
+            "examide",
+            "citoglipton",
+            "insulin",
+            "glyburide-metformin",
+            "glipizide-metformin",
+            "glimepiride-pioglitazone",
+            "metformin-rosiglitazone",
+            "metformin-pioglitazone",
+            "change",
+            "diabetesMed"
+          ],
+          "filename": "diabetic_data.csv",
+          "id": "diabetes-130-us-hospitals",
+          "id_column": "encounter_id",
+          "preprocessing": {
+            "categorical": [
+              "race",
+              "gender",
+              "age",
+              "weight",
+              "admission_type_id",
+              "discharge_disposition_id",
+              "admission_source_id",
+              "payer_code",
+              "medical_specialty",
+              "diag_1",
+              "diag_2",
+              "diag_3",
+              "max_glu_serum",
+              "A1Cresult",
+              "metformin",
+              "repaglinide",
+              "nateglinide",
+              "chlorpropamide",
+              "glimepiride",
+              "acetohexamide",
+              "glipizide",
+              "glyburide",
+              "tolbutamide",
+              "pioglitazone",
+              "rosiglitazone",
+              "acarbose",
+              "miglitol",
+              "troglitazone",
+              "tolazamide",
+              "examide",
+              "citoglipton",
+              "insulin",
+              "glyburide-metformin",
+              "glipizide-metformin",
+              "glimepiride-pioglitazone",
+              "metformin-rosiglitazone",
+              "metformin-pioglitazone",
+              "change",
+              "diabetesMed"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              "",
+              "?"
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "onehot_min_frequency": 50,
+            "scaling": "standard"
+          },
+          "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+          "target": "readmitted",
+          "version": "sha256-0689e7ec0312"
+        },
+        "partition": {
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 3,
+          "strategy": "RANDOM",
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "exhaustive_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "grouped",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.014490665494508689,
+          "sample_sd": 0.006315571462702238
+        },
+        "macro_f1": {
+          "mean": -0.029090859097429738,
+          "sample_sd": 0.015831656379788554
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "NO",
+            ">30",
+            "<30"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "group_column": "patient_nbr",
+            "ignored_columns": [
+              "patient_nbr"
+            ]
+          },
+          "features": [
+            "race",
+            "gender",
+            "age",
+            "weight",
+            "admission_type_id",
+            "discharge_disposition_id",
+            "admission_source_id",
+            "time_in_hospital",
+            "payer_code",
+            "medical_specialty",
+            "num_lab_procedures",
+            "num_procedures",
+            "num_medications",
+            "number_outpatient",
+            "number_emergency",
+            "number_inpatient",
+            "diag_1",
+            "diag_2",
+            "diag_3",
+            "number_diagnoses",
+            "max_glu_serum",
+            "A1Cresult",
+            "metformin",
+            "repaglinide",
+            "nateglinide",
+            "chlorpropamide",
+            "glimepiride",
+            "acetohexamide",
+            "glipizide",
+            "glyburide",
+            "tolbutamide",
+            "pioglitazone",
+            "rosiglitazone",
+            "acarbose",
+            "miglitol",
+            "troglitazone",
+            "tolazamide",
+            "examide",
+            "citoglipton",
+            "insulin",
+            "glyburide-metformin",
+            "glipizide-metformin",
+            "glimepiride-pioglitazone",
+            "metformin-rosiglitazone",
+            "metformin-pioglitazone",
+            "change",
+            "diabetesMed"
+          ],
+          "filename": "diabetic_data.csv",
+          "id": "diabetes-130-us-hospitals",
+          "id_column": "encounter_id",
+          "preprocessing": {
+            "categorical": [
+              "race",
+              "gender",
+              "age",
+              "weight",
+              "admission_type_id",
+              "discharge_disposition_id",
+              "admission_source_id",
+              "payer_code",
+              "medical_specialty",
+              "diag_1",
+              "diag_2",
+              "diag_3",
+              "max_glu_serum",
+              "A1Cresult",
+              "metformin",
+              "repaglinide",
+              "nateglinide",
+              "chlorpropamide",
+              "glimepiride",
+              "acetohexamide",
+              "glipizide",
+              "glyburide",
+              "tolbutamide",
+              "pioglitazone",
+              "rosiglitazone",
+              "acarbose",
+              "miglitol",
+              "troglitazone",
+              "tolazamide",
+              "examide",
+              "citoglipton",
+              "insulin",
+              "glyburide-metformin",
+              "glipizide-metformin",
+              "glimepiride-pioglitazone",
+              "metformin-rosiglitazone",
+              "metformin-pioglitazone",
+              "change",
+              "diabetesMed"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              "",
+              "?"
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "onehot_min_frequency": 50,
+            "scaling": "standard"
+          },
+          "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+          "target": "readmitted",
+          "version": "sha256-0689e7ec0312"
+        },
+        "partition": {
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 3,
+          "strategy": "RANDOM",
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "diversity_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "grouped",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.014490665494508689,
+          "sample_sd": 0.006315571462702238
+        },
+        "macro_f1": {
+          "mean": -0.029090859097429738,
+          "sample_sd": 0.015831656379788554
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "NO",
+            ">30",
+            "<30"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "group_column": "patient_nbr",
+            "ignored_columns": [
+              "patient_nbr"
+            ]
+          },
+          "features": [
+            "race",
+            "gender",
+            "age",
+            "weight",
+            "admission_type_id",
+            "discharge_disposition_id",
+            "admission_source_id",
+            "time_in_hospital",
+            "payer_code",
+            "medical_specialty",
+            "num_lab_procedures",
+            "num_procedures",
+            "num_medications",
+            "number_outpatient",
+            "number_emergency",
+            "number_inpatient",
+            "diag_1",
+            "diag_2",
+            "diag_3",
+            "number_diagnoses",
+            "max_glu_serum",
+            "A1Cresult",
+            "metformin",
+            "repaglinide",
+            "nateglinide",
+            "chlorpropamide",
+            "glimepiride",
+            "acetohexamide",
+            "glipizide",
+            "glyburide",
+            "tolbutamide",
+            "pioglitazone",
+            "rosiglitazone",
+            "acarbose",
+            "miglitol",
+            "troglitazone",
+            "tolazamide",
+            "examide",
+            "citoglipton",
+            "insulin",
+            "glyburide-metformin",
+            "glipizide-metformin",
+            "glimepiride-pioglitazone",
+            "metformin-rosiglitazone",
+            "metformin-pioglitazone",
+            "change",
+            "diabetesMed"
+          ],
+          "filename": "diabetic_data.csv",
+          "id": "diabetes-130-us-hospitals",
+          "id_column": "encounter_id",
+          "preprocessing": {
+            "categorical": [
+              "race",
+              "gender",
+              "age",
+              "weight",
+              "admission_type_id",
+              "discharge_disposition_id",
+              "admission_source_id",
+              "payer_code",
+              "medical_specialty",
+              "diag_1",
+              "diag_2",
+              "diag_3",
+              "max_glu_serum",
+              "A1Cresult",
+              "metformin",
+              "repaglinide",
+              "nateglinide",
+              "chlorpropamide",
+              "glimepiride",
+              "acetohexamide",
+              "glipizide",
+              "glyburide",
+              "tolbutamide",
+              "pioglitazone",
+              "rosiglitazone",
+              "acarbose",
+              "miglitol",
+              "troglitazone",
+              "tolazamide",
+              "examide",
+              "citoglipton",
+              "insulin",
+              "glyburide-metformin",
+              "glipizide-metformin",
+              "glimepiride-pioglitazone",
+              "metformin-rosiglitazone",
+              "metformin-pioglitazone",
+              "change",
+              "diabetesMed"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              "",
+              "?"
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "onehot_min_frequency": 50,
+            "scaling": "standard"
+          },
+          "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+          "target": "readmitted",
+          "version": "sha256-0689e7ec0312"
+        },
+        "partition": {
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 3,
+          "strategy": "RANDOM",
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "best_party",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "grouped",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.014490665494508689,
+          "sample_sd": 0.006315571462702238
+        },
+        "macro_f1": {
+          "mean": -0.029090859097429738,
+          "sample_sd": 0.015831656379788554
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "NO",
+            ">30",
+            "<30"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "group_column": "patient_nbr",
+            "ignored_columns": [
+              "patient_nbr"
+            ]
+          },
+          "features": [
+            "race",
+            "gender",
+            "age",
+            "weight",
+            "admission_type_id",
+            "discharge_disposition_id",
+            "admission_source_id",
+            "time_in_hospital",
+            "payer_code",
+            "medical_specialty",
+            "num_lab_procedures",
+            "num_procedures",
+            "num_medications",
+            "number_outpatient",
+            "number_emergency",
+            "number_inpatient",
+            "diag_1",
+            "diag_2",
+            "diag_3",
+            "number_diagnoses",
+            "max_glu_serum",
+            "A1Cresult",
+            "metformin",
+            "repaglinide",
+            "nateglinide",
+            "chlorpropamide",
+            "glimepiride",
+            "acetohexamide",
+            "glipizide",
+            "glyburide",
+            "tolbutamide",
+            "pioglitazone",
+            "rosiglitazone",
+            "acarbose",
+            "miglitol",
+            "troglitazone",
+            "tolazamide",
+            "examide",
+            "citoglipton",
+            "insulin",
+            "glyburide-metformin",
+            "glipizide-metformin",
+            "glimepiride-pioglitazone",
+            "metformin-rosiglitazone",
+            "metformin-pioglitazone",
+            "change",
+            "diabetesMed"
+          ],
+          "filename": "diabetic_data.csv",
+          "id": "diabetes-130-us-hospitals",
+          "id_column": "encounter_id",
+          "preprocessing": {
+            "categorical": [
+              "race",
+              "gender",
+              "age",
+              "weight",
+              "admission_type_id",
+              "discharge_disposition_id",
+              "admission_source_id",
+              "payer_code",
+              "medical_specialty",
+              "diag_1",
+              "diag_2",
+              "diag_3",
+              "max_glu_serum",
+              "A1Cresult",
+              "metformin",
+              "repaglinide",
+              "nateglinide",
+              "chlorpropamide",
+              "glimepiride",
+              "acetohexamide",
+              "glipizide",
+              "glyburide",
+              "tolbutamide",
+              "pioglitazone",
+              "rosiglitazone",
+              "acarbose",
+              "miglitol",
+              "troglitazone",
+              "tolazamide",
+              "examide",
+              "citoglipton",
+              "insulin",
+              "glyburide-metformin",
+              "glipizide-metformin",
+              "glimepiride-pioglitazone",
+              "metformin-rosiglitazone",
+              "metformin-pioglitazone",
+              "change",
+              "diabetesMed"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              "",
+              "?"
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "onehot_min_frequency": 50,
+            "scaling": "standard"
+          },
+          "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+          "target": "readmitted",
+          "version": "sha256-0689e7ec0312"
+        },
+        "partition": {
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 3,
+          "strategy": "RANDOM",
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "top_k",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "grouped",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.014490665494508689,
+          "sample_sd": 0.006315571462702238
+        },
+        "macro_f1": {
+          "mean": -0.029090859097429738,
+          "sample_sd": 0.015831656379788554
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "NO",
+            ">30",
+            "<30"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "group_column": "patient_nbr",
+            "ignored_columns": [
+              "patient_nbr"
+            ]
+          },
+          "features": [
+            "race",
+            "gender",
+            "age",
+            "weight",
+            "admission_type_id",
+            "discharge_disposition_id",
+            "admission_source_id",
+            "time_in_hospital",
+            "payer_code",
+            "medical_specialty",
+            "num_lab_procedures",
+            "num_procedures",
+            "num_medications",
+            "number_outpatient",
+            "number_emergency",
+            "number_inpatient",
+            "diag_1",
+            "diag_2",
+            "diag_3",
+            "number_diagnoses",
+            "max_glu_serum",
+            "A1Cresult",
+            "metformin",
+            "repaglinide",
+            "nateglinide",
+            "chlorpropamide",
+            "glimepiride",
+            "acetohexamide",
+            "glipizide",
+            "glyburide",
+            "tolbutamide",
+            "pioglitazone",
+            "rosiglitazone",
+            "acarbose",
+            "miglitol",
+            "troglitazone",
+            "tolazamide",
+            "examide",
+            "citoglipton",
+            "insulin",
+            "glyburide-metformin",
+            "glipizide-metformin",
+            "glimepiride-pioglitazone",
+            "metformin-rosiglitazone",
+            "metformin-pioglitazone",
+            "change",
+            "diabetesMed"
+          ],
+          "filename": "diabetic_data.csv",
+          "id": "diabetes-130-us-hospitals",
+          "id_column": "encounter_id",
+          "preprocessing": {
+            "categorical": [
+              "race",
+              "gender",
+              "age",
+              "weight",
+              "admission_type_id",
+              "discharge_disposition_id",
+              "admission_source_id",
+              "payer_code",
+              "medical_specialty",
+              "diag_1",
+              "diag_2",
+              "diag_3",
+              "max_glu_serum",
+              "A1Cresult",
+              "metformin",
+              "repaglinide",
+              "nateglinide",
+              "chlorpropamide",
+              "glimepiride",
+              "acetohexamide",
+              "glipizide",
+              "glyburide",
+              "tolbutamide",
+              "pioglitazone",
+              "rosiglitazone",
+              "acarbose",
+              "miglitol",
+              "troglitazone",
+              "tolazamide",
+              "examide",
+              "citoglipton",
+              "insulin",
+              "glyburide-metformin",
+              "glipizide-metformin",
+              "glimepiride-pioglitazone",
+              "metformin-rosiglitazone",
+              "metformin-pioglitazone",
+              "change",
+              "diabetesMed"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              "",
+              "?"
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "onehot_min_frequency": 50,
+            "scaling": "standard"
+          },
+          "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+          "target": "readmitted",
+          "version": "sha256-0689e7ec0312"
+        },
+        "partition": {
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 3,
+          "strategy": "RANDOM",
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "cost_aware",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "grouped",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.014490665494508689,
+          "sample_sd": 0.006315571462702238
+        },
+        "macro_f1": {
+          "mean": -0.029090859097429738,
+          "sample_sd": 0.015831656379788554
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "NO",
+            ">30",
+            "<30"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "group_column": "patient_nbr",
+            "ignored_columns": [
+              "patient_nbr"
+            ]
+          },
+          "features": [
+            "race",
+            "gender",
+            "age",
+            "weight",
+            "admission_type_id",
+            "discharge_disposition_id",
+            "admission_source_id",
+            "time_in_hospital",
+            "payer_code",
+            "medical_specialty",
+            "num_lab_procedures",
+            "num_procedures",
+            "num_medications",
+            "number_outpatient",
+            "number_emergency",
+            "number_inpatient",
+            "diag_1",
+            "diag_2",
+            "diag_3",
+            "number_diagnoses",
+            "max_glu_serum",
+            "A1Cresult",
+            "metformin",
+            "repaglinide",
+            "nateglinide",
+            "chlorpropamide",
+            "glimepiride",
+            "acetohexamide",
+            "glipizide",
+            "glyburide",
+            "tolbutamide",
+            "pioglitazone",
+            "rosiglitazone",
+            "acarbose",
+            "miglitol",
+            "troglitazone",
+            "tolazamide",
+            "examide",
+            "citoglipton",
+            "insulin",
+            "glyburide-metformin",
+            "glipizide-metformin",
+            "glimepiride-pioglitazone",
+            "metformin-rosiglitazone",
+            "metformin-pioglitazone",
+            "change",
+            "diabetesMed"
+          ],
+          "filename": "diabetic_data.csv",
+          "id": "diabetes-130-us-hospitals",
+          "id_column": "encounter_id",
+          "preprocessing": {
+            "categorical": [
+              "race",
+              "gender",
+              "age",
+              "weight",
+              "admission_type_id",
+              "discharge_disposition_id",
+              "admission_source_id",
+              "payer_code",
+              "medical_specialty",
+              "diag_1",
+              "diag_2",
+              "diag_3",
+              "max_glu_serum",
+              "A1Cresult",
+              "metformin",
+              "repaglinide",
+              "nateglinide",
+              "chlorpropamide",
+              "glimepiride",
+              "acetohexamide",
+              "glipizide",
+              "glyburide",
+              "tolbutamide",
+              "pioglitazone",
+              "rosiglitazone",
+              "acarbose",
+              "miglitol",
+              "troglitazone",
+              "tolazamide",
+              "examide",
+              "citoglipton",
+              "insulin",
+              "glyburide-metformin",
+              "glipizide-metformin",
+              "glimepiride-pioglitazone",
+              "metformin-rosiglitazone",
+              "metformin-pioglitazone",
+              "change",
+              "diabetesMed"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              "",
+              "?"
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "onehot_min_frequency": 50,
+            "scaling": "standard"
+          },
+          "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+          "target": "readmitted",
+          "version": "sha256-0689e7ec0312"
+        },
+        "partition": {
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 3,
+          "strategy": "RANDOM",
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "backward_elimination",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "grouped",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.014490665494508689,
+          "sample_sd": 0.006315571462702238
+        },
+        "macro_f1": {
+          "mean": -0.029090859097429738,
+          "sample_sd": 0.015831656379788554
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "NO",
+            ">30",
+            "<30"
+          ],
+          "csv": {
+            "delimiter": ",",
+            "group_column": "patient_nbr",
+            "ignored_columns": [
+              "patient_nbr"
+            ]
+          },
+          "features": [
+            "race",
+            "gender",
+            "age",
+            "weight",
+            "admission_type_id",
+            "discharge_disposition_id",
+            "admission_source_id",
+            "time_in_hospital",
+            "payer_code",
+            "medical_specialty",
+            "num_lab_procedures",
+            "num_procedures",
+            "num_medications",
+            "number_outpatient",
+            "number_emergency",
+            "number_inpatient",
+            "diag_1",
+            "diag_2",
+            "diag_3",
+            "number_diagnoses",
+            "max_glu_serum",
+            "A1Cresult",
+            "metformin",
+            "repaglinide",
+            "nateglinide",
+            "chlorpropamide",
+            "glimepiride",
+            "acetohexamide",
+            "glipizide",
+            "glyburide",
+            "tolbutamide",
+            "pioglitazone",
+            "rosiglitazone",
+            "acarbose",
+            "miglitol",
+            "troglitazone",
+            "tolazamide",
+            "examide",
+            "citoglipton",
+            "insulin",
+            "glyburide-metformin",
+            "glipizide-metformin",
+            "glimepiride-pioglitazone",
+            "metformin-rosiglitazone",
+            "metformin-pioglitazone",
+            "change",
+            "diabetesMed"
+          ],
+          "filename": "diabetic_data.csv",
+          "id": "diabetes-130-us-hospitals",
+          "id_column": "encounter_id",
+          "preprocessing": {
+            "categorical": [
+              "race",
+              "gender",
+              "age",
+              "weight",
+              "admission_type_id",
+              "discharge_disposition_id",
+              "admission_source_id",
+              "payer_code",
+              "medical_specialty",
+              "diag_1",
+              "diag_2",
+              "diag_3",
+              "max_glu_serum",
+              "A1Cresult",
+              "metformin",
+              "repaglinide",
+              "nateglinide",
+              "chlorpropamide",
+              "glimepiride",
+              "acetohexamide",
+              "glipizide",
+              "glyburide",
+              "tolbutamide",
+              "pioglitazone",
+              "rosiglitazone",
+              "acarbose",
+              "miglitol",
+              "troglitazone",
+              "tolazamide",
+              "examide",
+              "citoglipton",
+              "insulin",
+              "glyburide-metformin",
+              "glipizide-metformin",
+              "glimepiride-pioglitazone",
+              "metformin-rosiglitazone",
+              "metformin-pioglitazone",
+              "change",
+              "diabetesMed"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              "",
+              "?"
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "mean",
+            "onehot_min_frequency": 50,
+            "scaling": "standard"
+          },
+          "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+          "target": "readmitted",
+          "version": "sha256-0689e7ec0312"
+        },
+        "partition": {
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 3,
+          "strategy": "RANDOM",
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "threshold",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "grouped",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.014506976579522083,
+          "sample_sd": 0.006340960882045538
+        },
+        "macro_f1": {
+          "mean": -0.04061937014820984,
+          "sample_sd": 0.03577441132472329
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "accuracy": -0.021041299667253877,
+      "macro_f1": -0.047319505681594154,
+      "reference_arm": "central",
+      "reference_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+      "rule": "backward_elimination",
+      "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.021041299667253877,
+      "macro_f1": -0.047319505681594154,
+      "reference_arm": "central",
+      "reference_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+      "rule": "best_party",
+      "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.021041299667253877,
+      "macro_f1": -0.047319505681594154,
+      "reference_arm": "central",
+      "reference_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+      "rule": "cost_aware",
+      "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.021041299667253877,
+      "macro_f1": -0.047319505681594154,
+      "reference_arm": "central",
+      "reference_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+      "rule": "diversity_selection",
+      "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.028234488158152327,
+      "macro_f1": -0.09942342001775162,
+      "reference_arm": "central",
+      "reference_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+      "rule": "dynamic_selection",
+      "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.02109023292229406,
+      "macro_f1": -0.08190503883393446,
+      "reference_arm": "central",
+      "reference_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+      "rule": "equal_weights",
+      "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.021041299667253877,
+      "macro_f1": -0.047319505681594154,
+      "reference_arm": "central",
+      "reference_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+      "rule": "exhaustive_selection",
+      "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.021041299667253877,
+      "macro_f1": -0.047319505681594154,
+      "reference_arm": "central",
+      "reference_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+      "rule": "forward_selection",
+      "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.018496770405167395,
+      "macro_f1": -0.06925626091269221,
+      "reference_arm": "central",
+      "reference_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+      "rule": "learned_weights",
+      "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.0020062634566452298,
+      "macro_f1": 0.00012085602646999538,
+      "reference_arm": "central",
+      "reference_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+      "rule": "stacking",
+      "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.02109023292229406,
+      "macro_f1": -0.08190503883393446,
+      "reference_arm": "central",
+      "reference_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+      "rule": "threshold",
+      "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.021041299667253877,
+      "macro_f1": -0.047319505681594154,
+      "reference_arm": "central",
+      "reference_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+      "rule": "top_k",
+      "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.008439859829228569,
+      "macro_f1": -0.018781263238138335,
+      "reference_arm": "central",
+      "reference_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+      "rule": "backward_elimination",
+      "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.008439859829228569,
+      "macro_f1": -0.018781263238138335,
+      "reference_arm": "central",
+      "reference_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+      "rule": "best_party",
+      "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.008439859829228569,
+      "macro_f1": -0.018781263238138335,
+      "reference_arm": "central",
+      "reference_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+      "rule": "cost_aware",
+      "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.008439859829228569,
+      "macro_f1": -0.018781263238138335,
+      "reference_arm": "central",
+      "reference_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+      "rule": "diversity_selection",
+      "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.024085681851833574,
+      "macro_f1": -0.09177339498356979,
+      "reference_arm": "central",
+      "reference_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+      "rule": "dynamic_selection",
+      "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.015892601549775454,
+      "macro_f1": -0.07142869882652858,
+      "reference_arm": "central",
+      "reference_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+      "rule": "equal_weights",
+      "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.008439859829228569,
+      "macro_f1": -0.018781263238138335,
+      "reference_arm": "central",
+      "reference_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+      "rule": "exhaustive_selection",
+      "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.008439859829228569,
+      "macro_f1": -0.018781263238138335,
+      "reference_arm": "central",
+      "reference_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+      "rule": "forward_selection",
+      "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.007551453531415064,
+      "macro_f1": -0.024946523079330207,
+      "reference_arm": "central",
+      "reference_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+      "rule": "learned_weights",
+      "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.001332609446720312,
+      "macro_f1": 0.0016003889084263978,
+      "reference_arm": "central",
+      "reference_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+      "rule": "stacking",
+      "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.008439859829228569,
+      "macro_f1": -0.018781263238138335,
+      "reference_arm": "central",
+      "reference_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+      "rule": "threshold",
+      "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.008439859829228569,
+      "macro_f1": -0.018781263238138335,
+      "reference_arm": "central",
+      "reference_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+      "rule": "top_k",
+      "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.033127813662164884,
+      "macro_f1": -0.06089601077967288,
+      "reference_arm": "central",
+      "reference_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+      "rule": null,
+      "run_id": "268ec1f986f2782602afed9a48c3673d088f83e19558ddff9a38fce03e36a7ff",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.03415428656038699,
+      "macro_f1": -0.06725487777348949,
+      "reference_arm": "central",
+      "reference_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+      "rule": null,
+      "run_id": "46382a7ff217d8b64de96deb9b1685acb7f4fbbc7df568d82db2cc0f101566f7",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.01399083698704362,
+      "macro_f1": -0.021171808372556722,
+      "reference_arm": "central",
+      "reference_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+      "rule": "backward_elimination",
+      "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.01399083698704362,
+      "macro_f1": -0.021171808372556722,
+      "reference_arm": "central",
+      "reference_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+      "rule": "best_party",
+      "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.01399083698704362,
+      "macro_f1": -0.021171808372556722,
+      "reference_arm": "central",
+      "reference_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+      "rule": "cost_aware",
+      "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.01399083698704362,
+      "macro_f1": -0.021171808372556722,
+      "reference_arm": "central",
+      "reference_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+      "rule": "diversity_selection",
+      "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.029361052268584653,
+      "macro_f1": -0.09639923127303329,
+      "reference_arm": "central",
+      "reference_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+      "rule": "dynamic_selection",
+      "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.02251342430661607,
+      "macro_f1": -0.07910777817660108,
+      "reference_arm": "central",
+      "reference_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+      "rule": "equal_weights",
+      "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.01399083698704362,
+      "macro_f1": -0.021171808372556722,
+      "reference_arm": "central",
+      "reference_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+      "rule": "exhaustive_selection",
+      "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.01399083698704362,
+      "macro_f1": -0.021171808372556722,
+      "reference_arm": "central",
+      "reference_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+      "rule": "forward_selection",
+      "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.013793782944972577,
+      "macro_f1": -0.04415668148927798,
+      "reference_arm": "central",
+      "reference_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+      "rule": "learned_weights",
+      "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.004729297009704814,
+      "macro_f1": 0.0022708668209019955,
+      "reference_arm": "central",
+      "reference_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+      "rule": "stacking",
+      "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.01399083698704362,
+      "macro_f1": -0.021171808372556722,
+      "reference_arm": "central",
+      "reference_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+      "rule": "threshold",
+      "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.01399083698704362,
+      "macro_f1": -0.021171808372556722,
+      "reference_arm": "central",
+      "reference_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+      "rule": "top_k",
+      "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.03078969407359966,
+      "macro_f1": -0.06863634771185328,
+      "reference_arm": "central",
+      "reference_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+      "rule": null,
+      "run_id": "f6d7077a5802c2fae2c0f5cdc86380f673e3685ba24a969b64bc450ac12376c1",
+      "status": "paired"
+    }
+  ],
+  "runs": {
+    "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f": {
+      "arm": "party_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "diabetes-130-us-hospitals",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "fusion_rules": [
+        "backward_elimination",
+        "best_party",
+        "cost_aware",
+        "diversity_selection",
+        "dynamic_selection",
+        "equal_weights",
+        "exhaustive_selection",
+        "forward_selection",
+        "learned_weights",
+        "stacking",
+        "threshold",
+        "top_k"
+      ],
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 3,
+        "strategy": "RANDOM",
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.5689057687870641,
+        "cross_party_interaction_ratio": 0.6065723066220745,
+        "cross_party_mutual_information_ratio": 0.47805484492064526,
+        "feature_balance": 0.8073738040980518,
+        "information_balance": 0.865545094058371,
+        "information_target_deviation": null,
+        "inter_party_correlation": 0.008503035881995765,
+        "intra_party_correlation": 0.007550767303154877,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 11.792488708000747,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": false
+      },
+      "phases": [
+        {
+          "attempt_id": "c59b9cbc30124ee3956851fa1a177b4d",
+          "cpu_seconds": 0.6909240000000008,
+          "phase": "preparation",
+          "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+          "started_utc": "2026-12-21T15:35:06.723797+00:00",
+          "status": "ok",
+          "wall_seconds": 0.705285082993214
+        },
+        {
+          "attempt_id": "c59b9cbc30124ee3956851fa1a177b4d",
+          "cpu_seconds": 12.993025000000001,
+          "phase": "partition",
+          "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+          "started_utc": "2026-12-21T15:35:07.429534+00:00",
+          "status": "ok",
+          "wall_seconds": 13.280191875004675
+        },
+        {
+          "attempt_id": "c59b9cbc30124ee3956851fa1a177b4d",
+          "cpu_seconds": 11.221448000000002,
+          "phase": "fit",
+          "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+          "started_utc": "2026-12-21T15:35:20.710061+00:00",
+          "status": "ok",
+          "wall_seconds": 11.345833916013362
+        },
+        {
+          "attempt_id": "c59b9cbc30124ee3956851fa1a177b4d",
+          "cpu_seconds": 0.5889430000000004,
+          "phase": "selection_scores",
+          "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+          "started_utc": "2026-12-21T15:35:32.056116+00:00",
+          "status": "ok",
+          "wall_seconds": 0.6173631659912644
+        },
+        {
+          "attempt_id": "c59b9cbc30124ee3956851fa1a177b4d",
+          "cpu_seconds": 1.6816959999999952,
+          "phase": "fusion",
+          "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+          "started_utc": "2026-12-21T15:35:32.673656+00:00",
+          "status": "ok",
+          "wall_seconds": 1.6931660419941181
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/diabetes-130-us-hospitals/p132/runs/1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f/c59b9cbc30124ee3956851fa1a177b4d",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.5677236249755334,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9860,
+                1153,
+                11
+              ],
+              [
+                5493,
+                1723,
+                27
+              ],
+              [
+                1537,
+                613,
+                19
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3482074365512459,
+            "n_test": 20436,
+            "per_class": {
+              "<30": {
+                "f1": 0.017070979335130278,
+                "recall": 0.00875979714153988,
+                "support": 2169
+              },
+              ">30": {
+                "f1": 0.32109578829668284,
+                "recall": 0.23788485434212342,
+                "support": 7243
+              },
+              "NO": {
+                "f1": 0.7064555420219245,
+                "recall": 0.8944121915820029,
+                "support": 11024
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.10452566599997226,
+          "rule": "backward_elimination",
+          "test_cases_sha256": "94ab7b2247ec6e13488e133d2e64761ddfa5e2164b743b3a7750453403e0320e"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5677236249755334,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9860,
+                1153,
+                11
+              ],
+              [
+                5493,
+                1723,
+                27
+              ],
+              [
+                1537,
+                613,
+                19
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3482074365512459,
+            "n_test": 20436,
+            "per_class": {
+              "<30": {
+                "f1": 0.017070979335130278,
+                "recall": 0.00875979714153988,
+                "support": 2169
+              },
+              ">30": {
+                "f1": 0.32109578829668284,
+                "recall": 0.23788485434212342,
+                "support": 7243
+              },
+              "NO": {
+                "f1": 0.7064555420219245,
+                "recall": 0.8944121915820029,
+                "support": 11024
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.10322141699725762,
+          "rule": "best_party",
+          "test_cases_sha256": "94ab7b2247ec6e13488e133d2e64761ddfa5e2164b743b3a7750453403e0320e"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5677236249755334,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9860,
+                1153,
+                11
+              ],
+              [
+                5493,
+                1723,
+                27
+              ],
+              [
+                1537,
+                613,
+                19
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3482074365512459,
+            "n_test": 20436,
+            "per_class": {
+              "<30": {
+                "f1": 0.017070979335130278,
+                "recall": 0.00875979714153988,
+                "support": 2169
+              },
+              ">30": {
+                "f1": 0.32109578829668284,
+                "recall": 0.23788485434212342,
+                "support": 7243
+              },
+              "NO": {
+                "f1": 0.7064555420219245,
+                "recall": 0.8944121915820029,
+                "support": 11024
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.10189229100069497,
+          "rule": "cost_aware",
+          "test_cases_sha256": "94ab7b2247ec6e13488e133d2e64761ddfa5e2164b743b3a7750453403e0320e"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5677236249755334,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9860,
+                1153,
+                11
+              ],
+              [
+                5493,
+                1723,
+                27
+              ],
+              [
+                1537,
+                613,
+                19
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3482074365512459,
+            "n_test": 20436,
+            "per_class": {
+              "<30": {
+                "f1": 0.017070979335130278,
+                "recall": 0.00875979714153988,
+                "support": 2169
+              },
+              ">30": {
+                "f1": 0.32109578829668284,
+                "recall": 0.23788485434212342,
+                "support": 7243
+              },
+              "NO": {
+                "f1": 0.7064555420219245,
+                "recall": 0.8944121915820029,
+                "support": 11024
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.1021205829893006,
+          "rule": "diversity_selection",
+          "test_cases_sha256": "94ab7b2247ec6e13488e133d2e64761ddfa5e2164b743b3a7750453403e0320e"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.560530436484635,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                10702,
+                321,
+                1
+              ],
+              [
+                6489,
+                750,
+                4
+              ],
+              [
+                1904,
+                262,
+                3
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.29610352221508845,
+            "n_test": 20436,
+            "per_class": {
+              "<30": {
+                "f1": 0.002756086357372531,
+                "recall": 0.0013831258644536654,
+                "support": 2169
+              },
+              ">30": {
+                "f1": 0.17490671641791045,
+                "recall": 0.10354825348612454,
+                "support": 7243
+              },
+              "NO": {
+                "f1": 0.7106477638699824,
+                "recall": 0.9707910014513788,
+                "support": 11024
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.3721770000120159,
+          "rule": "dynamic_selection",
+          "test_cases_sha256": "94ab7b2247ec6e13488e133d2e64761ddfa5e2164b743b3a7750453403e0320e"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5676746917204932,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                10569,
+                455,
+                0
+              ],
+              [
+                6211,
+                1032,
+                0
+              ],
+              [
+                1803,
+                366,
+                0
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3136219033989056,
+            "n_test": 20436,
+            "per_class": {
+              "<30": {
+                "f1": 0.0,
+                "recall": 0.0,
+                "support": 2169
+              },
+              ">30": {
+                "f1": 0.22691292875989447,
+                "recall": 0.14248239679690736,
+                "support": 7243
+              },
+              "NO": {
+                "f1": 0.7139527814368224,
+                "recall": 0.9587264150943396,
+                "support": 11024
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.36757945800491143,
+          "rule": "equal_weights",
+          "test_cases_sha256": "94ab7b2247ec6e13488e133d2e64761ddfa5e2164b743b3a7750453403e0320e"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5677236249755334,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9860,
+                1153,
+                11
+              ],
+              [
+                5493,
+                1723,
+                27
+              ],
+              [
+                1537,
+                613,
+                19
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3482074365512459,
+            "n_test": 20436,
+            "per_class": {
+              "<30": {
+                "f1": 0.017070979335130278,
+                "recall": 0.00875979714153988,
+                "support": 2169
+              },
+              ">30": {
+                "f1": 0.32109578829668284,
+                "recall": 0.23788485434212342,
+                "support": 7243
+              },
+              "NO": {
+                "f1": 0.7064555420219245,
+                "recall": 0.8944121915820029,
+                "support": 11024
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.10208433399384376,
+          "rule": "exhaustive_selection",
+          "test_cases_sha256": "94ab7b2247ec6e13488e133d2e64761ddfa5e2164b743b3a7750453403e0320e"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5677236249755334,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9860,
+                1153,
+                11
+              ],
+              [
+                5493,
+                1723,
+                27
+              ],
+              [
+                1537,
+                613,
+                19
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3482074365512459,
+            "n_test": 20436,
+            "per_class": {
+              "<30": {
+                "f1": 0.017070979335130278,
+                "recall": 0.00875979714153988,
+                "support": 2169
+              },
+              ">30": {
+                "f1": 0.32109578829668284,
+                "recall": 0.23788485434212342,
+                "support": 7243
+              },
+              "NO": {
+                "f1": 0.7064555420219245,
+                "recall": 0.8944121915820029,
+                "support": 11024
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.0982657919958001,
+          "rule": "forward_selection",
+          "test_cases_sha256": "94ab7b2247ec6e13488e133d2e64761ddfa5e2164b743b3a7750453403e0320e"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5702681542376199,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                10402,
+                621,
+                1
+              ],
+              [
+                5993,
+                1248,
+                2
+              ],
+              [
+                1723,
+                442,
+                4
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.32627068132014786,
+            "n_test": 20436,
+            "per_class": {
+              "<30": {
+                "f1": 0.003676470588235294,
+                "recall": 0.0018441678192715537,
+                "support": 2169
+              },
+              ">30": {
+                "f1": 0.2612518316935315,
+                "recall": 0.17230429380091122,
+                "support": 7243
+              },
+              "NO": {
+                "f1": 0.7138837416786769,
+                "recall": 0.943577648766328,
+                "support": 11024
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.36233370899572037,
+          "rule": "learned_weights",
+          "test_cases_sha256": "94ab7b2247ec6e13488e133d2e64761ddfa5e2164b743b3a7750453403e0320e"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5867586611861421,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9152,
+                1843,
+                29
+              ],
+              [
+                4403,
+                2793,
+                47
+              ],
+              [
+                1261,
+                862,
+                46
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.39564779825931007,
+            "n_test": 20436,
+            "per_class": {
+              "<30": {
+                "f1": 0.04015713662156264,
+                "recall": 0.02120792992162287,
+                "support": 2169
+              },
+              ">30": {
+                "f1": 0.43842712502943254,
+                "recall": 0.38561369598232775,
+                "support": 7243
+              },
+              "NO": {
+                "f1": 0.708359133126935,
+                "recall": 0.8301886792452831,
+                "support": 11024
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.36190612500649877,
+          "rule": "stacking",
+          "test_cases_sha256": "94ab7b2247ec6e13488e133d2e64761ddfa5e2164b743b3a7750453403e0320e"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5676746917204932,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                10569,
+                455,
+                0
+              ],
+              [
+                6211,
+                1032,
+                0
+              ],
+              [
+                1803,
+                366,
+                0
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3136219033989056,
+            "n_test": 20436,
+            "per_class": {
+              "<30": {
+                "f1": 0.0,
+                "recall": 0.0,
+                "support": 2169
+              },
+              ">30": {
+                "f1": 0.22691292875989447,
+                "recall": 0.14248239679690736,
+                "support": 7243
+              },
+              "NO": {
+                "f1": 0.7139527814368224,
+                "recall": 0.9587264150943396,
+                "support": 11024
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.35588554199784994,
+          "rule": "threshold",
+          "test_cases_sha256": "94ab7b2247ec6e13488e133d2e64761ddfa5e2164b743b3a7750453403e0320e"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5677236249755334,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9860,
+                1153,
+                11
+              ],
+              [
+                5493,
+                1723,
+                27
+              ],
+              [
+                1537,
+                613,
+                19
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3482074365512459,
+            "n_test": 20436,
+            "per_class": {
+              "<30": {
+                "f1": 0.017070979335130278,
+                "recall": 0.00875979714153988,
+                "support": 2169
+              },
+              ">30": {
+                "f1": 0.32109578829668284,
+                "recall": 0.23788485434212342,
+                "support": 7243
+              },
+              "NO": {
+                "f1": 0.7064555420219245,
+                "recall": 0.8944121915820029,
+                "support": 11024
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.09849049999320414,
+          "rule": "top_k",
+          "test_cases_sha256": "94ab7b2247ec6e13488e133d2e64761ddfa5e2164b743b3a7750453403e0320e"
+        }
+      ],
+      "run_id": "1d22e4482e877cdb7974306fb2e85ecd68c03a5392ddefbbf0e42af8b59f484f",
+      "seed": 42,
+      "selected_fusion_rule": "stacking",
+      "skipped_fusion_rules": {},
+      "split_sha256": "aa9b6c4e3d7bab785d5e5878f2b88e543c1e3bafbf0f2fb172f69afa3e8bc040",
+      "status": "complete",
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978": {
+      "arm": "party_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "diabetes-130-us-hospitals",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "fusion_rules": [
+        "backward_elimination",
+        "best_party",
+        "cost_aware",
+        "diversity_selection",
+        "dynamic_selection",
+        "equal_weights",
+        "exhaustive_selection",
+        "forward_selection",
+        "learned_weights",
+        "stacking",
+        "threshold",
+        "top_k"
+      ],
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 3,
+        "strategy": "RANDOM",
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.5522461725479657,
+        "cross_party_interaction_ratio": 0.6613940467658753,
+        "cross_party_mutual_information_ratio": 0.4782094602982634,
+        "feature_balance": 0.7948446624462974,
+        "information_balance": 0.8418217651222804,
+        "information_target_deviation": null,
+        "inter_party_correlation": 0.00852109943031246,
+        "intra_party_correlation": 0.007765114729823651,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 10.979605582993827,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": false
+      },
+      "phases": [
+        {
+          "attempt_id": "b97ae58eec3648d4adbad224c7387e85",
+          "cpu_seconds": 0.670931000000003,
+          "phase": "preparation",
+          "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+          "started_utc": "2026-12-21T15:35:54.051303+00:00",
+          "status": "ok",
+          "wall_seconds": 0.6720343329943717
+        },
+        {
+          "attempt_id": "b97ae58eec3648d4adbad224c7387e85",
+          "cpu_seconds": 12.393871999999995,
+          "phase": "partition",
+          "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+          "started_utc": "2026-12-21T15:35:54.723651+00:00",
+          "status": "ok",
+          "wall_seconds": 12.433818915989832
+        },
+        {
+          "attempt_id": "b97ae58eec3648d4adbad224c7387e85",
+          "cpu_seconds": 11.330275,
+          "phase": "fit",
+          "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+          "started_utc": "2026-12-21T15:36:07.157630+00:00",
+          "status": "ok",
+          "wall_seconds": 11.366744957995252
+        },
+        {
+          "attempt_id": "b97ae58eec3648d4adbad224c7387e85",
+          "cpu_seconds": 0.5539820000000049,
+          "phase": "selection_scores",
+          "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+          "started_utc": "2026-12-21T15:36:18.524591+00:00",
+          "status": "ok",
+          "wall_seconds": 0.5701120000012452
+        },
+        {
+          "attempt_id": "b97ae58eec3648d4adbad224c7387e85",
+          "cpu_seconds": 1.680687000000006,
+          "phase": "fusion",
+          "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+          "started_utc": "2026-12-21T15:36:19.094864+00:00",
+          "status": "ok",
+          "wall_seconds": 1.6869275829958497
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/diabetes-130-us-hospitals/p132/runs/25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978/b97ae58eec3648d4adbad224c7387e85",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.5817580573515622,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9569,
+                1422,
+                16
+              ],
+              [
+                4783,
+                2177,
+                47
+              ],
+              [
+                1413,
+                793,
+                41
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.37723114744134406,
+            "n_test": 20261,
+            "per_class": {
+              "<30": {
+                "f1": 0.03487877498936623,
+                "recall": 0.01824655095683133,
+                "support": 2247
+              },
+              ">30": {
+                "f1": 0.3819633301166769,
+                "recall": 0.3106893106893107,
+                "support": 7007
+              },
+              "NO": {
+                "f1": 0.714851337217989,
+                "recall": 0.8693558644498955,
+                "support": 11007
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.1450218750105705,
+          "rule": "backward_elimination",
+          "test_cases_sha256": "e37a92549554ba84d51efd7d8d3b6631ca9ffb42ddd2ace3a4bc06ca22ba4611"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5817580573515622,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9569,
+                1422,
+                16
+              ],
+              [
+                4783,
+                2177,
+                47
+              ],
+              [
+                1413,
+                793,
+                41
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.37723114744134406,
+            "n_test": 20261,
+            "per_class": {
+              "<30": {
+                "f1": 0.03487877498936623,
+                "recall": 0.01824655095683133,
+                "support": 2247
+              },
+              ">30": {
+                "f1": 0.3819633301166769,
+                "recall": 0.3106893106893107,
+                "support": 7007
+              },
+              "NO": {
+                "f1": 0.714851337217989,
+                "recall": 0.8693558644498955,
+                "support": 11007
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.14141395800106693,
+          "rule": "best_party",
+          "test_cases_sha256": "e37a92549554ba84d51efd7d8d3b6631ca9ffb42ddd2ace3a4bc06ca22ba4611"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5817580573515622,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9569,
+                1422,
+                16
+              ],
+              [
+                4783,
+                2177,
+                47
+              ],
+              [
+                1413,
+                793,
+                41
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.37723114744134406,
+            "n_test": 20261,
+            "per_class": {
+              "<30": {
+                "f1": 0.03487877498936623,
+                "recall": 0.01824655095683133,
+                "support": 2247
+              },
+              ">30": {
+                "f1": 0.3819633301166769,
+                "recall": 0.3106893106893107,
+                "support": 7007
+              },
+              "NO": {
+                "f1": 0.714851337217989,
+                "recall": 0.8693558644498955,
+                "support": 11007
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.14668245799839497,
+          "rule": "cost_aware",
+          "test_cases_sha256": "e37a92549554ba84d51efd7d8d3b6631ca9ffb42ddd2ace3a4bc06ca22ba4611"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5817580573515622,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9569,
+                1422,
+                16
+              ],
+              [
+                4783,
+                2177,
+                47
+              ],
+              [
+                1413,
+                793,
+                41
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.37723114744134406,
+            "n_test": 20261,
+            "per_class": {
+              "<30": {
+                "f1": 0.03487877498936623,
+                "recall": 0.01824655095683133,
+                "support": 2247
+              },
+              ">30": {
+                "f1": 0.3819633301166769,
+                "recall": 0.3106893106893107,
+                "support": 7007
+              },
+              "NO": {
+                "f1": 0.714851337217989,
+                "recall": 0.8693558644498955,
+                "support": 11007
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.1450743750028778,
+          "rule": "diversity_selection",
+          "test_cases_sha256": "e37a92549554ba84d51efd7d8d3b6631ca9ffb42ddd2ace3a4bc06ca22ba4611"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5661122353289572,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                10628,
+                379,
+                0
+              ],
+              [
+                6166,
+                841,
+                0
+              ],
+              [
+                1933,
+                313,
+                1
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3042390156959126,
+            "n_test": 20261,
+            "per_class": {
+              "<30": {
+                "f1": 0.0008896797153024911,
+                "recall": 0.0004450378282153983,
+                "support": 2247
+              },
+              ">30": {
+                "f1": 0.19695550351288058,
+                "recall": 0.1200228343085486,
+                "support": 7007
+              },
+              "NO": {
+                "f1": 0.7148718638595547,
+                "recall": 0.9655673662214954,
+                "support": 11007
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.35796224999648985,
+          "rule": "dynamic_selection",
+          "test_cases_sha256": "e37a92549554ba84d51efd7d8d3b6631ca9ffb42ddd2ace3a4bc06ca22ba4611"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5743053156310153,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                10471,
+                536,
+                0
+              ],
+              [
+                5842,
+                1165,
+                0
+              ],
+              [
+                1826,
+                421,
+                0
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3245837118529538,
+            "n_test": 20261,
+            "per_class": {
+              "<30": {
+                "f1": 0.0,
+                "recall": 0.0,
+                "support": 2247
+              },
+              ">30": {
+                "f1": 0.2552305838536532,
+                "recall": 0.16626230911945197,
+                "support": 7007
+              },
+              "NO": {
+                "f1": 0.7185205517052082,
+                "recall": 0.9513037158172072,
+                "support": 11007
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.41050866700243205,
+          "rule": "equal_weights",
+          "test_cases_sha256": "e37a92549554ba84d51efd7d8d3b6631ca9ffb42ddd2ace3a4bc06ca22ba4611"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5817580573515622,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9569,
+                1422,
+                16
+              ],
+              [
+                4783,
+                2177,
+                47
+              ],
+              [
+                1413,
+                793,
+                41
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.37723114744134406,
+            "n_test": 20261,
+            "per_class": {
+              "<30": {
+                "f1": 0.03487877498936623,
+                "recall": 0.01824655095683133,
+                "support": 2247
+              },
+              ">30": {
+                "f1": 0.3819633301166769,
+                "recall": 0.3106893106893107,
+                "support": 7007
+              },
+              "NO": {
+                "f1": 0.714851337217989,
+                "recall": 0.8693558644498955,
+                "support": 11007
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.13605591699888464,
+          "rule": "exhaustive_selection",
+          "test_cases_sha256": "e37a92549554ba84d51efd7d8d3b6631ca9ffb42ddd2ace3a4bc06ca22ba4611"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5817580573515622,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9569,
+                1422,
+                16
+              ],
+              [
+                4783,
+                2177,
+                47
+              ],
+              [
+                1413,
+                793,
+                41
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.37723114744134406,
+            "n_test": 20261,
+            "per_class": {
+              "<30": {
+                "f1": 0.03487877498936623,
+                "recall": 0.01824655095683133,
+                "support": 2247
+              },
+              ">30": {
+                "f1": 0.3819633301166769,
+                "recall": 0.3106893106893107,
+                "support": 7007
+              },
+              "NO": {
+                "f1": 0.714851337217989,
+                "recall": 0.8693558644498955,
+                "support": 11007
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.1447864999936428,
+          "rule": "forward_selection",
+          "test_cases_sha256": "e37a92549554ba84d51efd7d8d3b6631ca9ffb42ddd2ace3a4bc06ca22ba4611"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5826464636493757,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9715,
+                1281,
+                11
+              ],
+              [
+                4916,
+                2061,
+                30
+              ],
+              [
+                1463,
+                755,
+                29
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3710658876001522,
+            "n_test": 20261,
+            "per_class": {
+              "<30": {
+                "f1": 0.025032369443245578,
+                "recall": 0.01290609701824655,
+                "support": 2247
+              },
+              ">30": {
+                "f1": 0.37121757925072046,
+                "recall": 0.2941344369915799,
+                "support": 7007
+              },
+              "NO": {
+                "f1": 0.7169477141064905,
+                "recall": 0.882620150813119,
+                "support": 11007
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.3699172920023557,
+          "rule": "learned_weights",
+          "test_cases_sha256": "e37a92549554ba84d51efd7d8d3b6631ca9ffb42ddd2ace3a4bc06ca22ba4611"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5888653077340704,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9189,
+                1794,
+                24
+              ],
+              [
+                4267,
+                2688,
+                52
+              ],
+              [
+                1283,
+                910,
+                54
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3976127995879088,
+            "n_test": 20261,
+            "per_class": {
+              "<30": {
+                "f1": 0.045435422801851075,
+                "recall": 0.02403204272363151,
+                "support": 2247
+              },
+              ">30": {
+                "f1": 0.4335833534962497,
+                "recall": 0.3836163836163836,
+                "support": 7007
+              },
+              "NO": {
+                "f1": 0.7138196224656257,
+                "recall": 0.8348323793949305,
+                "support": 11007
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.388967999999295,
+          "rule": "stacking",
+          "test_cases_sha256": "e37a92549554ba84d51efd7d8d3b6631ca9ffb42ddd2ace3a4bc06ca22ba4611"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5817580573515622,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9569,
+                1422,
+                16
+              ],
+              [
+                4783,
+                2177,
+                47
+              ],
+              [
+                1413,
+                793,
+                41
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.37723114744134406,
+            "n_test": 20261,
+            "per_class": {
+              "<30": {
+                "f1": 0.03487877498936623,
+                "recall": 0.01824655095683133,
+                "support": 2247
+              },
+              ">30": {
+                "f1": 0.3819633301166769,
+                "recall": 0.3106893106893107,
+                "support": 7007
+              },
+              "NO": {
+                "f1": 0.714851337217989,
+                "recall": 0.8693558644498955,
+                "support": 11007
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.1483375419920776,
+          "rule": "threshold",
+          "test_cases_sha256": "e37a92549554ba84d51efd7d8d3b6631ca9ffb42ddd2ace3a4bc06ca22ba4611"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5817580573515622,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9569,
+                1422,
+                16
+              ],
+              [
+                4783,
+                2177,
+                47
+              ],
+              [
+                1413,
+                793,
+                41
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.37723114744134406,
+            "n_test": 20261,
+            "per_class": {
+              "<30": {
+                "f1": 0.03487877498936623,
+                "recall": 0.01824655095683133,
+                "support": 2247
+              },
+              ">30": {
+                "f1": 0.3819633301166769,
+                "recall": 0.3106893106893107,
+                "support": 7007
+              },
+              "NO": {
+                "f1": 0.714851337217989,
+                "recall": 0.8693558644498955,
+                "support": 11007
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.14677208299690392,
+          "rule": "top_k",
+          "test_cases_sha256": "e37a92549554ba84d51efd7d8d3b6631ca9ffb42ddd2ace3a4bc06ca22ba4611"
+        }
+      ],
+      "run_id": "25bf81263ef452c21359885e08c40167b3f794ba80830746cb1908624712c978",
+      "seed": 123,
+      "selected_fusion_rule": "stacking",
+      "skipped_fusion_rules": {},
+      "split_sha256": "6e9e03f8b16903ba2b64b0e1e7443f475ae1b5344d33d1bf175eca496527f6a3",
+      "status": "complete",
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "268ec1f986f2782602afed9a48c3673d088f83e19558ddff9a38fce03e36a7ff": {
+      "arm": "label_holder_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "diabetes-130-us-hospitals",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 3,
+        "strategy": "RANDOM",
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.5689057687870641,
+        "cross_party_interaction_ratio": 0.6065723066220745,
+        "cross_party_mutual_information_ratio": 0.47805484492064526,
+        "feature_balance": 0.8073738040980518,
+        "information_balance": 0.865545094058371,
+        "information_target_deviation": null,
+        "inter_party_correlation": 0.008503035881995765,
+        "intra_party_correlation": 0.007550767303154877,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 0.03800458399928175,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": true
+      },
+      "phases": [
+        {
+          "attempt_id": "b8b58c019c68474db43194b475aa0d0d",
+          "cpu_seconds": 0.7355739999999997,
+          "phase": "preparation",
+          "run_id": "268ec1f986f2782602afed9a48c3673d088f83e19558ddff9a38fce03e36a7ff",
+          "started_utc": "2026-12-21T15:35:34.436081+00:00",
+          "status": "ok",
+          "wall_seconds": 0.7377956660056952
+        },
+        {
+          "attempt_id": "b8b58c019c68474db43194b475aa0d0d",
+          "cpu_seconds": 1.6575650000000053,
+          "phase": "partition",
+          "run_id": "268ec1f986f2782602afed9a48c3673d088f83e19558ddff9a38fce03e36a7ff",
+          "started_utc": "2026-12-21T15:35:35.174336+00:00",
+          "status": "ok",
+          "wall_seconds": 1.6886815829930129
+        },
+        {
+          "attempt_id": "b8b58c019c68474db43194b475aa0d0d",
+          "cpu_seconds": 0.011740000000003192,
+          "phase": "fit",
+          "run_id": "268ec1f986f2782602afed9a48c3673d088f83e19558ddff9a38fce03e36a7ff",
+          "started_utc": "2026-12-21T15:35:36.863105+00:00",
+          "status": "ok",
+          "wall_seconds": 0.011746000003768131
+        },
+        {
+          "attempt_id": "b8b58c019c68474db43194b475aa0d0d",
+          "cpu_seconds": 0.18186299999999989,
+          "phase": "inference",
+          "run_id": "268ec1f986f2782602afed9a48c3673d088f83e19558ddff9a38fce03e36a7ff",
+          "started_utc": "2026-12-21T15:35:36.874919+00:00",
+          "status": "ok",
+          "wall_seconds": 0.18378095800289884
+        },
+        {
+          "attempt_id": "b8b58c019c68474db43194b475aa0d0d",
+          "cpu_seconds": 0.11644199999999927,
+          "phase": "evaluation",
+          "run_id": "268ec1f986f2782602afed9a48c3673d088f83e19558ddff9a38fce03e36a7ff",
+          "started_utc": "2026-12-21T15:35:37.058946+00:00",
+          "status": "ok",
+          "wall_seconds": 0.11657199999899603
+        },
+        {
+          "attempt_id": "b8b58c019c68474db43194b475aa0d0d",
+          "cpu_seconds": 0.048253000000002544,
+          "phase": "persistence",
+          "run_id": "268ec1f986f2782602afed9a48c3673d088f83e19558ddff9a38fce03e36a7ff",
+          "started_utc": "2026-12-21T15:35:37.175732+00:00",
+          "status": "ok",
+          "wall_seconds": 0.04854854200675618
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/diabetes-130-us-hospitals/p132/runs/268ec1f986f2782602afed9a48c3673d088f83e19558ddff9a38fce03e36a7ff/b8b58c019c68474db43194b475aa0d0d",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.5556371109806224,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9870,
+                1135,
+                19
+              ],
+              [
+                5768,
+                1458,
+                17
+              ],
+              [
+                1695,
+                447,
+                27
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3346309314531672,
+            "n_test": 20436,
+            "per_class": {
+              "<30": {
+                "f1": 0.024193548387096774,
+                "recall": 0.012448132780082987,
+                "support": 2169
+              },
+              ">30": {
+                "f1": 0.2835748322473986,
+                "recall": 0.2012978047770261,
+                "support": 7243
+              },
+              "NO": {
+                "f1": 0.6961244137250062,
+                "recall": 0.8953193033381712,
+                "support": 11024
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "94ab7b2247ec6e13488e133d2e64761ddfa5e2164b743b3a7750453403e0320e"
+        }
+      ],
+      "run_id": "268ec1f986f2782602afed9a48c3673d088f83e19558ddff9a38fce03e36a7ff",
+      "seed": 42,
+      "split_sha256": "aa9b6c4e3d7bab785d5e5878f2b88e543c1e3bafbf0f2fb172f69afa3e8bc040",
+      "status": "complete",
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      },
+      "verified_copies": 1
+    },
+    "46382a7ff217d8b64de96deb9b1685acb7f4fbbc7df568d82db2cc0f101566f7": {
+      "arm": "label_holder_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "diabetes-130-us-hospitals",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 3,
+        "strategy": "RANDOM",
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.5522461725479657,
+        "cross_party_interaction_ratio": 0.6613940467658753,
+        "cross_party_mutual_information_ratio": 0.4782094602982634,
+        "feature_balance": 0.7948446624462974,
+        "information_balance": 0.8418217651222804,
+        "information_target_deviation": null,
+        "inter_party_correlation": 0.00852109943031246,
+        "intra_party_correlation": 0.007765114729823651,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 0.037047082994831726,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": true
+      },
+      "phases": [
+        {
+          "attempt_id": "600c1884836248df8a33263b40a45198",
+          "cpu_seconds": 0.7384580000000085,
+          "phase": "preparation",
+          "run_id": "46382a7ff217d8b64de96deb9b1685acb7f4fbbc7df568d82db2cc0f101566f7",
+          "started_utc": "2026-12-21T15:36:20.849566+00:00",
+          "status": "ok",
+          "wall_seconds": 0.7402156250027474
+        },
+        {
+          "attempt_id": "600c1884836248df8a33263b40a45198",
+          "cpu_seconds": 1.6373339999999956,
+          "phase": "partition",
+          "run_id": "46382a7ff217d8b64de96deb9b1685acb7f4fbbc7df568d82db2cc0f101566f7",
+          "started_utc": "2026-12-21T15:36:21.590134+00:00",
+          "status": "ok",
+          "wall_seconds": 1.6541106660006335
+        },
+        {
+          "attempt_id": "600c1884836248df8a33263b40a45198",
+          "cpu_seconds": 0.011149000000003184,
+          "phase": "fit",
+          "run_id": "46382a7ff217d8b64de96deb9b1685acb7f4fbbc7df568d82db2cc0f101566f7",
+          "started_utc": "2026-12-21T15:36:23.244345+00:00",
+          "status": "ok",
+          "wall_seconds": 0.011473083010059781
+        },
+        {
+          "attempt_id": "600c1884836248df8a33263b40a45198",
+          "cpu_seconds": 0.12827899999999204,
+          "phase": "inference",
+          "run_id": "46382a7ff217d8b64de96deb9b1685acb7f4fbbc7df568d82db2cc0f101566f7",
+          "started_utc": "2026-12-21T15:36:23.255900+00:00",
+          "status": "ok",
+          "wall_seconds": 0.12839129200438038
+        },
+        {
+          "attempt_id": "600c1884836248df8a33263b40a45198",
+          "cpu_seconds": 0.1227400000000074,
+          "phase": "evaluation",
+          "run_id": "46382a7ff217d8b64de96deb9b1685acb7f4fbbc7df568d82db2cc0f101566f7",
+          "started_utc": "2026-12-21T15:36:23.384500+00:00",
+          "status": "ok",
+          "wall_seconds": 0.12336004199460149
+        },
+        {
+          "attempt_id": "600c1884836248df8a33263b40a45198",
+          "cpu_seconds": 0.04803700000000788,
+          "phase": "persistence",
+          "run_id": "46382a7ff217d8b64de96deb9b1685acb7f4fbbc7df568d82db2cc0f101566f7",
+          "started_utc": "2026-12-21T15:36:23.508085+00:00",
+          "status": "ok",
+          "wall_seconds": 0.04944404200068675
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/diabetes-130-us-hospitals/p132/runs/46382a7ff217d8b64de96deb9b1685acb7f4fbbc7df568d82db2cc0f101566f7/600c1884836248df8a33263b40a45198",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.5560436306204037,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9803,
+                1204,
+                0
+              ],
+              [
+                5545,
+                1462,
+                0
+              ],
+              [
+                1816,
+                430,
+                1
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3287575329059929,
+            "n_test": 20261,
+            "per_class": {
+              "<30": {
+                "f1": 0.0008896797153024911,
+                "recall": 0.0004450378282153983,
+                "support": 2247
+              },
+              ">30": {
+                "f1": 0.28941898446006137,
+                "recall": 0.20864849436278007,
+                "support": 7007
+              },
+              "NO": {
+                "f1": 0.6959639345426147,
+                "recall": 0.8906150631416372,
+                "support": 11007
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "e37a92549554ba84d51efd7d8d3b6631ca9ffb42ddd2ace3a4bc06ca22ba4611"
+        }
+      ],
+      "run_id": "46382a7ff217d8b64de96deb9b1685acb7f4fbbc7df568d82db2cc0f101566f7",
+      "seed": 123,
+      "split_sha256": "6e9e03f8b16903ba2b64b0e1e7443f475ae1b5344d33d1bf175eca496527f6a3",
+      "status": "complete",
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      },
+      "verified_copies": 1
+    },
+    "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298": {
+      "arm": "party_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "diabetes-130-us-hospitals",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "fusion_rules": [
+        "backward_elimination",
+        "best_party",
+        "cost_aware",
+        "diversity_selection",
+        "dynamic_selection",
+        "equal_weights",
+        "exhaustive_selection",
+        "forward_selection",
+        "learned_weights",
+        "stacking",
+        "threshold",
+        "top_k"
+      ],
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 3,
+        "strategy": "RANDOM",
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.6779730732030937,
+        "cross_party_interaction_ratio": 0.701561608697144,
+        "cross_party_mutual_information_ratio": 0.5023240245215398,
+        "feature_balance": 0.9965234058557056,
+        "information_balance": 0.9750439454231411,
+        "information_target_deviation": null,
+        "inter_party_correlation": 0.008277555889418817,
+        "intra_party_correlation": 0.0078078604674249145,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 11.680272500001593,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": false
+      },
+      "phases": [
+        {
+          "attempt_id": "4dc1b581453242baaff98d2740f978cd",
+          "cpu_seconds": 0.6800819999999987,
+          "phase": "preparation",
+          "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+          "started_utc": "2026-12-21T15:36:39.956612+00:00",
+          "status": "ok",
+          "wall_seconds": 0.6811747920000926
+        },
+        {
+          "attempt_id": "4dc1b581453242baaff98d2740f978cd",
+          "cpu_seconds": 13.078269000000006,
+          "phase": "partition",
+          "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+          "started_utc": "2026-12-21T15:36:40.638177+00:00",
+          "status": "ok",
+          "wall_seconds": 13.122445667002467
+        },
+        {
+          "attempt_id": "4dc1b581453242baaff98d2740f978cd",
+          "cpu_seconds": 12.194667999999993,
+          "phase": "fit",
+          "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+          "started_utc": "2026-12-21T15:36:53.760811+00:00",
+          "status": "ok",
+          "wall_seconds": 12.366314708007849
+        },
+        {
+          "attempt_id": "4dc1b581453242baaff98d2740f978cd",
+          "cpu_seconds": 0.6215559999999982,
+          "phase": "selection_scores",
+          "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+          "started_utc": "2026-12-21T15:37:06.127358+00:00",
+          "status": "ok",
+          "wall_seconds": 0.6682195830071578
+        },
+        {
+          "attempt_id": "4dc1b581453242baaff98d2740f978cd",
+          "cpu_seconds": 1.7203800000000058,
+          "phase": "fusion",
+          "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+          "started_utc": "2026-12-21T15:37:06.795694+00:00",
+          "status": "ok",
+          "wall_seconds": 1.7413094579969766
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/diabetes-130-us-hospitals/p132/runs/87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298/4dc1b581453242baaff98d2740f978cd",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.5783043499679787,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9560,
+                1438,
+                15
+              ],
+              [
+                4904,
+                2143,
+                27
+              ],
+              [
+                1396,
+                780,
+                36
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3725833413273307,
+            "n_test": 20299,
+            "per_class": {
+              "<30": {
+                "f1": 0.0314410480349345,
+                "recall": 0.0162748643761302,
+                "support": 2212
+              },
+              ">30": {
+                "f1": 0.37481416703104503,
+                "recall": 0.30294034492507776,
+                "support": 7074
+              },
+              "NO": {
+                "f1": 0.7114948089160124,
+                "recall": 0.8680650140742758,
+                "support": 11013
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.13653358399460558,
+          "rule": "backward_elimination",
+          "test_cases_sha256": "aefe6a52cc4dc95c7800780278cf32981c14a6a897e8d4d9dae0b0240de99d1c"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5783043499679787,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9560,
+                1438,
+                15
+              ],
+              [
+                4904,
+                2143,
+                27
+              ],
+              [
+                1396,
+                780,
+                36
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3725833413273307,
+            "n_test": 20299,
+            "per_class": {
+              "<30": {
+                "f1": 0.0314410480349345,
+                "recall": 0.0162748643761302,
+                "support": 2212
+              },
+              ">30": {
+                "f1": 0.37481416703104503,
+                "recall": 0.30294034492507776,
+                "support": 7074
+              },
+              "NO": {
+                "f1": 0.7114948089160124,
+                "recall": 0.8680650140742758,
+                "support": 11013
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.11541441599547397,
+          "rule": "best_party",
+          "test_cases_sha256": "aefe6a52cc4dc95c7800780278cf32981c14a6a897e8d4d9dae0b0240de99d1c"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5783043499679787,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9560,
+                1438,
+                15
+              ],
+              [
+                4904,
+                2143,
+                27
+              ],
+              [
+                1396,
+                780,
+                36
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3725833413273307,
+            "n_test": 20299,
+            "per_class": {
+              "<30": {
+                "f1": 0.0314410480349345,
+                "recall": 0.0162748643761302,
+                "support": 2212
+              },
+              ">30": {
+                "f1": 0.37481416703104503,
+                "recall": 0.30294034492507776,
+                "support": 7074
+              },
+              "NO": {
+                "f1": 0.7114948089160124,
+                "recall": 0.8680650140742758,
+                "support": 11013
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.1233414169983007,
+          "rule": "cost_aware",
+          "test_cases_sha256": "aefe6a52cc4dc95c7800780278cf32981c14a6a897e8d4d9dae0b0240de99d1c"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5783043499679787,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9560,
+                1438,
+                15
+              ],
+              [
+                4904,
+                2143,
+                27
+              ],
+              [
+                1396,
+                780,
+                36
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3725833413273307,
+            "n_test": 20299,
+            "per_class": {
+              "<30": {
+                "f1": 0.0314410480349345,
+                "recall": 0.0162748643761302,
+                "support": 2212
+              },
+              ">30": {
+                "f1": 0.37481416703104503,
+                "recall": 0.30294034492507776,
+                "support": 7074
+              },
+              "NO": {
+                "f1": 0.7114948089160124,
+                "recall": 0.8680650140742758,
+                "support": 11013
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.11899487499613315,
+          "rule": "diversity_selection",
+          "test_cases_sha256": "aefe6a52cc4dc95c7800780278cf32981c14a6a897e8d4d9dae0b0240de99d1c"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5629341346864377,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                10678,
+                334,
+                1
+              ],
+              [
+                6327,
+                747,
+                0
+              ],
+              [
+                1916,
+                294,
+                2
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.2973559184268541,
+            "n_test": 20299,
+            "per_class": {
+              "<30": {
+                "f1": 0.0018058690744920992,
+                "recall": 0.0009041591320072332,
+                "support": 2212
+              },
+              ">30": {
+                "f1": 0.17682565984140136,
+                "recall": 0.10559796437659033,
+                "support": 7074
+              },
+              "NO": {
+                "f1": 0.713436226364669,
+                "recall": 0.9695814037955144,
+                "support": 11013
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.36697304200788494,
+          "rule": "dynamic_selection",
+          "test_cases_sha256": "aefe6a52cc4dc95c7800780278cf32981c14a6a897e8d4d9dae0b0240de99d1c"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5697817626484063,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                10554,
+                459,
+                0
+              ],
+              [
+                6063,
+                1011,
+                0
+              ],
+              [
+                1817,
+                394,
+                1
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3146473715232863,
+            "n_test": 20299,
+            "per_class": {
+              "<30": {
+                "f1": 0.0009037505648441031,
+                "recall": 0.0004520795660036166,
+                "support": 2212
+              },
+              ">30": {
+                "f1": 0.22622510628776013,
+                "recall": 0.14291772688719254,
+                "support": 7074
+              },
+              "NO": {
+                "f1": 0.7168132577172547,
+                "recall": 0.958321983110869,
+                "support": 11013
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.3589392499998212,
+          "rule": "equal_weights",
+          "test_cases_sha256": "aefe6a52cc4dc95c7800780278cf32981c14a6a897e8d4d9dae0b0240de99d1c"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5783043499679787,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9560,
+                1438,
+                15
+              ],
+              [
+                4904,
+                2143,
+                27
+              ],
+              [
+                1396,
+                780,
+                36
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3725833413273307,
+            "n_test": 20299,
+            "per_class": {
+              "<30": {
+                "f1": 0.0314410480349345,
+                "recall": 0.0162748643761302,
+                "support": 2212
+              },
+              ">30": {
+                "f1": 0.37481416703104503,
+                "recall": 0.30294034492507776,
+                "support": 7074
+              },
+              "NO": {
+                "f1": 0.7114948089160124,
+                "recall": 0.8680650140742758,
+                "support": 11013
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.1262361669942038,
+          "rule": "exhaustive_selection",
+          "test_cases_sha256": "aefe6a52cc4dc95c7800780278cf32981c14a6a897e8d4d9dae0b0240de99d1c"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5783043499679787,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9560,
+                1438,
+                15
+              ],
+              [
+                4904,
+                2143,
+                27
+              ],
+              [
+                1396,
+                780,
+                36
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3725833413273307,
+            "n_test": 20299,
+            "per_class": {
+              "<30": {
+                "f1": 0.0314410480349345,
+                "recall": 0.0162748643761302,
+                "support": 2212
+              },
+              ">30": {
+                "f1": 0.37481416703104503,
+                "recall": 0.30294034492507776,
+                "support": 7074
+              },
+              "NO": {
+                "f1": 0.7114948089160124,
+                "recall": 0.8680650140742758,
+                "support": 11013
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.11190704199543688,
+          "rule": "forward_selection",
+          "test_cases_sha256": "aefe6a52cc4dc95c7800780278cf32981c14a6a897e8d4d9dae0b0240de99d1c"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5785014040100498,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                10102,
+                906,
+                5
+              ],
+              [
+                5441,
+                1627,
+                6
+              ],
+              [
+                1572,
+                626,
+                14
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3495984682106094,
+            "n_test": 20299,
+            "per_class": {
+              "<30": {
+                "f1": 0.012516763522574878,
+                "recall": 0.006329113924050633,
+                "support": 2212
+              },
+              ">30": {
+                "f1": 0.31799081403303037,
+                "recall": 0.22999717274526435,
+                "support": 7074
+              },
+              "NO": {
+                "f1": 0.718287827076223,
+                "recall": 0.9172795786797421,
+                "support": 11013
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.3692274589993758,
+          "rule": "learned_weights",
+          "test_cases_sha256": "aefe6a52cc4dc95c7800780278cf32981c14a6a897e8d4d9dae0b0240de99d1c"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5875658899453176,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9118,
+                1874,
+                21
+              ],
+              [
+                4272,
+                2763,
+                39
+              ],
+              [
+                1233,
+                933,
+                46
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3960260165207894,
+            "n_test": 20299,
+            "per_class": {
+              "<30": {
+                "f1": 0.03968938740293356,
+                "recall": 0.020795660036166366,
+                "support": 2212
+              },
+              ">30": {
+                "f1": 0.4370452388484657,
+                "recall": 0.3905852417302799,
+                "support": 7074
+              },
+              "NO": {
+                "f1": 0.711343423310969,
+                "recall": 0.8279306274402979,
+                "support": 11013
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.3710173750005197,
+          "rule": "stacking",
+          "test_cases_sha256": "aefe6a52cc4dc95c7800780278cf32981c14a6a897e8d4d9dae0b0240de99d1c"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5783043499679787,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9560,
+                1438,
+                15
+              ],
+              [
+                4904,
+                2143,
+                27
+              ],
+              [
+                1396,
+                780,
+                36
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3725833413273307,
+            "n_test": 20299,
+            "per_class": {
+              "<30": {
+                "f1": 0.0314410480349345,
+                "recall": 0.0162748643761302,
+                "support": 2212
+              },
+              ">30": {
+                "f1": 0.37481416703104503,
+                "recall": 0.30294034492507776,
+                "support": 7074
+              },
+              "NO": {
+                "f1": 0.7114948089160124,
+                "recall": 0.8680650140742758,
+                "support": 11013
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.1323782909894362,
+          "rule": "threshold",
+          "test_cases_sha256": "aefe6a52cc4dc95c7800780278cf32981c14a6a897e8d4d9dae0b0240de99d1c"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.5783043499679787,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9560,
+                1438,
+                15
+              ],
+              [
+                4904,
+                2143,
+                27
+              ],
+              [
+                1396,
+                780,
+                36
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3725833413273307,
+            "n_test": 20299,
+            "per_class": {
+              "<30": {
+                "f1": 0.0314410480349345,
+                "recall": 0.0162748643761302,
+                "support": 2212
+              },
+              ">30": {
+                "f1": 0.37481416703104503,
+                "recall": 0.30294034492507776,
+                "support": 7074
+              },
+              "NO": {
+                "f1": 0.7114948089160124,
+                "recall": 0.8680650140742758,
+                "support": 11013
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.1196909999998752,
+          "rule": "top_k",
+          "test_cases_sha256": "aefe6a52cc4dc95c7800780278cf32981c14a6a897e8d4d9dae0b0240de99d1c"
+        }
+      ],
+      "run_id": "87a47f09ff8d5129dd157174045ffc38a272cf0724d93899d81c1ca4b1916298",
+      "seed": 456,
+      "selected_fusion_rule": "stacking",
+      "skipped_fusion_rules": {},
+      "split_sha256": "8c7696eb8fa79b710bc168957b4858603aa149181a196fd264b5be7525ec8ca3",
+      "status": "complete",
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82": {
+      "arm": "central",
+      "communication": "not_applicable_central",
+      "communication_bytes": null,
+      "dataset": "diabetes-130-us-hospitals",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "phases": [
+        {
+          "attempt_id": "00ec69ee78dd48fb801f6a99a98a94ad",
+          "cpu_seconds": 0.733461,
+          "phase": "preparation",
+          "run_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+          "started_utc": "2026-12-21T15:34:53.457704+00:00",
+          "status": "ok",
+          "wall_seconds": 0.7389683750079712
+        },
+        {
+          "attempt_id": "00ec69ee78dd48fb801f6a99a98a94ad",
+          "cpu_seconds": 11.966364,
+          "phase": "fit",
+          "run_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+          "started_utc": "2026-12-21T15:34:54.197000+00:00",
+          "status": "ok",
+          "wall_seconds": 12.025334333011415
+        },
+        {
+          "attempt_id": "00ec69ee78dd48fb801f6a99a98a94ad",
+          "cpu_seconds": 0.2614660000000004,
+          "phase": "inference",
+          "run_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+          "started_utc": "2026-12-21T15:35:06.223045+00:00",
+          "status": "ok",
+          "wall_seconds": 0.26297516700287815
+        },
+        {
+          "attempt_id": "00ec69ee78dd48fb801f6a99a98a94ad",
+          "cpu_seconds": 0.1084890000000005,
+          "phase": "evaluation",
+          "run_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+          "started_utc": "2026-12-21T15:35:06.486284+00:00",
+          "status": "ok",
+          "wall_seconds": 0.10854141600430012
+        },
+        {
+          "attempt_id": "00ec69ee78dd48fb801f6a99a98a94ad",
+          "cpu_seconds": 0.06126499999999879,
+          "phase": "persistence",
+          "run_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+          "started_utc": "2026-12-21T15:35:06.595055+00:00",
+          "status": "ok",
+          "wall_seconds": 0.06331329200475011
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/diabetes-130-us-hospitals/p132/runs/9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82/00ec69ee78dd48fb801f6a99a98a94ad",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.5887649246427873,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9459,
+                1542,
+                23
+              ],
+              [
+                4691,
+                2507,
+                45
+              ],
+              [
+                1317,
+                786,
+                66
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3955269422328401,
+            "n_test": 20436,
+            "per_class": {
+              "<30": {
+                "f1": 0.057316543638732086,
+                "recall": 0.030428769017980636,
+                "support": 2169
+              },
+              ">30": {
+                "f1": 0.41513495611856266,
+                "recall": 0.34612729531961894,
+                "support": 7243
+              },
+              "NO": {
+                "f1": 0.7141293269412253,
+                "recall": 0.8580370101596516,
+                "support": 11024
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "94ab7b2247ec6e13488e133d2e64761ddfa5e2164b743b3a7750453403e0320e"
+        }
+      ],
+      "run_id": "9e506c0f9b82b6849e242a2ed5dbf0ad4e4e0bcbb6f8a7b5b1960f4118645b82",
+      "seed": 42,
+      "split_sha256": "aa9b6c4e3d7bab785d5e5878f2b88e543c1e3bafbf0f2fb172f69afa3e8bc040",
+      "status": "complete",
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2": {
+      "arm": "central",
+      "communication": "not_applicable_central",
+      "communication_bytes": null,
+      "dataset": "diabetes-130-us-hospitals",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "phases": [
+        {
+          "attempt_id": "617edc887e994e0ba2f2c85a36c3e1f1",
+          "cpu_seconds": 3.219923999999992,
+          "phase": "preparation",
+          "run_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+          "started_utc": "2026-12-21T15:36:23.622628+00:00",
+          "status": "ok",
+          "wall_seconds": 3.228278041991871
+        },
+        {
+          "attempt_id": "617edc887e994e0ba2f2c85a36c3e1f1",
+          "cpu_seconds": 12.57821700000001,
+          "phase": "fit",
+          "run_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+          "started_utc": "2026-12-21T15:36:26.851233+00:00",
+          "status": "ok",
+          "wall_seconds": 12.605232749992865
+        },
+        {
+          "attempt_id": "617edc887e994e0ba2f2c85a36c3e1f1",
+          "cpu_seconds": 0.2803569999999951,
+          "phase": "inference",
+          "run_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+          "started_utc": "2026-12-21T15:36:39.458638+00:00",
+          "status": "ok",
+          "wall_seconds": 0.2804852499975823
+        },
+        {
+          "attempt_id": "617edc887e994e0ba2f2c85a36c3e1f1",
+          "cpu_seconds": 0.10525400000000218,
+          "phase": "evaluation",
+          "run_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+          "started_utc": "2026-12-21T15:36:39.739342+00:00",
+          "status": "ok",
+          "wall_seconds": 0.1052925419935491
+        },
+        {
+          "attempt_id": "617edc887e994e0ba2f2c85a36c3e1f1",
+          "cpu_seconds": 0.0569849999999974,
+          "phase": "persistence",
+          "run_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+          "started_utc": "2026-12-21T15:36:39.844828+00:00",
+          "status": "ok",
+          "wall_seconds": 0.059227999998256564
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/diabetes-130-us-hospitals/p132/runs/a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2/617edc887e994e0ba2f2c85a36c3e1f1",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.5922951869550224,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9379,
+                1611,
+                23
+              ],
+              [
+                4446,
+                2603,
+                25
+              ],
+              [
+                1276,
+                895,
+                41
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3937551496998874,
+            "n_test": 20299,
+            "per_class": {
+              "<30": {
+                "f1": 0.035636679704476315,
+                "recall": 0.018535262206148283,
+                "support": 2212
+              },
+              ">30": {
+                "f1": 0.4273167528523352,
+                "recall": 0.3679672038450664,
+                "support": 7074
+              },
+              "NO": {
+                "f1": 0.7183120165428506,
+                "recall": 0.8516298919458821,
+                "support": 11013
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "aefe6a52cc4dc95c7800780278cf32981c14a6a897e8d4d9dae0b0240de99d1c"
+        }
+      ],
+      "run_id": "a1d55f26963eb9fa8fb35a2d4ba6d309e4b699bb6373c5db0331dd00af282bb2",
+      "seed": 456,
+      "split_sha256": "8c7696eb8fa79b710bc168957b4858603aa149181a196fd264b5be7525ec8ca3",
+      "status": "complete",
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f": {
+      "arm": "central",
+      "communication": "not_applicable_central",
+      "communication_bytes": null,
+      "dataset": "diabetes-130-us-hospitals",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "phases": [
+        {
+          "attempt_id": "653323493c61462781e2ae9005693c11",
+          "cpu_seconds": 3.343728999999996,
+          "phase": "preparation",
+          "run_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+          "started_utc": "2026-12-21T15:35:37.290725+00:00",
+          "status": "ok",
+          "wall_seconds": 3.4045394169952488
+        },
+        {
+          "attempt_id": "653323493c61462781e2ae9005693c11",
+          "cpu_seconds": 12.724623000000001,
+          "phase": "fit",
+          "run_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+          "started_utc": "2026-12-21T15:35:40.695574+00:00",
+          "status": "ok",
+          "wall_seconds": 12.853166417000466
+        },
+        {
+          "attempt_id": "653323493c61462781e2ae9005693c11",
+          "cpu_seconds": 0.26836899999999986,
+          "phase": "inference",
+          "run_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+          "started_utc": "2026-12-21T15:35:53.551236+00:00",
+          "status": "ok",
+          "wall_seconds": 0.2702019169955747
+        },
+        {
+          "attempt_id": "653323493c61462781e2ae9005693c11",
+          "cpu_seconds": 0.10953899999999805,
+          "phase": "evaluation",
+          "run_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+          "started_utc": "2026-12-21T15:35:53.821720+00:00",
+          "status": "ok",
+          "wall_seconds": 0.10958399999071844
+        },
+        {
+          "attempt_id": "653323493c61462781e2ae9005693c11",
+          "cpu_seconds": 0.059103999999997825,
+          "phase": "persistence",
+          "run_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+          "started_utc": "2026-12-21T15:35:53.931475+00:00",
+          "status": "ok",
+          "wall_seconds": 0.0591247080010362
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/diabetes-130-us-hospitals/p132/runs/ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f/653323493c61462781e2ae9005693c11",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.5901979171807907,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                9309,
+                1669,
+                29
+              ],
+              [
+                4375,
+                2596,
+                36
+              ],
+              [
+                1317,
+                877,
+                53
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3960124106794824,
+            "n_test": 20261,
+            "per_class": {
+              "<30": {
+                "f1": 0.04482029598308668,
+                "recall": 0.02358700489541611,
+                "support": 2247
+              },
+              ">30": {
+                "f1": 0.42736027656597253,
+                "recall": 0.3704866562009419,
+                "support": 7007
+              },
+              "NO": {
+                "f1": 0.7158566594893879,
+                "recall": 0.8457345325701826,
+                "support": 11007
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "e37a92549554ba84d51efd7d8d3b6631ca9ffb42ddd2ace3a4bc06ca22ba4611"
+        }
+      ],
+      "run_id": "ca5deca48977ce929dab4d774271c4f78be7755d26f6ee694d4f9c230b3ade0f",
+      "seed": 123,
+      "split_sha256": "6e9e03f8b16903ba2b64b0e1e7443f475ae1b5344d33d1bf175eca496527f6a3",
+      "status": "complete",
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "f6d7077a5802c2fae2c0f5cdc86380f673e3685ba24a969b64bc450ac12376c1": {
+      "arm": "label_holder_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "diabetes-130-us-hospitals",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 3,
+        "strategy": "RANDOM",
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.6779730732030937,
+        "cross_party_interaction_ratio": 0.701561608697144,
+        "cross_party_mutual_information_ratio": 0.5023240245215398,
+        "feature_balance": 0.9965234058557056,
+        "information_balance": 0.9750439454231411,
+        "information_target_deviation": null,
+        "inter_party_correlation": 0.008277555889418817,
+        "intra_party_correlation": 0.0078078604674249145,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 0.04052070800389629,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": true
+      },
+      "phases": [
+        {
+          "attempt_id": "ac31710ca4db4bb294aad852c738ff66",
+          "cpu_seconds": 0.7594229999999982,
+          "phase": "preparation",
+          "run_id": "f6d7077a5802c2fae2c0f5cdc86380f673e3685ba24a969b64bc450ac12376c1",
+          "started_utc": "2026-12-21T15:37:08.605143+00:00",
+          "status": "ok",
+          "wall_seconds": 0.7613602909987094
+        },
+        {
+          "attempt_id": "ac31710ca4db4bb294aad852c738ff66",
+          "cpu_seconds": 1.6337460000000021,
+          "phase": "partition",
+          "run_id": "f6d7077a5802c2fae2c0f5cdc86380f673e3685ba24a969b64bc450ac12376c1",
+          "started_utc": "2026-12-21T15:37:09.366857+00:00",
+          "status": "ok",
+          "wall_seconds": 1.6574729999992996
+        },
+        {
+          "attempt_id": "ac31710ca4db4bb294aad852c738ff66",
+          "cpu_seconds": 0.018634999999989077,
+          "phase": "fit",
+          "run_id": "f6d7077a5802c2fae2c0f5cdc86380f673e3685ba24a969b64bc450ac12376c1",
+          "started_utc": "2026-12-21T15:37:11.024467+00:00",
+          "status": "ok",
+          "wall_seconds": 0.02229958299722057
+        },
+        {
+          "attempt_id": "ac31710ca4db4bb294aad852c738ff66",
+          "cpu_seconds": 0.164543000000009,
+          "phase": "inference",
+          "run_id": "f6d7077a5802c2fae2c0f5cdc86380f673e3685ba24a969b64bc450ac12376c1",
+          "started_utc": "2026-12-21T15:37:11.046974+00:00",
+          "status": "ok",
+          "wall_seconds": 0.17313341599947307
+        },
+        {
+          "attempt_id": "ac31710ca4db4bb294aad852c738ff66",
+          "cpu_seconds": 0.11479199999999423,
+          "phase": "evaluation",
+          "run_id": "f6d7077a5802c2fae2c0f5cdc86380f673e3685ba24a969b64bc450ac12376c1",
+          "started_utc": "2026-12-21T15:37:11.220306+00:00",
+          "status": "ok",
+          "wall_seconds": 0.11585191599442624
+        },
+        {
+          "attempt_id": "ac31710ca4db4bb294aad852c738ff66",
+          "cpu_seconds": 0.04648399999999242,
+          "phase": "persistence",
+          "run_id": "f6d7077a5802c2fae2c0f5cdc86380f673e3685ba24a969b64bc450ac12376c1",
+          "started_utc": "2026-12-21T15:37:11.336444+00:00",
+          "status": "ok",
+          "wall_seconds": 0.04695695800182875
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/diabetes-130-us-hospitals/p132/runs/f6d7077a5802c2fae2c0f5cdc86380f673e3685ba24a969b64bc450ac12376c1/ac31710ca4db4bb294aad852c738ff66",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.5615054928814227,
+            "classes": [
+              "NO",
+              ">30",
+              "<30"
+            ],
+            "confusion_matrix": [
+              [
+                10153,
+                849,
+                11
+              ],
+              [
+                5830,
+                1231,
+                13
+              ],
+              [
+                1799,
+                399,
+                14
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.3251188019880341,
+            "n_test": 20299,
+            "per_class": {
+              "<30": {
+                "f1": 0.012444444444444444,
+                "recall": 0.006329113924050633,
+                "support": 2212
+              },
+              ">30": {
+                "f1": 0.25772008793049306,
+                "recall": 0.17401752897936104,
+                "support": 7074
+              },
+              "NO": {
+                "f1": 0.7051918735891648,
+                "recall": 0.9219104694452012,
+                "support": 11013
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "aefe6a52cc4dc95c7800780278cf32981c14a6a897e8d4d9dae0b0240de99d1c"
+        }
+      ],
+      "run_id": "f6d7077a5802c2fae2c0f5cdc86380f673e3685ba24a969b64bc450ac12376c1",
+      "seed": 456,
+      "split_sha256": "8c7696eb8fa79b710bc168957b4858603aa149181a196fd264b5be7525ec8ca3",
+      "status": "complete",
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      },
+      "verified_copies": 1
+    }
+  }
+}

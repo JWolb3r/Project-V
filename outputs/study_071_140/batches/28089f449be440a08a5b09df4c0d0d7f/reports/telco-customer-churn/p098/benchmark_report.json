@@ -1,0 +1,4376 @@
+{
+  "equivalent_partitions": [],
+  "manifest_sha256": "e13294e4a09331046c5e44a867e24ae0a774e1901fee902d319c48a3e1ff161c",
+  "pair_summaries": [
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "BALANCED",
+          "label_holder": 0,
+          "parties": 2,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_BALANCING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": null,
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "label_holder_local",
+          "family": "linear_svm",
+          "parameters": {
+            "C": 1.0,
+            "max_iter": 2000
+          },
+          "party": 0
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.014904187366926891,
+          "sample_sd": 0.013144257755466376
+        },
+        "macro_f1": {
+          "mean": -0.024848605160106525,
+          "sample_sd": 0.017488376725085058
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "BALANCED",
+          "label_holder": 0,
+          "parties": 2,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_BALANCING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "dynamic_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "linear_svm",
+          "parameters": {
+            "C": 1.0,
+            "max_iter": 2000
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.017979654601372113,
+          "sample_sd": 0.0046177481182737845
+        },
+        "macro_f1": {
+          "mean": -0.0645763861113569,
+          "sample_sd": 0.03282738314872184
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "BALANCED",
+          "label_holder": 0,
+          "parties": 2,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_BALANCING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "top_k",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "linear_svm",
+          "parameters": {
+            "C": 1.0,
+            "max_iter": 2000
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.013011592145729852,
+          "sample_sd": 0.0106300647923638
+        },
+        "macro_f1": {
+          "mean": -0.022713126754831392,
+          "sample_sd": 0.012794422707859264
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "BALANCED",
+          "label_holder": 0,
+          "parties": 2,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_BALANCING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "forward_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "linear_svm",
+          "parameters": {
+            "C": 1.0,
+            "max_iter": 2000
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.013011592145729852,
+          "sample_sd": 0.0106300647923638
+        },
+        "macro_f1": {
+          "mean": -0.022713126754831392,
+          "sample_sd": 0.012794422707859264
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "BALANCED",
+          "label_holder": 0,
+          "parties": 2,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_BALANCING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "exhaustive_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "linear_svm",
+          "parameters": {
+            "C": 1.0,
+            "max_iter": 2000
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.013011592145729852,
+          "sample_sd": 0.0106300647923638
+        },
+        "macro_f1": {
+          "mean": -0.022713126754831392,
+          "sample_sd": 0.012794422707859264
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "BALANCED",
+          "label_holder": 0,
+          "parties": 2,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_BALANCING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "diversity_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "linear_svm",
+          "parameters": {
+            "C": 1.0,
+            "max_iter": 2000
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.00686065767683941,
+          "sample_sd": 0.002868312196115912
+        },
+        "macro_f1": {
+          "mean": -0.02143381040578503,
+          "sample_sd": 0.010705184730395402
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "BALANCED",
+          "label_holder": 0,
+          "parties": 2,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_BALANCING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "best_party",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "linear_svm",
+          "parameters": {
+            "C": 1.0,
+            "max_iter": 2000
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.014904187366926891,
+          "sample_sd": 0.013144257755466376
+        },
+        "macro_f1": {
+          "mean": -0.024848605160106525,
+          "sample_sd": 0.017488376725085058
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "BALANCED",
+          "label_holder": 0,
+          "parties": 2,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_BALANCING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "cost_aware",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "linear_svm",
+          "parameters": {
+            "C": 1.0,
+            "max_iter": 2000
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.014904187366926891,
+          "sample_sd": 0.013144257755466376
+        },
+        "macro_f1": {
+          "mean": -0.024848605160106525,
+          "sample_sd": 0.017488376725085058
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "BALANCED",
+          "label_holder": 0,
+          "parties": 2,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_BALANCING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "equal_weights",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "linear_svm",
+          "parameters": {
+            "C": 1.0,
+            "max_iter": 2000
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.00686065767683941,
+          "sample_sd": 0.002868312196115912
+        },
+        "macro_f1": {
+          "mean": -0.02143381040578503,
+          "sample_sd": 0.010705184730395402
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "BALANCED",
+          "label_holder": 0,
+          "parties": 2,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_BALANCING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "threshold",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "linear_svm",
+          "parameters": {
+            "C": 1.0,
+            "max_iter": 2000
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.00686065767683941,
+          "sample_sd": 0.002868312196115912
+        },
+        "macro_f1": {
+          "mean": -0.02143381040578503,
+          "sample_sd": 0.010705184730395402
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "BALANCED",
+          "label_holder": 0,
+          "parties": 2,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_BALANCING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "stacking",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "linear_svm",
+          "parameters": {
+            "C": 1.0,
+            "max_iter": 2000
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.0054412112609415475,
+          "sample_sd": 0.0024924659931044985
+        },
+        "macro_f1": {
+          "mean": -0.012390167332659074,
+          "sample_sd": 0.004155489951222351
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "BALANCED",
+          "label_holder": 0,
+          "parties": 2,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_BALANCING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "backward_elimination",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "linear_svm",
+          "parameters": {
+            "C": 1.0,
+            "max_iter": 2000
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.013011592145729852,
+          "sample_sd": 0.0106300647923638
+        },
+        "macro_f1": {
+          "mean": -0.022713126754831392,
+          "sample_sd": 0.012794422707859264
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "BALANCED",
+          "label_holder": 0,
+          "parties": 2,
+          "semantic_groups": null,
+          "strategy": "FEATURE_IMPORTANCE_BALANCING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "learned_weights",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "linear_svm",
+          "parameters": {
+            "C": 1.0,
+            "max_iter": 2000
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.007097232079489017,
+          "sample_sd": 0.0036878299664348337
+        },
+        "macro_f1": {
+          "mean": -0.01946189533320264,
+          "sample_sd": 0.011272393692910809
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "accuracy": 0.0,
+      "macro_f1": -0.0047741651878316915,
+      "reference_arm": "central",
+      "reference_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+      "rule": null,
+      "run_id": "5817f0b030c020591ac8ec5c5a22270d9ca4c8c4e4200b318ae05342bc116c4d",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.009936124911284594,
+      "macro_f1": -0.019574620542154975,
+      "reference_arm": "central",
+      "reference_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+      "rule": "backward_elimination",
+      "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.019872249822569188,
+      "macro_f1": -0.03298688719882503,
+      "reference_arm": "central",
+      "reference_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+      "rule": "best_party",
+      "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.019872249822569188,
+      "macro_f1": -0.03298688719882503,
+      "reference_arm": "central",
+      "reference_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+      "rule": "cost_aware",
+      "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.009936124911284594,
+      "macro_f1": -0.019574620542154975,
+      "reference_arm": "central",
+      "reference_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+      "rule": "diversity_selection",
+      "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.013484740951029028,
+      "macro_f1": -0.038843565064348384,
+      "reference_arm": "central",
+      "reference_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+      "rule": "dynamic_selection",
+      "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.009936124911284594,
+      "macro_f1": -0.019574620542154975,
+      "reference_arm": "central",
+      "reference_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+      "rule": "equal_weights",
+      "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.009936124911284594,
+      "macro_f1": -0.019574620542154975,
+      "reference_arm": "central",
+      "reference_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+      "rule": "exhaustive_selection",
+      "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.009936124911284594,
+      "macro_f1": -0.019574620542154975,
+      "reference_arm": "central",
+      "reference_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+      "rule": "forward_selection",
+      "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.004968062455642297,
+      "macro_f1": -0.013439064890610863,
+      "reference_arm": "central",
+      "reference_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+      "rule": "learned_weights",
+      "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.005677785663591117,
+      "macro_f1": -0.014744018851492458,
+      "reference_arm": "central",
+      "reference_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+      "rule": "stacking",
+      "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.009936124911284594,
+      "macro_f1": -0.019574620542154975,
+      "reference_arm": "central",
+      "reference_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+      "rule": "threshold",
+      "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.009936124911284594,
+      "macro_f1": -0.019574620542154975,
+      "reference_arm": "central",
+      "reference_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+      "rule": "top_k",
+      "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.019872249822569188,
+      "macro_f1": -0.03298688719882503,
+      "reference_arm": "central",
+      "reference_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+      "rule": null,
+      "run_id": "b4a247124c5dc95db103acc7d94c49c064e051b74e7a45a0b17365983bbb816c",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.024840312278211485,
+      "macro_f1": -0.03678476309366285,
+      "reference_arm": "central",
+      "reference_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+      "rule": "backward_elimination",
+      "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.024840312278211485,
+      "macro_f1": -0.03678476309366285,
+      "reference_arm": "central",
+      "reference_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+      "rule": "best_party",
+      "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.024840312278211485,
+      "macro_f1": -0.03678476309366285,
+      "reference_arm": "central",
+      "reference_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+      "rule": "cost_aware",
+      "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.0063875088715401596,
+      "macro_f1": -0.032946814046523776,
+      "reference_arm": "central",
+      "reference_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+      "rule": "diversity_selection",
+      "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.022711142654364802,
+      "macro_f1": -0.10154681134434396,
+      "reference_arm": "central",
+      "reference_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+      "rule": "dynamic_selection",
+      "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.0063875088715401596,
+      "macro_f1": -0.032946814046523776,
+      "reference_arm": "central",
+      "reference_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+      "rule": "equal_weights",
+      "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.024840312278211485,
+      "macro_f1": -0.03678476309366285,
+      "reference_arm": "central",
+      "reference_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+      "rule": "exhaustive_selection",
+      "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.024840312278211485,
+      "macro_f1": -0.03678476309366285,
+      "reference_arm": "central",
+      "reference_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+      "rule": "forward_selection",
+      "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.011355571327182457,
+      "macro_f1": -0.03246635787064878,
+      "reference_arm": "central",
+      "reference_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+      "rule": "learned_weights",
+      "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.007806955287437911,
+      "macro_f1": -0.014834378688179384,
+      "reference_arm": "central",
+      "reference_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+      "rule": "stacking",
+      "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.0063875088715401596,
+      "macro_f1": -0.032946814046523776,
+      "reference_arm": "central",
+      "reference_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+      "rule": "threshold",
+      "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.024840312278211485,
+      "macro_f1": -0.03678476309366285,
+      "reference_arm": "central",
+      "reference_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+      "rule": "top_k",
+      "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.004258339247693477,
+      "macro_f1": -0.011779996628676348,
+      "reference_arm": "central",
+      "reference_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+      "rule": "backward_elimination",
+      "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.0,
+      "macro_f1": -0.0047741651878316915,
+      "reference_arm": "central",
+      "reference_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+      "rule": "best_party",
+      "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.0,
+      "macro_f1": -0.0047741651878316915,
+      "reference_arm": "central",
+      "reference_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+      "rule": "cost_aware",
+      "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.004258339247693477,
+      "macro_f1": -0.011779996628676348,
+      "reference_arm": "central",
+      "reference_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+      "rule": "diversity_selection",
+      "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.017743080198722505,
+      "macro_f1": -0.05333878192537833,
+      "reference_arm": "central",
+      "reference_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+      "rule": "dynamic_selection",
+      "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.004258339247693477,
+      "macro_f1": -0.011779996628676348,
+      "reference_arm": "central",
+      "reference_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+      "rule": "equal_weights",
+      "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.004258339247693477,
+      "macro_f1": -0.011779996628676348,
+      "reference_arm": "central",
+      "reference_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+      "rule": "exhaustive_selection",
+      "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.004258339247693477,
+      "macro_f1": -0.011779996628676348,
+      "reference_arm": "central",
+      "reference_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+      "rule": "forward_selection",
+      "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.004968062455642297,
+      "macro_f1": -0.012480263238348277,
+      "reference_arm": "central",
+      "reference_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+      "rule": "learned_weights",
+      "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.002838892831795614,
+      "macro_f1": -0.007592104458305382,
+      "reference_arm": "central",
+      "reference_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+      "rule": "stacking",
+      "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.004258339247693477,
+      "macro_f1": -0.011779996628676348,
+      "reference_arm": "central",
+      "reference_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+      "rule": "threshold",
+      "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.004258339247693477,
+      "macro_f1": -0.011779996628676348,
+      "reference_arm": "central",
+      "reference_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+      "rule": "top_k",
+      "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.024840312278211485,
+      "macro_f1": -0.03678476309366285,
+      "reference_arm": "central",
+      "reference_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+      "rule": null,
+      "run_id": "ea066c6bf5209f62e1877550bd65b000c3285aacf1c0448d09166fb38db37084",
+      "status": "paired"
+    }
+  ],
+  "runs": {
+    "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79": {
+      "arm": "central",
+      "communication": "not_applicable_central",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "linear_svm",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "phases": [
+        {
+          "attempt_id": "8373e95d945a42fcbe757e05000a1a93",
+          "cpu_seconds": 0.08410099999999998,
+          "phase": "preparation",
+          "run_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+          "started_utc": "2026-12-17T22:10:47.358365+00:00",
+          "status": "ok",
+          "wall_seconds": 0.0851403329979803
+        },
+        {
+          "attempt_id": "8373e95d945a42fcbe757e05000a1a93",
+          "cpu_seconds": 0.07555099999999992,
+          "phase": "fit",
+          "run_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+          "started_utc": "2026-12-17T22:10:47.443743+00:00",
+          "status": "ok",
+          "wall_seconds": 0.07596562500111759
+        },
+        {
+          "attempt_id": "8373e95d945a42fcbe757e05000a1a93",
+          "cpu_seconds": 0.013403000000000054,
+          "phase": "inference",
+          "run_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+          "started_utc": "2026-12-17T22:10:47.519902+00:00",
+          "status": "ok",
+          "wall_seconds": 0.013557791000494035
+        },
+        {
+          "attempt_id": "8373e95d945a42fcbe757e05000a1a93",
+          "cpu_seconds": 0.010537000000000019,
+          "phase": "evaluation",
+          "run_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+          "started_utc": "2026-12-17T22:10:47.533602+00:00",
+          "status": "ok",
+          "wall_seconds": 0.010591999998723622
+        },
+        {
+          "attempt_id": "8373e95d945a42fcbe757e05000a1a93",
+          "cpu_seconds": 0.006517000000000106,
+          "phase": "persistence",
+          "run_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+          "started_utc": "2026-12-17T22:10:47.544344+00:00",
+          "status": "ok",
+          "wall_seconds": 0.006698500001220964
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/telco-customer-churn/p098/runs/19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79/8373e95d945a42fcbe757e05000a1a93",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.7998580553584103,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                936,
+                99
+              ],
+              [
+                183,
+                191
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7221909923817834,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8690807799442897,
+                "recall": 0.9043478260869565,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5753012048192772,
+                "recall": 0.5106951871657754,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        }
+      ],
+      "run_id": "19ecd0c3d66e403df50080170025e402c22b7d3bf06b2a34399330bd112cdc79",
+      "seed": 42,
+      "split_sha256": "16e8be4b729298888e8789979ffc9988e4caf97eb4e5a89aaa3147bf3f46f446",
+      "status": "complete",
+      "trainer": {
+        "arm": "central",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      },
+      "verified_copies": 1
+    },
+    "5817f0b030c020591ac8ec5c5a22270d9ca4c8c4e4200b318ae05342bc116c4d": {
+      "arm": "label_holder_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "linear_svm",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "BALANCED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_BALANCING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.49491163971708524,
+        "cross_party_interaction_ratio": 0.4979430290621893,
+        "cross_party_mutual_information_ratio": 0.4731784734796055,
+        "feature_balance": 0.9986359641585719,
+        "information_balance": 0.9999996674444281,
+        "information_target_deviation": 0.0006789844466049688,
+        "inter_party_correlation": 0.19522635354351994,
+        "intra_party_correlation": 0.20749330969206742,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 0.004116708001674851,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": true
+      },
+      "phases": [
+        {
+          "attempt_id": "2702b9db4bf54107868290fc848bea2f",
+          "cpu_seconds": 0.06398499999999974,
+          "phase": "preparation",
+          "run_id": "5817f0b030c020591ac8ec5c5a22270d9ca4c8c4e4200b318ae05342bc116c4d",
+          "started_utc": "2026-12-17T22:10:49.529378+00:00",
+          "status": "ok",
+          "wall_seconds": 0.06417062500258908
+        },
+        {
+          "attempt_id": "2702b9db4bf54107868290fc848bea2f",
+          "cpu_seconds": 0.04313199999999995,
+          "phase": "partition",
+          "run_id": "5817f0b030c020591ac8ec5c5a22270d9ca4c8c4e4200b318ae05342bc116c4d",
+          "started_utc": "2026-12-17T22:10:49.593888+00:00",
+          "status": "ok",
+          "wall_seconds": 0.043175458999030525
+        },
+        {
+          "attempt_id": "2702b9db4bf54107868290fc848bea2f",
+          "cpu_seconds": 0.0027919999999999057,
+          "phase": "fit",
+          "run_id": "5817f0b030c020591ac8ec5c5a22270d9ca4c8c4e4200b318ae05342bc116c4d",
+          "started_utc": "2026-12-17T22:10:49.637140+00:00",
+          "status": "ok",
+          "wall_seconds": 0.002815125000779517
+        },
+        {
+          "attempt_id": "2702b9db4bf54107868290fc848bea2f",
+          "cpu_seconds": 0.0083650000000004,
+          "phase": "inference",
+          "run_id": "5817f0b030c020591ac8ec5c5a22270d9ca4c8c4e4200b318ae05342bc116c4d",
+          "started_utc": "2026-12-17T22:10:49.640021+00:00",
+          "status": "ok",
+          "wall_seconds": 0.008364833000086946
+        },
+        {
+          "attempt_id": "2702b9db4bf54107868290fc848bea2f",
+          "cpu_seconds": 0.010431000000000079,
+          "phase": "evaluation",
+          "run_id": "5817f0b030c020591ac8ec5c5a22270d9ca4c8c4e4200b318ae05342bc116c4d",
+          "started_utc": "2026-12-17T22:10:49.648499+00:00",
+          "status": "ok",
+          "wall_seconds": 0.010463709000759991
+        },
+        {
+          "attempt_id": "2702b9db4bf54107868290fc848bea2f",
+          "cpu_seconds": 0.0028810000000003555,
+          "phase": "persistence",
+          "run_id": "5817f0b030c020591ac8ec5c5a22270d9ca4c8c4e4200b318ae05342bc116c4d",
+          "started_utc": "2026-12-17T22:10:49.659099+00:00",
+          "status": "ok",
+          "wall_seconds": 0.0028810420008085202
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/telco-customer-churn/p098/runs/5817f0b030c020591ac8ec5c5a22270d9ca4c8c4e4200b318ae05342bc116c4d/2702b9db4bf54107868290fc848bea2f",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.8076650106458482,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                939,
+                96
+              ],
+              [
+                175,
+                199
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7344063112748933,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8738948348068869,
+                "recall": 0.9072463768115943,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5949177877428998,
+                "recall": 0.5320855614973262,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        }
+      ],
+      "run_id": "5817f0b030c020591ac8ec5c5a22270d9ca4c8c4e4200b318ae05342bc116c4d",
+      "seed": 456,
+      "split_sha256": "ed7d7fc6a927a30edee3e03f15117c22cd5b95c25b91f473c6a6958a50b80718",
+      "status": "complete",
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        },
+        "party": 0
+      },
+      "verified_copies": 1
+    },
+    "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5": {
+      "arm": "central",
+      "communication": "not_applicable_central",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "linear_svm",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "phases": [
+        {
+          "attempt_id": "f248c0956c414597a5ca34a7eed1eecc",
+          "cpu_seconds": 0.07973300000000005,
+          "phase": "preparation",
+          "run_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+          "started_utc": "2026-12-17T22:10:48.170042+00:00",
+          "status": "ok",
+          "wall_seconds": 0.07975570900089224
+        },
+        {
+          "attempt_id": "f248c0956c414597a5ca34a7eed1eecc",
+          "cpu_seconds": 0.058144000000000196,
+          "phase": "fit",
+          "run_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+          "started_utc": "2026-12-17T22:10:48.249977+00:00",
+          "status": "ok",
+          "wall_seconds": 0.05815070799872046
+        },
+        {
+          "attempt_id": "f248c0956c414597a5ca34a7eed1eecc",
+          "cpu_seconds": 0.012276999999999871,
+          "phase": "inference",
+          "run_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+          "started_utc": "2026-12-17T22:10:48.308298+00:00",
+          "status": "ok",
+          "wall_seconds": 0.01234154199846671
+        },
+        {
+          "attempt_id": "f248c0956c414597a5ca34a7eed1eecc",
+          "cpu_seconds": 0.010300999999999894,
+          "phase": "evaluation",
+          "run_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+          "started_utc": "2026-12-17T22:10:48.320766+00:00",
+          "status": "ok",
+          "wall_seconds": 0.010307042000931688
+        },
+        {
+          "attempt_id": "f248c0956c414597a5ca34a7eed1eecc",
+          "cpu_seconds": 0.0058829999999998606,
+          "phase": "persistence",
+          "run_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+          "started_utc": "2026-12-17T22:10:48.331216+00:00",
+          "status": "ok",
+          "wall_seconds": 0.006074500000977423
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/telco-customer-churn/p098/runs/8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5/f248c0956c414597a5ca34a7eed1eecc",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.8133427963094393,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                944,
+                91
+              ],
+              [
+                172,
+                202
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7417142195987083,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8777312877731288,
+                "recall": 0.9120772946859903,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.6056971514242878,
+                "recall": 0.5401069518716578,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        }
+      ],
+      "run_id": "8914e561d01600f4330895fe6f067b047858837bcaeb5117fd168c7ef58a03d5",
+      "seed": 123,
+      "split_sha256": "019a28b22e4a1c31f996dad4fa35db06f0b86969f5d9f472f05802b85f008db5",
+      "status": "complete",
+      "trainer": {
+        "arm": "central",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      },
+      "verified_copies": 1
+    },
+    "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293": {
+      "arm": "party_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "linear_svm",
+      "fusion_rules": [
+        "backward_elimination",
+        "best_party",
+        "cost_aware",
+        "diversity_selection",
+        "dynamic_selection",
+        "equal_weights",
+        "exhaustive_selection",
+        "forward_selection",
+        "learned_weights",
+        "stacking",
+        "threshold",
+        "top_k"
+      ],
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "BALANCED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_BALANCING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.4741724180371741,
+        "cross_party_interaction_ratio": 0.466449473754465,
+        "cross_party_mutual_information_ratio": 0.45583995566165236,
+        "feature_balance": 0.9876925088958033,
+        "information_balance": 0.9999999763331965,
+        "information_target_deviation": 0.00018113297919725158,
+        "inter_party_correlation": 0.19188792170563482,
+        "intra_party_correlation": 0.2148576536367224,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 0.060962334002397256,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": false
+      },
+      "phases": [
+        {
+          "attempt_id": "f6738de18e014c73b792bb7e3a119ad6",
+          "cpu_seconds": 0.058644999999999836,
+          "phase": "preparation",
+          "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+          "started_utc": "2026-12-17T22:10:48.356363+00:00",
+          "status": "ok",
+          "wall_seconds": 0.058649792001233436
+        },
+        {
+          "attempt_id": "f6738de18e014c73b792bb7e3a119ad6",
+          "cpu_seconds": 0.09739900000000024,
+          "phase": "partition",
+          "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+          "started_utc": "2026-12-17T22:10:48.415254+00:00",
+          "status": "ok",
+          "wall_seconds": 0.09741270800077473
+        },
+        {
+          "attempt_id": "f6738de18e014c73b792bb7e3a119ad6",
+          "cpu_seconds": 0.049961000000000144,
+          "phase": "fit",
+          "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+          "started_utc": "2026-12-17T22:10:48.512736+00:00",
+          "status": "ok",
+          "wall_seconds": 0.05004154199923505
+        },
+        {
+          "attempt_id": "f6738de18e014c73b792bb7e3a119ad6",
+          "cpu_seconds": 0.021776000000000018,
+          "phase": "selection_scores",
+          "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+          "started_utc": "2026-12-17T22:10:48.562846+00:00",
+          "status": "ok",
+          "wall_seconds": 0.021937749999779044
+        },
+        {
+          "attempt_id": "f6738de18e014c73b792bb7e3a119ad6",
+          "cpu_seconds": 0.14726499999999998,
+          "phase": "fusion",
+          "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+          "started_utc": "2026-12-17T22:10:48.584891+00:00",
+          "status": "ok",
+          "wall_seconds": 0.1478952909965301
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/telco-customer-churn/p098/runs/91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293/f6738de18e014c73b792bb7e3a119ad6",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.8034066713981547,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                947,
+                88
+              ],
+              [
+                189,
+                185
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7221395990565533,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8724090280976509,
+                "recall": 0.914975845410628,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5718701700154559,
+                "recall": 0.4946524064171123,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.01333208300275146,
+          "rule": "backward_elimination",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7934705464868701,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                939,
+                96
+              ],
+              [
+                195,
+                179
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7087273323998833,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8658367911479945,
+                "recall": 0.9072463768115943,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.551617873651772,
+                "recall": 0.4786096256684492,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.007006791998719564,
+          "rule": "best_party",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7934705464868701,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                939,
+                96
+              ],
+              [
+                195,
+                179
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7087273323998833,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8658367911479945,
+                "recall": 0.9072463768115943,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.551617873651772,
+                "recall": 0.4786096256684492,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.007514708002418047,
+          "rule": "cost_aware",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8034066713981547,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                947,
+                88
+              ],
+              [
+                189,
+                185
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7221395990565533,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8724090280976509,
+                "recall": 0.914975845410628,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5718701700154559,
+                "recall": 0.4946524064171123,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012711291001323843,
+          "rule": "diversity_selection",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7998580553584103,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                966,
+                69
+              ],
+              [
+                213,
+                161
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7028706545343599,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8726287262872628,
+                "recall": 0.9333333333333333,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5331125827814569,
+                "recall": 0.4304812834224599,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.01260645900038071,
+          "rule": "dynamic_selection",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8034066713981547,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                947,
+                88
+              ],
+              [
+                189,
+                185
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7221395990565533,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8724090280976509,
+                "recall": 0.914975845410628,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5718701700154559,
+                "recall": 0.4946524064171123,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012560666000354104,
+          "rule": "equal_weights",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8034066713981547,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                947,
+                88
+              ],
+              [
+                189,
+                185
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7221395990565533,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8724090280976509,
+                "recall": 0.914975845410628,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5718701700154559,
+                "recall": 0.4946524064171123,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.011757125001167879,
+          "rule": "exhaustive_selection",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8034066713981547,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                947,
+                88
+              ],
+              [
+                189,
+                185
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7221395990565533,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8724090280976509,
+                "recall": 0.914975845410628,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5718701700154559,
+                "recall": 0.4946524064171123,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012869250000221655,
+          "rule": "forward_selection",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.808374733853797,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                952,
+                83
+              ],
+              [
+                187,
+                187
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7282751547080974,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8758049678012879,
+                "recall": 0.9198067632850242,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5807453416149069,
+                "recall": 0.5,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012469082997995429,
+          "rule": "learned_weights",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8076650106458482,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                952,
+                83
+              ],
+              [
+                188,
+                186
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7269702007472159,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8754022988505747,
+                "recall": 0.9198067632850242,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.578538102643857,
+                "recall": 0.49732620320855614,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012042542002745904,
+          "rule": "stacking",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8034066713981547,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                947,
+                88
+              ],
+              [
+                189,
+                185
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7221395990565533,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8724090280976509,
+                "recall": 0.914975845410628,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5718701700154559,
+                "recall": 0.4946524064171123,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012442499999451684,
+          "rule": "threshold",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8034066713981547,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                947,
+                88
+              ],
+              [
+                189,
+                185
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7221395990565533,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8724090280976509,
+                "recall": 0.914975845410628,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5718701700154559,
+                "recall": 0.4946524064171123,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.011999458001810126,
+          "rule": "top_k",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        }
+      ],
+      "run_id": "91513493e30d90863a14bbe8796394b12646d69de81f53d21d1e77e88a76a293",
+      "seed": 123,
+      "selected_fusion_rule": "stacking",
+      "skipped_fusion_rules": {},
+      "split_sha256": "019a28b22e4a1c31f996dad4fa35db06f0b86969f5d9f472f05802b85f008db5",
+      "status": "complete",
+      "trainer": {
+        "arm": "party_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      },
+      "verified_copies": 1
+    },
+    "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57": {
+      "arm": "central",
+      "communication": "not_applicable_central",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "linear_svm",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "phases": [
+        {
+          "attempt_id": "229eda37e41f49e6874d7bcb74ffe00b",
+          "cpu_seconds": 0.07764000000000015,
+          "phase": "preparation",
+          "run_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+          "started_utc": "2026-12-17T22:10:48.912875+00:00",
+          "status": "ok",
+          "wall_seconds": 0.07775883300200803
+        },
+        {
+          "attempt_id": "229eda37e41f49e6874d7bcb74ffe00b",
+          "cpu_seconds": 0.07875900000000025,
+          "phase": "fit",
+          "run_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+          "started_utc": "2026-12-17T22:10:48.990807+00:00",
+          "status": "ok",
+          "wall_seconds": 0.07892899999933434
+        },
+        {
+          "attempt_id": "229eda37e41f49e6874d7bcb74ffe00b",
+          "cpu_seconds": 0.012647999999999993,
+          "phase": "inference",
+          "run_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+          "started_utc": "2026-12-17T22:10:49.069892+00:00",
+          "status": "ok",
+          "wall_seconds": 0.012687207999988459
+        },
+        {
+          "attempt_id": "229eda37e41f49e6874d7bcb74ffe00b",
+          "cpu_seconds": 0.010288000000000075,
+          "phase": "evaluation",
+          "run_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+          "started_utc": "2026-12-17T22:10:49.082742+00:00",
+          "status": "ok",
+          "wall_seconds": 0.010293207997165155
+        },
+        {
+          "attempt_id": "229eda37e41f49e6874d7bcb74ffe00b",
+          "cpu_seconds": 0.005879999999999885,
+          "phase": "persistence",
+          "run_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+          "started_utc": "2026-12-17T22:10:49.093156+00:00",
+          "status": "ok",
+          "wall_seconds": 0.0059400419995654374
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/telco-customer-churn/p098/runs/9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57/229eda37e41f49e6874d7bcb74ffe00b",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.8076650106458482,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                930,
+                105
+              ],
+              [
+                166,
+                208
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.739180476462725,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8728296574378226,
+                "recall": 0.8985507246376812,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.6055312954876274,
+                "recall": 0.5561497326203209,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        }
+      ],
+      "run_id": "9ca70cb20f15d483189cb6c06dfdd92918a52c86044cdb5261a6e76b8ebcce57",
+      "seed": 456,
+      "split_sha256": "ed7d7fc6a927a30edee3e03f15117c22cd5b95c25b91f473c6a6958a50b80718",
+      "status": "complete",
+      "trainer": {
+        "arm": "central",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      },
+      "verified_copies": 1
+    },
+    "b4a247124c5dc95db103acc7d94c49c064e051b74e7a45a0b17365983bbb816c": {
+      "arm": "label_holder_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "linear_svm",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "BALANCED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_BALANCING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.4741724180371741,
+        "cross_party_interaction_ratio": 0.466449473754465,
+        "cross_party_mutual_information_ratio": 0.45583995566165236,
+        "feature_balance": 0.9876925088958033,
+        "information_balance": 0.9999999763331965,
+        "information_target_deviation": 0.00018113297919725158,
+        "inter_party_correlation": 0.19188792170563482,
+        "intra_party_correlation": 0.2148576536367224,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 0.004174165998847457,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": true
+      },
+      "phases": [
+        {
+          "attempt_id": "2931948bde9845399165762d7a7371e4",
+          "cpu_seconds": 0.06996199999999986,
+          "phase": "preparation",
+          "run_id": "b4a247124c5dc95db103acc7d94c49c064e051b74e7a45a0b17365983bbb816c",
+          "started_utc": "2026-12-17T22:10:48.752697+00:00",
+          "status": "ok",
+          "wall_seconds": 0.0700689590012189
+        },
+        {
+          "attempt_id": "2931948bde9845399165762d7a7371e4",
+          "cpu_seconds": 0.044022000000000006,
+          "phase": "partition",
+          "run_id": "b4a247124c5dc95db103acc7d94c49c064e051b74e7a45a0b17365983bbb816c",
+          "started_utc": "2026-12-17T22:10:48.823118+00:00",
+          "status": "ok",
+          "wall_seconds": 0.044051249999029096
+        },
+        {
+          "attempt_id": "2931948bde9845399165762d7a7371e4",
+          "cpu_seconds": 0.0027490000000001125,
+          "phase": "fit",
+          "run_id": "b4a247124c5dc95db103acc7d94c49c064e051b74e7a45a0b17365983bbb816c",
+          "started_utc": "2026-12-17T22:10:48.867241+00:00",
+          "status": "ok",
+          "wall_seconds": 0.0027492500012158416
+        },
+        {
+          "attempt_id": "2931948bde9845399165762d7a7371e4",
+          "cpu_seconds": 0.008718000000000004,
+          "phase": "inference",
+          "run_id": "b4a247124c5dc95db103acc7d94c49c064e051b74e7a45a0b17365983bbb816c",
+          "started_utc": "2026-12-17T22:10:48.870047+00:00",
+          "status": "ok",
+          "wall_seconds": 0.008740042001591064
+        },
+        {
+          "attempt_id": "2931948bde9845399165762d7a7371e4",
+          "cpu_seconds": 0.011795999999999918,
+          "phase": "evaluation",
+          "run_id": "b4a247124c5dc95db103acc7d94c49c064e051b74e7a45a0b17365983bbb816c",
+          "started_utc": "2026-12-17T22:10:48.878927+00:00",
+          "status": "ok",
+          "wall_seconds": 0.011801415999798337
+        },
+        {
+          "attempt_id": "2931948bde9845399165762d7a7371e4",
+          "cpu_seconds": 0.002798999999999996,
+          "phase": "persistence",
+          "run_id": "b4a247124c5dc95db103acc7d94c49c064e051b74e7a45a0b17365983bbb816c",
+          "started_utc": "2026-12-17T22:10:48.890852+00:00",
+          "status": "ok",
+          "wall_seconds": 0.0027999580015602987
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/telco-customer-churn/p098/runs/b4a247124c5dc95db103acc7d94c49c064e051b74e7a45a0b17365983bbb816c/2931948bde9845399165762d7a7371e4",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.7934705464868701,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                939,
+                96
+              ],
+              [
+                195,
+                179
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7087273323998833,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8658367911479945,
+                "recall": 0.9072463768115943,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.551617873651772,
+                "recall": 0.4786096256684492,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        }
+      ],
+      "run_id": "b4a247124c5dc95db103acc7d94c49c064e051b74e7a45a0b17365983bbb816c",
+      "seed": 123,
+      "split_sha256": "019a28b22e4a1c31f996dad4fa35db06f0b86969f5d9f472f05802b85f008db5",
+      "status": "complete",
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        },
+        "party": 0
+      },
+      "verified_copies": 1
+    },
+    "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c": {
+      "arm": "party_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "linear_svm",
+      "fusion_rules": [
+        "backward_elimination",
+        "best_party",
+        "cost_aware",
+        "diversity_selection",
+        "dynamic_selection",
+        "equal_weights",
+        "exhaustive_selection",
+        "forward_selection",
+        "learned_weights",
+        "stacking",
+        "threshold",
+        "top_k"
+      ],
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "BALANCED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_BALANCING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.4700935772321805,
+        "cross_party_interaction_ratio": 0.4899337006631539,
+        "cross_party_mutual_information_ratio": 0.4336464437724904,
+        "feature_balance": 1.0,
+        "information_balance": 0.9999999734876033,
+        "information_target_deviation": 0.0001917132908978436,
+        "inter_party_correlation": 0.18508837550306018,
+        "intra_party_correlation": 0.21812184611226793,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 0.06428958299875376,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": false
+      },
+      "phases": [
+        {
+          "attempt_id": "39c2f358946449c5b22fd8676f320733",
+          "cpu_seconds": 0.06223500000000004,
+          "phase": "preparation",
+          "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+          "started_utc": "2026-12-17T22:10:47.570765+00:00",
+          "status": "ok",
+          "wall_seconds": 0.06268904100215877
+        },
+        {
+          "attempt_id": "39c2f358946449c5b22fd8676f320733",
+          "cpu_seconds": 0.1033590000000002,
+          "phase": "partition",
+          "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+          "started_utc": "2026-12-17T22:10:47.633885+00:00",
+          "status": "ok",
+          "wall_seconds": 0.10390337499848101
+        },
+        {
+          "attempt_id": "39c2f358946449c5b22fd8676f320733",
+          "cpu_seconds": 0.05267699999999986,
+          "phase": "fit",
+          "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+          "started_utc": "2026-12-17T22:10:47.737871+00:00",
+          "status": "ok",
+          "wall_seconds": 0.05298841699914192
+        },
+        {
+          "attempt_id": "39c2f358946449c5b22fd8676f320733",
+          "cpu_seconds": 0.021820000000000173,
+          "phase": "selection_scores",
+          "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+          "started_utc": "2026-12-17T22:10:47.790963+00:00",
+          "status": "ok",
+          "wall_seconds": 0.021880042000702815
+        },
+        {
+          "attempt_id": "39c2f358946449c5b22fd8676f320733",
+          "cpu_seconds": 0.1447909999999999,
+          "phase": "fusion",
+          "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+          "started_utc": "2026-12-17T22:10:47.812948+00:00",
+          "status": "ok",
+          "wall_seconds": 0.14519341699997312
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/telco-customer-churn/p098/runs/ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c/39c2f358946449c5b22fd8676f320733",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.7750177430801988,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                922,
+                113
+              ],
+              [
+                204,
+                170
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6854062292881206,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8533086534012031,
+                "recall": 0.8908212560386474,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.517503805175038,
+                "recall": 0.45454545454545453,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.006677833000139799,
+          "rule": "backward_elimination",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7750177430801988,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                922,
+                113
+              ],
+              [
+                204,
+                170
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6854062292881206,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8533086534012031,
+                "recall": 0.8908212560386474,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.517503805175038,
+                "recall": 0.45454545454545453,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.0063074579993553925,
+          "rule": "best_party",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7750177430801988,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                922,
+                113
+              ],
+              [
+                204,
+                170
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6854062292881206,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8533086534012031,
+                "recall": 0.8908212560386474,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.517503805175038,
+                "recall": 0.45454545454545453,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.006126042000687448,
+          "rule": "cost_aware",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7934705464868701,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                967,
+                68
+              ],
+              [
+                223,
+                151
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6892441783352596,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8692134831460674,
+                "recall": 0.9342995169082126,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5092748735244519,
+                "recall": 0.4037433155080214,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012893540999357356,
+          "rule": "diversity_selection",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7771469127040455,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                1000,
+                35
+              ],
+              [
+                279,
+                95
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6206441810374395,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8643042350907519,
+                "recall": 0.966183574879227,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.376984126984127,
+                "recall": 0.2540106951871658,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012831000000005588,
+          "rule": "dynamic_selection",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7934705464868701,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                967,
+                68
+              ],
+              [
+                223,
+                151
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6892441783352596,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8692134831460674,
+                "recall": 0.9342995169082126,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5092748735244519,
+                "recall": 0.4037433155080214,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.013079874999675667,
+          "rule": "equal_weights",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7750177430801988,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                922,
+                113
+              ],
+              [
+                204,
+                170
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6854062292881206,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8533086534012031,
+                "recall": 0.8908212560386474,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.517503805175038,
+                "recall": 0.45454545454545453,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.00766062500042608,
+          "rule": "exhaustive_selection",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7750177430801988,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                922,
+                113
+              ],
+              [
+                204,
+                170
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6854062292881206,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8533086534012031,
+                "recall": 0.8908212560386474,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.517503805175038,
+                "recall": 0.45454545454545453,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.006605583999771625,
+          "rule": "forward_selection",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7885024840312278,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                953,
+                82
+              ],
+              [
+                216,
+                158
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6897246345111346,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8647912885662432,
+                "recall": 0.9207729468599034,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5146579804560261,
+                "recall": 0.42245989304812837,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.01269016700098291,
+          "rule": "learned_weights",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7920511000709723,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                937,
+                98
+              ],
+              [
+                195,
+                179
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.707356613693604,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8647900323027227,
+                "recall": 0.9053140096618357,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5499231950844854,
+                "recall": 0.4786096256684492,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012683042001299327,
+          "rule": "stacking",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7934705464868701,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                967,
+                68
+              ],
+              [
+                223,
+                151
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6892441783352596,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8692134831460674,
+                "recall": 0.9342995169082126,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5092748735244519,
+                "recall": 0.4037433155080214,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.01375345899941749,
+          "rule": "threshold",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7750177430801988,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                922,
+                113
+              ],
+              [
+                204,
+                170
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6854062292881206,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8533086534012031,
+                "recall": 0.8908212560386474,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.517503805175038,
+                "recall": 0.45454545454545453,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.006543666997458786,
+          "rule": "top_k",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        }
+      ],
+      "run_id": "ce700af1a1166e801b0ba416ddab0d8577067b24e93b5380d0f3385b5fd5a22c",
+      "seed": 42,
+      "selected_fusion_rule": "stacking",
+      "skipped_fusion_rules": {},
+      "split_sha256": "16e8be4b729298888e8789979ffc9988e4caf97eb4e5a89aaa3147bf3f46f446",
+      "status": "complete",
+      "trainer": {
+        "arm": "party_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      },
+      "verified_copies": 1
+    },
+    "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010": {
+      "arm": "party_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "linear_svm",
+      "fusion_rules": [
+        "backward_elimination",
+        "best_party",
+        "cost_aware",
+        "diversity_selection",
+        "dynamic_selection",
+        "equal_weights",
+        "exhaustive_selection",
+        "forward_selection",
+        "learned_weights",
+        "stacking",
+        "threshold",
+        "top_k"
+      ],
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "BALANCED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_BALANCING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.49491163971708524,
+        "cross_party_interaction_ratio": 0.4979430290621893,
+        "cross_party_mutual_information_ratio": 0.4731784734796055,
+        "feature_balance": 0.9986359641585719,
+        "information_balance": 0.9999996674444281,
+        "information_target_deviation": 0.0006789844466049688,
+        "inter_party_correlation": 0.19522635354351994,
+        "intra_party_correlation": 0.20749330969206742,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 0.06109791700146161,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": false
+      },
+      "phases": [
+        {
+          "attempt_id": "c31e3baf5cd849eeb9e3039682b024fe",
+          "cpu_seconds": 0.06028000000000011,
+          "phase": "preparation",
+          "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+          "started_utc": "2026-12-17T22:10:49.118331+00:00",
+          "status": "ok",
+          "wall_seconds": 0.06035675000021001
+        },
+        {
+          "attempt_id": "c31e3baf5cd849eeb9e3039682b024fe",
+          "cpu_seconds": 0.09840500000000008,
+          "phase": "partition",
+          "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+          "started_utc": "2026-12-17T22:10:49.178908+00:00",
+          "status": "ok",
+          "wall_seconds": 0.0984498750003695
+        },
+        {
+          "attempt_id": "c31e3baf5cd849eeb9e3039682b024fe",
+          "cpu_seconds": 0.05082899999999979,
+          "phase": "fit",
+          "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+          "started_utc": "2026-12-17T22:10:49.277427+00:00",
+          "status": "ok",
+          "wall_seconds": 0.05089112499990733
+        },
+        {
+          "attempt_id": "c31e3baf5cd849eeb9e3039682b024fe",
+          "cpu_seconds": 0.021808999999999745,
+          "phase": "selection_scores",
+          "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+          "started_utc": "2026-12-17T22:10:49.328399+00:00",
+          "status": "ok",
+          "wall_seconds": 0.02188416699937079
+        },
+        {
+          "attempt_id": "c31e3baf5cd849eeb9e3039682b024fe",
+          "cpu_seconds": 0.15487800000000007,
+          "phase": "fusion",
+          "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+          "started_utc": "2026-12-17T22:10:49.350379+00:00",
+          "status": "ok",
+          "wall_seconds": 0.15704120800000965
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/telco-customer-churn/p098/runs/e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010/c31e3baf5cd849eeb9e3039682b024fe",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.8034066713981547,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                938,
+                97
+              ],
+              [
+                180,
+                194
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7274004798340487,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.871342313051556,
+                "recall": 0.9062801932367149,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5834586466165413,
+                "recall": 0.5187165775401069,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.01278325000021141,
+          "rule": "backward_elimination",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8076650106458482,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                939,
+                96
+              ],
+              [
+                175,
+                199
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7344063112748933,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8738948348068869,
+                "recall": 0.9072463768115943,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5949177877428998,
+                "recall": 0.5320855614973262,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.006669667000096524,
+          "rule": "best_party",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8076650106458482,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                939,
+                96
+              ],
+              [
+                175,
+                199
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7344063112748933,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8738948348068869,
+                "recall": 0.9072463768115943,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5949177877428998,
+                "recall": 0.5320855614973262,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.0067728329995588865,
+          "rule": "cost_aware",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8034066713981547,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                938,
+                97
+              ],
+              [
+                180,
+                194
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7274004798340487,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.871342313051556,
+                "recall": 0.9062801932367149,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5834586466165413,
+                "recall": 0.5187165775401069,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012423666998074623,
+          "rule": "diversity_selection",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7899219304471257,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                962,
+                73
+              ],
+              [
+                223,
+                151
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6858416945373467,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8666666666666667,
+                "recall": 0.9294685990338164,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5050167224080268,
+                "recall": 0.4037433155080214,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012335667001025286,
+          "rule": "dynamic_selection",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8034066713981547,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                938,
+                97
+              ],
+              [
+                180,
+                194
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7274004798340487,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.871342313051556,
+                "recall": 0.9062801932367149,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5834586466165413,
+                "recall": 0.5187165775401069,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012517666000348981,
+          "rule": "equal_weights",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8034066713981547,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                938,
+                97
+              ],
+              [
+                180,
+                194
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7274004798340487,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.871342313051556,
+                "recall": 0.9062801932367149,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5834586466165413,
+                "recall": 0.5187165775401069,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012171333000878803,
+          "rule": "exhaustive_selection",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8034066713981547,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                938,
+                97
+              ],
+              [
+                180,
+                194
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7274004798340487,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.871342313051556,
+                "recall": 0.9062801932367149,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5834586466165413,
+                "recall": 0.5187165775401069,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.01204933400003938,
+          "rule": "forward_selection",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8026969481902059,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                937,
+                98
+              ],
+              [
+                180,
+                194
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7267002132243767,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.870817843866171,
+                "recall": 0.9053140096618357,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5825825825825826,
+                "recall": 0.5187165775401069,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012636750001547625,
+          "rule": "learned_weights",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8048261178140526,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                935,
+                100
+              ],
+              [
+                175,
+                199
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7315883720044196,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8717948717948718,
+                "recall": 0.9033816425120773,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5913818722139673,
+                "recall": 0.5320855614973262,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012296667002374306,
+          "rule": "stacking",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8034066713981547,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                938,
+                97
+              ],
+              [
+                180,
+                194
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7274004798340487,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.871342313051556,
+                "recall": 0.9062801932367149,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5834586466165413,
+                "recall": 0.5187165775401069,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.012429875001544133,
+          "rule": "threshold",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8034066713981547,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                938,
+                97
+              ],
+              [
+                180,
+                194
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7274004798340487,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.871342313051556,
+                "recall": 0.9062801932367149,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5834586466165413,
+                "recall": 0.5187165775401069,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "MacBook-Air-von-Alexander.local",
+          "replay_inference_seconds": 0.011650874999759253,
+          "rule": "top_k",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        }
+      ],
+      "run_id": "e6704b862ed3b283cd84f716d6a3b6378d05b6536f3137ba66a461b8214c8010",
+      "seed": 456,
+      "selected_fusion_rule": "backward_elimination",
+      "skipped_fusion_rules": {},
+      "split_sha256": "ed7d7fc6a927a30edee3e03f15117c22cd5b95c25b91f473c6a6958a50b80718",
+      "status": "complete",
+      "trainer": {
+        "arm": "party_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      },
+      "verified_copies": 1
+    },
+    "ea066c6bf5209f62e1877550bd65b000c3285aacf1c0448d09166fb38db37084": {
+      "arm": "label_holder_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "linear_svm",
+      "host": "MacBook-Air-von-Alexander.local",
+      "host_memory_at_start": {
+        "available_bytes": null,
+        "reason": "Unsupported platform: darwin",
+        "source": null,
+        "total_bytes": null
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "BALANCED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_BALANCING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.4700935772321805,
+        "cross_party_interaction_ratio": 0.4899337006631539,
+        "cross_party_mutual_information_ratio": 0.4336464437724904,
+        "feature_balance": 1.0,
+        "information_balance": 0.9999999734876033,
+        "information_target_deviation": 0.0001917132908978436,
+        "inter_party_correlation": 0.18508837550306018,
+        "intra_party_correlation": 0.21812184611226793,
+        "partition_memory_bytes": null,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": null,
+        "partition_memory_rss_start_bytes": null,
+        "partition_memory_samples": 0,
+        "partition_memory_source": null,
+        "partition_seconds": 0.0054817500022181775,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": true
+      },
+      "phases": [
+        {
+          "attempt_id": "1c39898466144c8cac5174e29d158ddd",
+          "cpu_seconds": 0.08456299999999994,
+          "phase": "preparation",
+          "run_id": "ea066c6bf5209f62e1877550bd65b000c3285aacf1c0448d09166fb38db37084",
+          "started_utc": "2026-12-17T22:10:47.977588+00:00",
+          "status": "ok",
+          "wall_seconds": 0.09464062499682768
+        },
+        {
+          "attempt_id": "1c39898466144c8cac5174e29d158ddd",
+          "cpu_seconds": 0.048827000000000176,
+          "phase": "partition",
+          "run_id": "ea066c6bf5209f62e1877550bd65b000c3285aacf1c0448d09166fb38db37084",
+          "started_utc": "2026-12-17T22:10:48.072513+00:00",
+          "status": "ok",
+          "wall_seconds": 0.04892012499840348
+        },
+        {
+          "attempt_id": "1c39898466144c8cac5174e29d158ddd",
+          "cpu_seconds": 0.003225999999999951,
+          "phase": "fit",
+          "run_id": "ea066c6bf5209f62e1877550bd65b000c3285aacf1c0448d09166fb38db37084",
+          "started_utc": "2026-12-17T22:10:48.121527+00:00",
+          "status": "ok",
+          "wall_seconds": 0.0032313329975295346
+        },
+        {
+          "attempt_id": "1c39898466144c8cac5174e29d158ddd",
+          "cpu_seconds": 0.009328000000000003,
+          "phase": "inference",
+          "run_id": "ea066c6bf5209f62e1877550bd65b000c3285aacf1c0448d09166fb38db37084",
+          "started_utc": "2026-12-17T22:10:48.124845+00:00",
+          "status": "ok",
+          "wall_seconds": 0.009323124999355059
+        },
+        {
+          "attempt_id": "1c39898466144c8cac5174e29d158ddd",
+          "cpu_seconds": 0.011600000000000055,
+          "phase": "evaluation",
+          "run_id": "ea066c6bf5209f62e1877550bd65b000c3285aacf1c0448d09166fb38db37084",
+          "started_utc": "2026-12-17T22:10:48.134332+00:00",
+          "status": "ok",
+          "wall_seconds": 0.011608000000705943
+        },
+        {
+          "attempt_id": "1c39898466144c8cac5174e29d158ddd",
+          "cpu_seconds": 0.0032079999999998776,
+          "phase": "persistence",
+          "run_id": "ea066c6bf5209f62e1877550bd65b000c3285aacf1c0448d09166fb38db37084",
+          "started_utc": "2026-12-17T22:10:48.146104+00:00",
+          "status": "ok",
+          "wall_seconds": 0.003208542002539616
+        }
+      ],
+      "protocol": null,
+      "representative": "/Users/alexanderpatola/Development/Project-V/outputs/study_071_140/runs/telco-customer-churn/p098/runs/ea066c6bf5209f62e1877550bd65b000c3285aacf1c0448d09166fb38db37084/1c39898466144c8cac5174e29d158ddd",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.7750177430801988,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                922,
+                113
+              ],
+              [
+                204,
+                170
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6854062292881206,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8533086534012031,
+                "recall": 0.8908212560386474,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.517503805175038,
+                "recall": 0.45454545454545453,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        }
+      ],
+      "run_id": "ea066c6bf5209f62e1877550bd65b000c3285aacf1c0448d09166fb38db37084",
+      "seed": 42,
+      "split_sha256": "16e8be4b729298888e8789979ffc9988e4caf97eb4e5a89aaa3147bf3f46f446",
+      "status": "complete",
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        },
+        "party": 0
+      },
+      "verified_copies": 1
+    }
+  }
+}
