@@ -1,0 +1,4389 @@
+{
+  "equivalent_partitions": [],
+  "manifest_sha256": "65c0decd87e5050769f4648d5057c88cf8b61c60fb91d7833ae88c14465fbc0e",
+  "pair_summaries": [
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 5,
+          "semantic_groups": null,
+          "strategy": "CORRELATION_GROUPING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "stacking",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.004494913650343009,
+          "sample_sd": 0.008930487858139043
+        },
+        "macro_f1": {
+          "mean": -0.0034317483867349527,
+          "sample_sd": 0.012439466800841688
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 5,
+          "semantic_groups": null,
+          "strategy": "CORRELATION_GROUPING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "diversity_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.003785190442394152,
+          "sample_sd": 0.015954308303844235
+        },
+        "macro_f1": {
+          "mean": -0.02610774925894499,
+          "sample_sd": 0.03163130614831531
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 5,
+          "semantic_groups": null,
+          "strategy": "CORRELATION_GROUPING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "threshold",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.003075467234445258,
+          "sample_sd": 0.01688982185815146
+        },
+        "macro_f1": {
+          "mean": -0.03110585649185867,
+          "sample_sd": 0.024453367117519692
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 5,
+          "semantic_groups": null,
+          "strategy": "CORRELATION_GROUPING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "forward_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.004021764845043796,
+          "sample_sd": 0.01270252543994209
+        },
+        "macro_f1": {
+          "mean": -0.01427686160416893,
+          "sample_sd": 0.017635095807540847
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 5,
+          "semantic_groups": null,
+          "strategy": "CORRELATION_GROUPING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "top_k",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.004021764845043796,
+          "sample_sd": 0.01270252543994209
+        },
+        "macro_f1": {
+          "mean": -0.01427686160416893,
+          "sample_sd": 0.017635095807540847
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 5,
+          "semantic_groups": null,
+          "strategy": "CORRELATION_GROUPING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": null,
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "label_holder_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          },
+          "party": 0
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.06174591909155428,
+          "sample_sd": 0.012106970978872957
+        },
+        "macro_f1": {
+          "mean": -0.21297365608417182,
+          "sample_sd": 0.06846663998062077
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 5,
+          "semantic_groups": null,
+          "strategy": "CORRELATION_GROUPING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "backward_elimination",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.004021764845043796,
+          "sample_sd": 0.01270252543994209
+        },
+        "macro_f1": {
+          "mean": -0.01427686160416893,
+          "sample_sd": 0.017635095807540847
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 5,
+          "semantic_groups": null,
+          "strategy": "CORRELATION_GROUPING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "cost_aware",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.004021764845043796,
+          "sample_sd": 0.01270252543994209
+        },
+        "macro_f1": {
+          "mean": -0.01427686160416893,
+          "sample_sd": 0.017635095807540847
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 5,
+          "semantic_groups": null,
+          "strategy": "CORRELATION_GROUPING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "learned_weights",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": 0.0016560208185474323,
+          "sample_sd": 0.013321890915827877
+        },
+        "macro_f1": {
+          "mean": -0.02030892498437986,
+          "sample_sd": 0.013254496615789478
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 5,
+          "semantic_groups": null,
+          "strategy": "CORRELATION_GROUPING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "dynamic_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.04281996687958367,
+          "sample_sd": 0.002868312196115912
+        },
+        "macro_f1": {
+          "mean": -0.21371258652478617,
+          "sample_sd": 0.03553908969480695
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 5,
+          "semantic_groups": null,
+          "strategy": "CORRELATION_GROUPING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "best_party",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.004021764845043796,
+          "sample_sd": 0.01270252543994209
+        },
+        "macro_f1": {
+          "mean": -0.01427686160416893,
+          "sample_sd": 0.017635095807540847
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 5,
+          "semantic_groups": null,
+          "strategy": "CORRELATION_GROUPING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "equal_weights",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.035959309202744295,
+          "sample_sd": 0.003908850636824722
+        },
+        "macro_f1": {
+          "mean": -0.17997458677492614,
+          "sample_sd": 0.043625152811560146
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    },
+    {
+      "condition": {
+        "dataset": {
+          "classes": [
+            "No",
+            "Yes"
+          ],
+          "features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+          ],
+          "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+          "id": "telco-customer-churn",
+          "id_column": "customerID",
+          "preprocessing": {
+            "categorical": [
+              "gender",
+              "SeniorCitizen",
+              "Partner",
+              "Dependents",
+              "PhoneService",
+              "MultipleLines",
+              "InternetService",
+              "OnlineSecurity",
+              "OnlineBackup",
+              "DeviceProtection",
+              "TechSupport",
+              "StreamingTV",
+              "StreamingMovies",
+              "Contract",
+              "PaperlessBilling",
+              "PaymentMethod"
+            ],
+            "categorical_fill": "<missing>",
+            "categorical_imputation": "most_frequent",
+            "categories": {},
+            "encoding": "onehot",
+            "missing_tokens": [
+              ""
+            ],
+            "numeric_fill": 0,
+            "numeric_imputation": "median",
+            "scaling": "standard"
+          },
+          "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+          "target": "Churn",
+          "version": "sha256-88be4b93fbe0"
+        },
+        "partition": {
+          "hybrid_weights": null,
+          "information_distribution": "UNCONTROLLED",
+          "label_holder": 0,
+          "parties": 5,
+          "semantic_groups": null,
+          "strategy": "CORRELATION_GROUPING",
+          "target_weights": [],
+          "unit": "raw_feature_group"
+        },
+        "reference_arm": "central",
+        "rule": "exhaustive_selection",
+        "split": {
+          "inner_folds": 3,
+          "selection_fraction": 0.2,
+          "strategy": "stratified",
+          "test_fraction": 0.2
+        },
+        "trainer": {
+          "arm": "party_local",
+          "family": "xgboost",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          }
+        }
+      },
+      "deltas": {
+        "accuracy": {
+          "mean": -0.004021764845043796,
+          "sample_sd": 0.01270252543994209
+        },
+        "macro_f1": {
+          "mean": -0.01427686160416893,
+          "sample_sd": 0.017635095807540847
+        }
+      },
+      "expected_repeats": 3,
+      "paired_repeats": 3,
+      "status_counts": {
+        "paired": 3
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "accuracy": 0.009936124911284594,
+      "macro_f1": 0.005738679181993556,
+      "reference_arm": "central",
+      "reference_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+      "rule": "backward_elimination",
+      "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.009936124911284594,
+      "macro_f1": 0.005738679181993556,
+      "reference_arm": "central",
+      "reference_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+      "rule": "best_party",
+      "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.009936124911284594,
+      "macro_f1": 0.005738679181993556,
+      "reference_arm": "central",
+      "reference_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+      "rule": "cost_aware",
+      "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.009936124911284594,
+      "macro_f1": 0.005738679181993556,
+      "reference_arm": "central",
+      "reference_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+      "rule": "diversity_selection",
+      "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.045422285308729604,
+      "macro_f1": -0.2539918128780966,
+      "reference_arm": "central",
+      "reference_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+      "rule": "dynamic_selection",
+      "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.039744499645138376,
+      "macro_f1": -0.23034856280244975,
+      "reference_arm": "central",
+      "reference_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+      "rule": "equal_weights",
+      "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.009936124911284594,
+      "macro_f1": 0.005738679181993556,
+      "reference_arm": "central",
+      "reference_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+      "rule": "exhaustive_selection",
+      "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.009936124911284594,
+      "macro_f1": 0.005738679181993556,
+      "reference_arm": "central",
+      "reference_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+      "rule": "forward_selection",
+      "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.01348474095102914,
+      "macro_f1": -0.007868917323706537,
+      "reference_arm": "central",
+      "reference_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+      "rule": "learned_weights",
+      "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.012775017743080208,
+      "macro_f1": 0.005193856633998628,
+      "reference_arm": "central",
+      "reference_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+      "rule": "stacking",
+      "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.012065294535131277,
+      "macro_f1": -0.009255642516747487,
+      "reference_arm": "central",
+      "reference_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+      "rule": "threshold",
+      "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.009936124911284594,
+      "macro_f1": 0.005738679181993556,
+      "reference_arm": "central",
+      "reference_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+      "rule": "top_k",
+      "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.05819730305180981,
+      "macro_f1": -0.14234872681972877,
+      "reference_arm": "central",
+      "reference_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+      "rule": null,
+      "run_id": "504078bf646f7fafb7777c95d6350efe849e6484455db4d8405af8b0c0e2c044",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.014904187366926891,
+      "macro_f1": -0.027529658872215035,
+      "reference_arm": "central",
+      "reference_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+      "rule": "backward_elimination",
+      "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.014904187366926891,
+      "macro_f1": -0.027529658872215035,
+      "reference_arm": "central",
+      "reference_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+      "rule": "best_party",
+      "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.014904187366926891,
+      "macro_f1": -0.027529658872215035,
+      "reference_arm": "central",
+      "reference_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+      "rule": "cost_aware",
+      "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.02129169623846705,
+      "macro_f1": -0.0575194519568476,
+      "reference_arm": "central",
+      "reference_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+      "rule": "diversity_selection",
+      "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.04329311568488292,
+      "macro_f1": -0.1867748236278305,
+      "reference_arm": "central",
+      "reference_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+      "rule": "dynamic_selection",
+      "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.03619588360539394,
+      "macro_f1": -0.15481696227306396,
+      "reference_arm": "central",
+      "reference_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+      "rule": "equal_weights",
+      "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.014904187366926891,
+      "macro_f1": -0.027529658872215035,
+      "reference_arm": "central",
+      "reference_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+      "rule": "exhaustive_selection",
+      "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.014904187366926891,
+      "macro_f1": -0.027529658872215035,
+      "reference_arm": "central",
+      "reference_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+      "rule": "forward_selection",
+      "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.012775017743080208,
+      "macro_f1": -0.03425009048830985,
+      "reference_arm": "central",
+      "reference_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+      "rule": "learned_weights",
+      "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.004968062455642297,
+      "macro_f1": -0.01769138646470636,
+      "reference_arm": "central",
+      "reference_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+      "rule": "stacking",
+      "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.02129169623846705,
+      "macro_f1": -0.0575194519568476,
+      "reference_arm": "central",
+      "reference_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+      "rule": "threshold",
+      "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.014904187366926891,
+      "macro_f1": -0.027529658872215035,
+      "reference_arm": "central",
+      "reference_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+      "rule": "top_k",
+      "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.07523066004258339,
+      "macro_f1": -0.21751648771516552,
+      "reference_arm": "central",
+      "reference_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+      "rule": null,
+      "run_id": "80c9e155605c6e578e394c627485d96449ea8870ca210cdf7223ef454e1624ec",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.05180979418026965,
+      "macro_f1": -0.2790557537176212,
+      "reference_arm": "central",
+      "reference_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+      "rule": null,
+      "run_id": "848cf3f14db0cf5d11c3480de26475c6976ee98ab97a17670c104a73931bdc33",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.007097232079489091,
+      "macro_f1": -0.02103960512228531,
+      "reference_arm": "central",
+      "reference_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+      "rule": "backward_elimination",
+      "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.007097232079489091,
+      "macro_f1": -0.02103960512228531,
+      "reference_arm": "central",
+      "reference_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+      "rule": "best_party",
+      "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.007097232079489091,
+      "macro_f1": -0.02103960512228531,
+      "reference_arm": "central",
+      "reference_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+      "rule": "cost_aware",
+      "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.0,
+      "macro_f1": -0.026542475001980925,
+      "reference_arm": "central",
+      "reference_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+      "rule": "diversity_selection",
+      "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.03974449964513849,
+      "macro_f1": -0.2003711230684314,
+      "reference_arm": "central",
+      "reference_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+      "rule": "dynamic_selection",
+      "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.031937544357700576,
+      "macro_f1": -0.1547582352492647,
+      "reference_arm": "central",
+      "reference_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+      "rule": "equal_weights",
+      "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.007097232079489091,
+      "macro_f1": -0.02103960512228531,
+      "reference_arm": "central",
+      "reference_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+      "rule": "exhaustive_selection",
+      "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.007097232079489091,
+      "macro_f1": -0.02103960512228531,
+      "reference_arm": "central",
+      "reference_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+      "rule": "forward_selection",
+      "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.004258339247693366,
+      "macro_f1": -0.0188077671411232,
+      "reference_arm": "central",
+      "reference_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+      "rule": "learned_weights",
+      "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.005677785663591117,
+      "macro_f1": 0.0022022846705028742,
+      "reference_arm": "central",
+      "reference_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+      "rule": "stacking",
+      "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+      "status": "paired"
+    },
+    {
+      "accuracy": 0.0,
+      "macro_f1": -0.026542475001980925,
+      "reference_arm": "central",
+      "reference_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+      "rule": "threshold",
+      "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+      "status": "paired"
+    },
+    {
+      "accuracy": -0.007097232079489091,
+      "macro_f1": -0.02103960512228531,
+      "reference_arm": "central",
+      "reference_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+      "rule": "top_k",
+      "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+      "status": "paired"
+    }
+  ],
+  "runs": {
+    "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac": {
+      "arm": "central",
+      "communication": "not_applicable_central",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "DESKTOP-M2DDINJ",
+      "host_memory_at_start": {
+        "available_bytes": 44436103168,
+        "source": "GlobalMemoryStatusEx",
+        "total_bytes": 68103761920
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "phases": [
+        {
+          "attempt_id": "dc1f5ea17818491d8d737bae96297eda",
+          "cpu_seconds": 0.21875,
+          "phase": "preparation",
+          "run_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+          "started_utc": "2026-12-19T07:58:51.873497+00:00",
+          "status": "ok",
+          "wall_seconds": 0.5202288999998927
+        },
+        {
+          "attempt_id": "dc1f5ea17818491d8d737bae96297eda",
+          "cpu_seconds": 0.328125,
+          "phase": "fit",
+          "run_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+          "started_utc": "2026-12-19T07:58:52.456858+00:00",
+          "status": "ok",
+          "wall_seconds": 0.5140964000001986
+        },
+        {
+          "attempt_id": "dc1f5ea17818491d8d737bae96297eda",
+          "cpu_seconds": 0.046875,
+          "phase": "inference",
+          "run_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+          "started_utc": "2026-12-19T07:58:53.020081+00:00",
+          "status": "ok",
+          "wall_seconds": 0.05358369999976276
+        },
+        {
+          "attempt_id": "dc1f5ea17818491d8d737bae96297eda",
+          "cpu_seconds": 0.03125,
+          "phase": "evaluation",
+          "run_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+          "started_utc": "2026-12-19T07:58:53.120620+00:00",
+          "status": "ok",
+          "wall_seconds": 0.03759829999944486
+        },
+        {
+          "attempt_id": "dc1f5ea17818491d8d737bae96297eda",
+          "cpu_seconds": 0.078125,
+          "phase": "persistence",
+          "run_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+          "started_utc": "2026-12-19T07:58:53.196147+00:00",
+          "status": "ok",
+          "wall_seconds": 0.18805909999991854
+        }
+      ],
+      "protocol": null,
+      "representative": "C:\\DEV\\python\\Hochschule\\Project-V\\outputs\\study990\\runs\\telco-customer-churn\\p144\\runs\\2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac\\dc1f5ea17818491d8d737bae96297eda",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.794889992902768,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                920,
+                115
+              ],
+              [
+                174,
+                200
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7224035214853829,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8642555190230155,
+                "recall": 0.8888888888888888,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5805515239477503,
+                "recall": 0.5347593582887701,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        }
+      ],
+      "run_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+      "seed": 456,
+      "split_sha256": "ed7d7fc6a927a30edee3e03f15117c22cd5b95c25b91f473c6a6958a50b80718",
+      "status": "complete",
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e": {
+      "arm": "party_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "fusion_rules": [
+        "backward_elimination",
+        "best_party",
+        "cost_aware",
+        "diversity_selection",
+        "dynamic_selection",
+        "equal_weights",
+        "exhaustive_selection",
+        "forward_selection",
+        "learned_weights",
+        "stacking",
+        "threshold",
+        "top_k"
+      ],
+      "host": "DESKTOP-M2DDINJ",
+      "host_memory_at_start": {
+        "available_bytes": 43973087232,
+        "source": "GlobalMemoryStatusEx",
+        "total_bytes": 68103761920
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 5,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_GROUPING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.6575683171622219,
+        "cross_party_interaction_ratio": 0.7411182853320823,
+        "cross_party_mutual_information_ratio": 0.5346227951674545,
+        "feature_balance": 0.9892847409160437,
+        "information_balance": 0.8154043569421566,
+        "information_target_deviation": null,
+        "inter_party_correlation": 0.1632410641637362,
+        "intra_party_correlation": 0.36388853030894,
+        "partition_memory_bytes": 6045696,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": 304562176,
+        "partition_memory_rss_start_bytes": 298516480,
+        "partition_memory_samples": 12,
+        "partition_memory_source": "GetProcessMemoryInfo.WorkingSetSize",
+        "partition_seconds": 0.1810737000005247,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": false
+      },
+      "phases": [
+        {
+          "attempt_id": "47aac2b10ffd4111939b96a0cf6e8411",
+          "cpu_seconds": 0.21875,
+          "phase": "preparation",
+          "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+          "started_utc": "2026-12-19T07:58:39.097301+00:00",
+          "status": "ok",
+          "wall_seconds": 0.6030103000002782
+        },
+        {
+          "attempt_id": "47aac2b10ffd4111939b96a0cf6e8411",
+          "cpu_seconds": 0.21875,
+          "phase": "partition",
+          "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+          "started_utc": "2026-12-19T07:58:39.773993+00:00",
+          "status": "ok",
+          "wall_seconds": 0.4343047000002116
+        },
+        {
+          "attempt_id": "47aac2b10ffd4111939b96a0cf6e8411",
+          "cpu_seconds": 0.359375,
+          "phase": "fit",
+          "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+          "started_utc": "2026-12-19T07:58:40.234564+00:00",
+          "status": "ok",
+          "wall_seconds": 1.6485827999995308
+        },
+        {
+          "attempt_id": "47aac2b10ffd4111939b96a0cf6e8411",
+          "cpu_seconds": 0.171875,
+          "phase": "selection_scores",
+          "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+          "started_utc": "2026-12-19T07:58:41.944567+00:00",
+          "status": "ok",
+          "wall_seconds": 0.40375050000056945
+        },
+        {
+          "attempt_id": "47aac2b10ffd4111939b96a0cf6e8411",
+          "cpu_seconds": 0.53125,
+          "phase": "fusion",
+          "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+          "started_utc": "2026-12-19T07:58:42.369174+00:00",
+          "status": "ok",
+          "wall_seconds": 0.9226161999995384
+        }
+      ],
+      "protocol": null,
+      "representative": "C:\\DEV\\python\\Hochschule\\Project-V\\outputs\\study990\\runs\\telco-customer-churn\\p144\\runs\\3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e\\47aac2b10ffd4111939b96a0cf6e8411",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.7963094393186657,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                948,
+                87
+              ],
+              [
+                200,
+                174
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7082805212793202,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8685295464956482,
+                "recall": 0.9159420289855073,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5480314960629922,
+                "recall": 0.46524064171123,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.027520199999344186,
+          "rule": "backward_elimination",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7963094393186657,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                948,
+                87
+              ],
+              [
+                200,
+                174
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7082805212793202,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8685295464956482,
+                "recall": 0.9159420289855073,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5480314960629922,
+                "recall": 0.46524064171123,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.038806100000329025,
+          "rule": "best_party",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7963094393186657,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                948,
+                87
+              ],
+              [
+                200,
+                174
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7082805212793202,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8685295464956482,
+                "recall": 0.9159420289855073,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5480314960629922,
+                "recall": 0.46524064171123,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.011387900000045192,
+          "rule": "cost_aware",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7963094393186657,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                948,
+                87
+              ],
+              [
+                200,
+                174
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7082805212793202,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8685295464956482,
+                "recall": 0.9159420289855073,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5480314960629922,
+                "recall": 0.46524064171123,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.010188899999775458,
+          "rule": "diversity_selection",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7409510290986515,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                1035,
+                0
+              ],
+              [
+                365,
+                9
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.44855002921923004,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8501026694045175,
+                "recall": 1.0,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.04699738903394256,
+                "recall": 0.02406417112299465,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.04605749999973341,
+          "rule": "dynamic_selection",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7466288147622427,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                1034,
+                1
+              ],
+              [
+                356,
+                18
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.47219327929487687,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8527835051546392,
+                "recall": 0.9990338164251208,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.0916030534351145,
+                "recall": 0.0481283422459893,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.04738350000025093,
+          "rule": "equal_weights",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7963094393186657,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                948,
+                87
+              ],
+              [
+                200,
+                174
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7082805212793202,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8685295464956482,
+                "recall": 0.9159420289855073,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5480314960629922,
+                "recall": 0.46524064171123,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.01162300000032701,
+          "rule": "exhaustive_selection",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7963094393186657,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                948,
+                87
+              ],
+              [
+                200,
+                174
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7082805212793202,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8685295464956482,
+                "recall": 0.9159420289855073,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5480314960629922,
+                "recall": 0.46524064171123,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.011390399999982037,
+          "rule": "forward_selection",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7998580553584103,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                977,
+                58
+              ],
+              [
+                224,
+                150
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6946729247736201,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8738819320214669,
+                "recall": 0.9439613526570049,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5154639175257731,
+                "recall": 0.40106951871657753,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.04608600000028673,
+          "rule": "learned_weights",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7991483321504613,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                957,
+                78
+              ],
+              [
+                205,
+                169
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7077356987313252,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8711879836140192,
+                "recall": 0.9246376811594202,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5442834138486312,
+                "recall": 0.45187165775401067,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.04672779999964405,
+          "rule": "stacking",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7984386089425124,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                975,
+                60
+              ],
+              [
+                224,
+                150
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6932861995805791,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8728737690241719,
+                "recall": 0.9420289855072463,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5136986301369864,
+                "recall": 0.40106951871657753,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.08165159999953175,
+          "rule": "threshold",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7963094393186657,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                948,
+                87
+              ],
+              [
+                200,
+                174
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7082805212793202,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8685295464956482,
+                "recall": 0.9159420289855073,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5480314960629922,
+                "recall": 0.46524064171123,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.026030099999843515,
+          "rule": "top_k",
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        }
+      ],
+      "run_id": "3ffae477280141351f2100cbea99c684dd0109516d248d7729b389e751d76c0e",
+      "seed": 42,
+      "selected_fusion_rule": "stacking",
+      "skipped_fusion_rules": {},
+      "split_sha256": "16e8be4b729298888e8789979ffc9988e4caf97eb4e5a89aaa3147bf3f46f446",
+      "status": "complete",
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9": {
+      "arm": "central",
+      "communication": "not_applicable_central",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "DESKTOP-M2DDINJ",
+      "host_memory_at_start": {
+        "available_bytes": 44784848896,
+        "source": "GlobalMemoryStatusEx",
+        "total_bytes": 68103761920
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "phases": [
+        {
+          "attempt_id": "8906e316a3fc4829818583891c4a4490",
+          "cpu_seconds": 0.234375,
+          "phase": "preparation",
+          "run_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+          "started_utc": "2026-12-19T07:58:44.947713+00:00",
+          "status": "ok",
+          "wall_seconds": 0.39148149999982707
+        },
+        {
+          "attempt_id": "8906e316a3fc4829818583891c4a4490",
+          "cpu_seconds": 0.203125,
+          "phase": "fit",
+          "run_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+          "started_utc": "2026-12-19T07:58:45.365751+00:00",
+          "status": "ok",
+          "wall_seconds": 0.21814919999997073
+        },
+        {
+          "attempt_id": "8906e316a3fc4829818583891c4a4490",
+          "cpu_seconds": 0.03125,
+          "phase": "inference",
+          "run_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+          "started_utc": "2026-12-19T07:58:45.589816+00:00",
+          "status": "ok",
+          "wall_seconds": 0.045605600000271806
+        },
+        {
+          "attempt_id": "8906e316a3fc4829818583891c4a4490",
+          "cpu_seconds": 0.03125,
+          "phase": "evaluation",
+          "run_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+          "started_utc": "2026-12-19T07:58:45.700357+00:00",
+          "status": "ok",
+          "wall_seconds": 0.03499969999938912
+        },
+        {
+          "attempt_id": "8906e316a3fc4829818583891c4a4490",
+          "cpu_seconds": 0.0625,
+          "phase": "persistence",
+          "run_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+          "started_utc": "2026-12-19T07:58:45.747364+00:00",
+          "status": "ok",
+          "wall_seconds": 0.13293359999988752
+        }
+      ],
+      "protocol": null,
+      "representative": "C:\\DEV\\python\\Hochschule\\Project-V\\outputs\\study990\\runs\\telco-customer-churn\\p144\\runs\\478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9\\8906e316a3fc4829818583891c4a4490",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.8140525195173882,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                938,
+                97
+              ],
+              [
+                165,
+                209
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7460807241512133,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8774555659494855,
+                "recall": 0.9062801932367149,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.6147058823529412,
+                "recall": 0.5588235294117647,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        }
+      ],
+      "run_id": "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9",
+      "seed": 123,
+      "split_sha256": "019a28b22e4a1c31f996dad4fa35db06f0b86969f5d9f472f05802b85f008db5",
+      "status": "complete",
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "504078bf646f7fafb7777c95d6350efe849e6484455db4d8405af8b0c0e2c044": {
+      "arm": "label_holder_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "DESKTOP-M2DDINJ",
+      "host_memory_at_start": {
+        "available_bytes": 44390899712,
+        "source": "GlobalMemoryStatusEx",
+        "total_bytes": 68103761920
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 5,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_GROUPING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.6834762119365382,
+        "cross_party_interaction_ratio": 0.719720242826438,
+        "cross_party_mutual_information_ratio": 0.6023128365008885,
+        "feature_balance": 0.9924814881351727,
+        "information_balance": 0.8824176094375924,
+        "information_target_deviation": null,
+        "inter_party_correlation": 0.17101811005177725,
+        "intra_party_correlation": 0.34333598121803394,
+        "partition_memory_bytes": 81920,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": 361689088,
+        "partition_memory_rss_start_bytes": 361607168,
+        "partition_memory_samples": 2,
+        "partition_memory_source": "GetProcessMemoryInfo.WorkingSetSize",
+        "partition_seconds": 0.010800400000334776,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": true
+      },
+      "phases": [
+        {
+          "attempt_id": "99652613727b4b42bd60c9c3e80ed138",
+          "cpu_seconds": 0.171875,
+          "phase": "preparation",
+          "run_id": "504078bf646f7fafb7777c95d6350efe849e6484455db4d8405af8b0c0e2c044",
+          "started_utc": "2026-12-19T07:58:50.058712+00:00",
+          "status": "ok",
+          "wall_seconds": 0.3063124999998763
+        },
+        {
+          "attempt_id": "99652613727b4b42bd60c9c3e80ed138",
+          "cpu_seconds": 0.125,
+          "phase": "partition",
+          "run_id": "504078bf646f7fafb7777c95d6350efe849e6484455db4d8405af8b0c0e2c044",
+          "started_utc": "2026-12-19T07:58:50.399816+00:00",
+          "status": "ok",
+          "wall_seconds": 0.22236360000079003
+        },
+        {
+          "attempt_id": "99652613727b4b42bd60c9c3e80ed138",
+          "cpu_seconds": 0.015625,
+          "phase": "fit",
+          "run_id": "504078bf646f7fafb7777c95d6350efe849e6484455db4d8405af8b0c0e2c044",
+          "started_utc": "2026-12-19T07:58:50.638907+00:00",
+          "status": "ok",
+          "wall_seconds": 0.0660184999997
+        },
+        {
+          "attempt_id": "99652613727b4b42bd60c9c3e80ed138",
+          "cpu_seconds": 0.015625,
+          "phase": "inference",
+          "run_id": "504078bf646f7fafb7777c95d6350efe849e6484455db4d8405af8b0c0e2c044",
+          "started_utc": "2026-12-19T07:58:50.736448+00:00",
+          "status": "ok",
+          "wall_seconds": 0.018154800000047544
+        },
+        {
+          "attempt_id": "99652613727b4b42bd60c9c3e80ed138",
+          "cpu_seconds": 0.09375,
+          "phase": "evaluation",
+          "run_id": "504078bf646f7fafb7777c95d6350efe849e6484455db4d8405af8b0c0e2c044",
+          "started_utc": "2026-12-19T07:58:50.793963+00:00",
+          "status": "ok",
+          "wall_seconds": 0.15056529999947088
+        },
+        {
+          "attempt_id": "99652613727b4b42bd60c9c3e80ed138",
+          "cpu_seconds": 0.015625,
+          "phase": "persistence",
+          "run_id": "504078bf646f7fafb7777c95d6350efe849e6484455db4d8405af8b0c0e2c044",
+          "started_utc": "2026-12-19T07:58:50.978991+00:00",
+          "status": "ok",
+          "wall_seconds": 0.07103860000006534
+        }
+      ],
+      "protocol": null,
+      "representative": "C:\\DEV\\python\\Hochschule\\Project-V\\outputs\\study990\\runs\\telco-customer-churn\\p144\\runs\\504078bf646f7fafb7777c95d6350efe849e6484455db4d8405af8b0c0e2c044\\99652613727b4b42bd60c9c3e80ed138",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.7558552164655784,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                969,
+                66
+              ],
+              [
+                278,
+                96
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6037319973314845,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8492550394390885,
+                "recall": 0.936231884057971,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.3582089552238806,
+                "recall": 0.25668449197860965,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        }
+      ],
+      "run_id": "504078bf646f7fafb7777c95d6350efe849e6484455db4d8405af8b0c0e2c044",
+      "seed": 123,
+      "split_sha256": "019a28b22e4a1c31f996dad4fa35db06f0b86969f5d9f472f05802b85f008db5",
+      "status": "complete",
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      },
+      "verified_copies": 1
+    },
+    "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9": {
+      "arm": "party_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "fusion_rules": [
+        "backward_elimination",
+        "best_party",
+        "cost_aware",
+        "diversity_selection",
+        "dynamic_selection",
+        "equal_weights",
+        "exhaustive_selection",
+        "forward_selection",
+        "learned_weights",
+        "stacking",
+        "threshold",
+        "top_k"
+      ],
+      "host": "DESKTOP-M2DDINJ",
+      "host_memory_at_start": {
+        "available_bytes": 44785074176,
+        "source": "GlobalMemoryStatusEx",
+        "total_bytes": 68103761920
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 5,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_GROUPING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.6834762119365382,
+        "cross_party_interaction_ratio": 0.719720242826438,
+        "cross_party_mutual_information_ratio": 0.6023128365008885,
+        "feature_balance": 0.9924814881351727,
+        "information_balance": 0.8824176094375924,
+        "information_target_deviation": null,
+        "inter_party_correlation": 0.17101811005177725,
+        "intra_party_correlation": 0.34333598121803394,
+        "partition_memory_bytes": 4808704,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": 305549312,
+        "partition_memory_rss_start_bytes": 300740608,
+        "partition_memory_samples": 9,
+        "partition_memory_source": "GetProcessMemoryInfo.WorkingSetSize",
+        "partition_seconds": 0.13749790000019857,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": false
+      },
+      "phases": [
+        {
+          "attempt_id": "e7213152a86c4a208be51e9ba690b0f6",
+          "cpu_seconds": 0.1875,
+          "phase": "preparation",
+          "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+          "started_utc": "2026-12-19T07:58:46.477908+00:00",
+          "status": "ok",
+          "wall_seconds": 0.42665780000061204
+        },
+        {
+          "attempt_id": "e7213152a86c4a208be51e9ba690b0f6",
+          "cpu_seconds": 0.234375,
+          "phase": "partition",
+          "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+          "started_utc": "2026-12-19T07:58:46.924562+00:00",
+          "status": "ok",
+          "wall_seconds": 0.3449599000005037
+        },
+        {
+          "attempt_id": "e7213152a86c4a208be51e9ba690b0f6",
+          "cpu_seconds": 0.421875,
+          "phase": "fit",
+          "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+          "started_utc": "2026-12-19T07:58:47.295656+00:00",
+          "status": "ok",
+          "wall_seconds": 1.0540670999998838
+        },
+        {
+          "attempt_id": "e7213152a86c4a208be51e9ba690b0f6",
+          "cpu_seconds": 0.15625,
+          "phase": "selection_scores",
+          "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+          "started_utc": "2026-12-19T07:58:48.378218+00:00",
+          "status": "ok",
+          "wall_seconds": 0.37722849999954633
+        },
+        {
+          "attempt_id": "e7213152a86c4a208be51e9ba690b0f6",
+          "cpu_seconds": 0.546875,
+          "phase": "fusion",
+          "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+          "started_utc": "2026-12-19T07:58:48.781321+00:00",
+          "status": "ok",
+          "wall_seconds": 0.9310639999994237
+        }
+      ],
+      "protocol": null,
+      "representative": "C:\\DEV\\python\\Hochschule\\Project-V\\outputs\\study990\\runs\\telco-customer-churn\\p144\\runs\\5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9\\e7213152a86c4a208be51e9ba690b0f6",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.7991483321504613,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                940,
+                95
+              ],
+              [
+                188,
+                186
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7185510652789983,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8691631992602866,
+                "recall": 0.9082125603864735,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5679389312977099,
+                "recall": 0.49732620320855614,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.030019499999980326,
+          "rule": "backward_elimination",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7991483321504613,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                940,
+                95
+              ],
+              [
+                188,
+                186
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7185510652789983,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8691631992602866,
+                "recall": 0.9082125603864735,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5679389312977099,
+                "recall": 0.49732620320855614,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.04623020000053657,
+          "rule": "best_party",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7991483321504613,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                940,
+                95
+              ],
+              [
+                188,
+                186
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7185510652789983,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8691631992602866,
+                "recall": 0.9082125603864735,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5679389312977099,
+                "recall": 0.49732620320855614,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.03097410000009404,
+          "rule": "cost_aware",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7927608232789212,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                966,
+                69
+              ],
+              [
+                223,
+                151
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6885612721943657,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8687050359712231,
+                "recall": 0.9333333333333333,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5084175084175084,
+                "recall": 0.4037433155080214,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.042402799999763374,
+          "rule": "diversity_selection",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7707594038325053,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                1031,
+                4
+              ],
+              [
+                319,
+                55
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.5593059005233828,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8645702306079665,
+                "recall": 0.996135265700483,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.2540415704387991,
+                "recall": 0.14705882352941177,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.059473199999956705,
+          "rule": "dynamic_selection",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7778566359119943,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                1024,
+                11
+              ],
+              [
+                302,
+                72
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.5912637618781493,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.867429055484964,
+                "recall": 0.9893719806763285,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.3150984682713348,
+                "recall": 0.1925133689839572,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.07112550000056217,
+          "rule": "equal_weights",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7991483321504613,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                940,
+                95
+              ],
+              [
+                188,
+                186
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7185510652789983,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8691631992602866,
+                "recall": 0.9082125603864735,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5679389312977099,
+                "recall": 0.49732620320855614,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.03044709999994666,
+          "rule": "exhaustive_selection",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7991483321504613,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                940,
+                95
+              ],
+              [
+                188,
+                186
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7185510652789983,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8691631992602866,
+                "recall": 0.9082125603864735,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5679389312977099,
+                "recall": 0.49732620320855614,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.025500899999315152,
+          "rule": "forward_selection",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.801277501774308,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                957,
+                78
+              ],
+              [
+                202,
+                172
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7118306336629034,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8723792160437557,
+                "recall": 0.9246376811594202,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5512820512820513,
+                "recall": 0.45989304812834225,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.0516723999999158,
+          "rule": "learned_weights",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8090844570617459,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                954,
+                81
+              ],
+              [
+                188,
+                186
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7283893376865069,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8764354616444648,
+                "recall": 0.9217391304347826,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5803432137285491,
+                "recall": 0.49732620320855614,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.05420219999996334,
+          "rule": "stacking",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7927608232789212,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                966,
+                69
+              ],
+              [
+                223,
+                151
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.6885612721943657,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8687050359712231,
+                "recall": 0.9333333333333333,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5084175084175084,
+                "recall": 0.4037433155080214,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.01968250000027183,
+          "rule": "threshold",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7991483321504613,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                940,
+                95
+              ],
+              [
+                188,
+                186
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7185510652789983,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8691631992602866,
+                "recall": 0.9082125603864735,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5679389312977099,
+                "recall": 0.49732620320855614,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.011847599999782688,
+          "rule": "top_k",
+          "test_cases_sha256": "c46882347cfd2894a6d5c4c8c0f0eb05a9fc72f0ac0fcf57d69ddef39fc17bb3"
+        }
+      ],
+      "run_id": "5b0b0a1ddac7d65301377c913a65ce40cea5886c1a1c6189a8a4ff31aa0f08b9",
+      "seed": 123,
+      "selected_fusion_rule": "stacking",
+      "skipped_fusion_rules": {},
+      "split_sha256": "019a28b22e4a1c31f996dad4fa35db06f0b86969f5d9f472f05802b85f008db5",
+      "status": "complete",
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "80c9e155605c6e578e394c627485d96449ea8870ca210cdf7223ef454e1624ec": {
+      "arm": "label_holder_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "DESKTOP-M2DDINJ",
+      "host_memory_at_start": {
+        "available_bytes": 44427354112,
+        "source": "GlobalMemoryStatusEx",
+        "total_bytes": 68103761920
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 5,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_GROUPING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.6749755315365208,
+        "cross_party_interaction_ratio": 0.7145070390136987,
+        "cross_party_mutual_information_ratio": 0.5778460617584206,
+        "feature_balance": 0.9924814881351727,
+        "information_balance": 0.8942488471289709,
+        "information_target_deviation": null,
+        "inter_party_correlation": 0.1671616813964403,
+        "intra_party_correlation": 0.3489466424250073,
+        "partition_memory_bytes": 61440,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": 363069440,
+        "partition_memory_rss_start_bytes": 363008000,
+        "partition_memory_samples": 2,
+        "partition_memory_source": "GetProcessMemoryInfo.WorkingSetSize",
+        "partition_seconds": 0.010554100000263134,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": true
+      },
+      "phases": [
+        {
+          "attempt_id": "9b492bc4de5e45b5a2a87c41a6996670",
+          "cpu_seconds": 0.171875,
+          "phase": "preparation",
+          "run_id": "80c9e155605c6e578e394c627485d96449ea8870ca210cdf7223ef454e1624ec",
+          "started_utc": "2026-12-19T07:58:58.108642+00:00",
+          "status": "ok",
+          "wall_seconds": 0.20361070000035397
+        },
+        {
+          "attempt_id": "9b492bc4de5e45b5a2a87c41a6996670",
+          "cpu_seconds": 0.109375,
+          "phase": "partition",
+          "run_id": "80c9e155605c6e578e394c627485d96449ea8870ca210cdf7223ef454e1624ec",
+          "started_utc": "2026-12-19T07:58:58.327992+00:00",
+          "status": "ok",
+          "wall_seconds": 0.25110439999934897
+        },
+        {
+          "attempt_id": "9b492bc4de5e45b5a2a87c41a6996670",
+          "cpu_seconds": 0.046875,
+          "phase": "fit",
+          "run_id": "80c9e155605c6e578e394c627485d96449ea8870ca210cdf7223ef454e1624ec",
+          "started_utc": "2026-12-19T07:58:58.599571+00:00",
+          "status": "ok",
+          "wall_seconds": 0.06681690000004892
+        },
+        {
+          "attempt_id": "9b492bc4de5e45b5a2a87c41a6996670",
+          "cpu_seconds": 0.03125,
+          "phase": "inference",
+          "run_id": "80c9e155605c6e578e394c627485d96449ea8870ca210cdf7223ef454e1624ec",
+          "started_utc": "2026-12-19T07:58:58.700135+00:00",
+          "status": "ok",
+          "wall_seconds": 0.029829199999767297
+        },
+        {
+          "attempt_id": "9b492bc4de5e45b5a2a87c41a6996670",
+          "cpu_seconds": 0.015625,
+          "phase": "evaluation",
+          "run_id": "80c9e155605c6e578e394c627485d96449ea8870ca210cdf7223ef454e1624ec",
+          "started_utc": "2026-12-19T07:58:58.760129+00:00",
+          "status": "ok",
+          "wall_seconds": 0.07007040000007692
+        },
+        {
+          "attempt_id": "9b492bc4de5e45b5a2a87c41a6996670",
+          "cpu_seconds": 0.015625,
+          "phase": "persistence",
+          "run_id": "80c9e155605c6e578e394c627485d96449ea8870ca210cdf7223ef454e1624ec",
+          "started_utc": "2026-12-19T07:58:58.865894+00:00",
+          "status": "ok",
+          "wall_seconds": 0.09935829999994894
+        }
+      ],
+      "protocol": null,
+      "representative": "C:\\DEV\\python\\Hochschule\\Project-V\\outputs\\study990\\runs\\telco-customer-churn\\p144\\runs\\80c9e155605c6e578e394c627485d96449ea8870ca210cdf7223ef454e1624ec\\9b492bc4de5e45b5a2a87c41a6996670",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.7196593328601846,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                971,
+                64
+              ],
+              [
+                331,
+                43
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.5048870337702174,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8309798887462558,
+                "recall": 0.9381642512077295,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.1787941787941788,
+                "recall": 0.11497326203208556,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        }
+      ],
+      "run_id": "80c9e155605c6e578e394c627485d96449ea8870ca210cdf7223ef454e1624ec",
+      "seed": 456,
+      "split_sha256": "ed7d7fc6a927a30edee3e03f15117c22cd5b95c25b91f473c6a6958a50b80718",
+      "status": "complete",
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      },
+      "verified_copies": 1
+    },
+    "848cf3f14db0cf5d11c3480de26475c6976ee98ab97a17670c104a73931bdc33": {
+      "arm": "label_holder_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "DESKTOP-M2DDINJ",
+      "host_memory_at_start": {
+        "available_bytes": 43914829824,
+        "source": "GlobalMemoryStatusEx",
+        "total_bytes": 68103761920
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 5,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_GROUPING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.6575683171622219,
+        "cross_party_interaction_ratio": 0.7411182853320823,
+        "cross_party_mutual_information_ratio": 0.5346227951674545,
+        "feature_balance": 0.9892847409160437,
+        "information_balance": 0.8154043569421566,
+        "information_target_deviation": null,
+        "inter_party_correlation": 0.1632410641637362,
+        "intra_party_correlation": 0.36388853030894,
+        "partition_memory_bytes": 57344,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": 299565056,
+        "partition_memory_rss_start_bytes": 299507712,
+        "partition_memory_samples": 2,
+        "partition_memory_source": "GetProcessMemoryInfo.WorkingSetSize",
+        "partition_seconds": 0.013024500000028638,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": true
+      },
+      "phases": [
+        {
+          "attempt_id": "a04e22e661cb4277a7172ca73d41f9b5",
+          "cpu_seconds": 0.171875,
+          "phase": "preparation",
+          "run_id": "848cf3f14db0cf5d11c3480de26475c6976ee98ab97a17670c104a73931bdc33",
+          "started_utc": "2026-12-19T07:58:43.872576+00:00",
+          "status": "ok",
+          "wall_seconds": 0.3600372000000789
+        },
+        {
+          "attempt_id": "a04e22e661cb4277a7172ca73d41f9b5",
+          "cpu_seconds": 0.171875,
+          "phase": "partition",
+          "run_id": "848cf3f14db0cf5d11c3480de26475c6976ee98ab97a17670c104a73931bdc33",
+          "started_utc": "2026-12-19T07:58:44.240788+00:00",
+          "status": "ok",
+          "wall_seconds": 0.21274629999970784
+        },
+        {
+          "attempt_id": "a04e22e661cb4277a7172ca73d41f9b5",
+          "cpu_seconds": 0.03125,
+          "phase": "fit",
+          "run_id": "848cf3f14db0cf5d11c3480de26475c6976ee98ab97a17670c104a73931bdc33",
+          "started_utc": "2026-12-19T07:58:44.459366+00:00",
+          "status": "ok",
+          "wall_seconds": 0.055731700000251294
+        },
+        {
+          "attempt_id": "a04e22e661cb4277a7172ca73d41f9b5",
+          "cpu_seconds": 0.015625,
+          "phase": "inference",
+          "run_id": "848cf3f14db0cf5d11c3480de26475c6976ee98ab97a17670c104a73931bdc33",
+          "started_utc": "2026-12-19T07:58:44.526357+00:00",
+          "status": "ok",
+          "wall_seconds": 0.021585999999842898
+        },
+        {
+          "attempt_id": "a04e22e661cb4277a7172ca73d41f9b5",
+          "cpu_seconds": 0.015625,
+          "phase": "evaluation",
+          "run_id": "848cf3f14db0cf5d11c3480de26475c6976ee98ab97a17670c104a73931bdc33",
+          "started_utc": "2026-12-19T07:58:44.557934+00:00",
+          "status": "ok",
+          "wall_seconds": 0.023726400000668946
+        },
+        {
+          "attempt_id": "a04e22e661cb4277a7172ca73d41f9b5",
+          "cpu_seconds": 0.015625,
+          "phase": "persistence",
+          "run_id": "848cf3f14db0cf5d11c3480de26475c6976ee98ab97a17670c104a73931bdc33",
+          "started_utc": "2026-12-19T07:58:44.586951+00:00",
+          "status": "ok",
+          "wall_seconds": 0.044375799999215815
+        }
+      ],
+      "protocol": null,
+      "representative": "C:\\DEV\\python\\Hochschule\\Project-V\\outputs\\study990\\runs\\telco-customer-churn\\p144\\runs\\848cf3f14db0cf5d11c3480de26475c6976ee98ab97a17670c104a73931bdc33\\a04e22e661cb4277a7172ca73d41f9b5",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.7345635202271115,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                1035,
+                0
+              ],
+              [
+                374,
+                0
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.4234860883797054,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8469721767594108,
+                "recall": 1.0,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.0,
+                "recall": 0.0,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        }
+      ],
+      "run_id": "848cf3f14db0cf5d11c3480de26475c6976ee98ab97a17670c104a73931bdc33",
+      "seed": 42,
+      "split_sha256": "16e8be4b729298888e8789979ffc9988e4caf97eb4e5a89aaa3147bf3f46f446",
+      "status": "complete",
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      },
+      "verified_copies": 1
+    },
+    "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828": {
+      "arm": "central",
+      "communication": "not_applicable_central",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "host": "DESKTOP-M2DDINJ",
+      "host_memory_at_start": {
+        "available_bytes": 44242145280,
+        "source": "GlobalMemoryStatusEx",
+        "total_bytes": 68103761920
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "phases": [
+        {
+          "attempt_id": "a725e1acf7a1468d83c72ec216c36423",
+          "cpu_seconds": 0.25,
+          "phase": "preparation",
+          "run_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+          "started_utc": "2026-12-19T07:58:36.534697+00:00",
+          "status": "ok",
+          "wall_seconds": 0.36980599999969854
+        },
+        {
+          "attempt_id": "a725e1acf7a1468d83c72ec216c36423",
+          "cpu_seconds": 0.359375,
+          "phase": "fit",
+          "run_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+          "started_utc": "2026-12-19T07:58:36.912757+00:00",
+          "status": "ok",
+          "wall_seconds": 1.1413695000001098
+        },
+        {
+          "attempt_id": "a725e1acf7a1468d83c72ec216c36423",
+          "cpu_seconds": 0.046875,
+          "phase": "inference",
+          "run_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+          "started_utc": "2026-12-19T07:58:38.118002+00:00",
+          "status": "ok",
+          "wall_seconds": 0.09820239999953628
+        },
+        {
+          "attempt_id": "a725e1acf7a1468d83c72ec216c36423",
+          "cpu_seconds": 0.03125,
+          "phase": "evaluation",
+          "run_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+          "started_utc": "2026-12-19T07:58:38.276589+00:00",
+          "status": "ok",
+          "wall_seconds": 0.04571860000032757
+        },
+        {
+          "attempt_id": "a725e1acf7a1468d83c72ec216c36423",
+          "cpu_seconds": 0.046875,
+          "phase": "persistence",
+          "run_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+          "started_utc": "2026-12-19T07:58:38.411115+00:00",
+          "status": "ok",
+          "wall_seconds": 0.19553290000021661
+        }
+      ],
+      "protocol": null,
+      "representative": "C:\\DEV\\python\\Hochschule\\Project-V\\outputs\\study990\\runs\\telco-customer-churn\\p144\\runs\\f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828\\a725e1acf7a1468d83c72ec216c36423",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.7863733144073811,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                928,
+                107
+              ],
+              [
+                194,
+                180
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7025418420973266,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8604543347241539,
+                "recall": 0.8966183574879227,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5446293494704992,
+                "recall": 0.48128342245989303,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "rule": null,
+          "test_cases_sha256": "279ed115846e135b5a023a4455f742888e927caa49741ae0eebb5ac6c2252c9d"
+        }
+      ],
+      "run_id": "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828",
+      "seed": 42,
+      "split_sha256": "16e8be4b729298888e8789979ffc9988e4caf97eb4e5a89aaa3147bf3f46f446",
+      "status": "complete",
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    },
+    "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3": {
+      "arm": "party_local",
+      "communication": "not_measured_local_simulation",
+      "communication_bytes": null,
+      "dataset": "telco-customer-churn",
+      "distinct_results": 1,
+      "duplicate_copies": 0,
+      "family": "xgboost",
+      "fusion_rules": [
+        "backward_elimination",
+        "best_party",
+        "cost_aware",
+        "diversity_selection",
+        "dynamic_selection",
+        "equal_weights",
+        "exhaustive_selection",
+        "forward_selection",
+        "learned_weights",
+        "stacking",
+        "threshold",
+        "top_k"
+      ],
+      "host": "DESKTOP-M2DDINJ",
+      "host_memory_at_start": {
+        "available_bytes": 44412940288,
+        "source": "GlobalMemoryStatusEx",
+        "total_bytes": 68103761920
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 5,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_GROUPING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "partition_metrics": {
+        "cross_party_dependency_ratio": 0.6749755315365208,
+        "cross_party_interaction_ratio": 0.7145070390136987,
+        "cross_party_mutual_information_ratio": 0.5778460617584206,
+        "feature_balance": 0.9924814881351727,
+        "information_balance": 0.8942488471289709,
+        "information_target_deviation": null,
+        "inter_party_correlation": 0.1671616813964403,
+        "intra_party_correlation": 0.3489466424250073,
+        "partition_memory_bytes": 4730880,
+        "partition_memory_interval_seconds": 0.01,
+        "partition_memory_rss_peak_bytes": 366821376,
+        "partition_memory_rss_start_bytes": 362090496,
+        "partition_memory_samples": 7,
+        "partition_memory_source": "GetProcessMemoryInfo.WorkingSetSize",
+        "partition_seconds": 0.1883178999996744,
+        "statistical_sample_rows": 4096,
+        "statistics_cache_hit": false
+      },
+      "phases": [
+        {
+          "attempt_id": "b0220fd407de48a584c0f2a883d03d5c",
+          "cpu_seconds": 0.125,
+          "phase": "preparation",
+          "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+          "started_utc": "2026-12-19T07:58:54.118917+00:00",
+          "status": "ok",
+          "wall_seconds": 0.2626111999998102
+        },
+        {
+          "attempt_id": "b0220fd407de48a584c0f2a883d03d5c",
+          "cpu_seconds": 0.265625,
+          "phase": "partition",
+          "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+          "started_utc": "2026-12-19T07:58:54.425839+00:00",
+          "status": "ok",
+          "wall_seconds": 0.5329246000001149
+        },
+        {
+          "attempt_id": "b0220fd407de48a584c0f2a883d03d5c",
+          "cpu_seconds": 0.359375,
+          "phase": "fit",
+          "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+          "started_utc": "2026-12-19T07:58:54.972329+00:00",
+          "status": "ok",
+          "wall_seconds": 1.508398599999964
+        },
+        {
+          "attempt_id": "b0220fd407de48a584c0f2a883d03d5c",
+          "cpu_seconds": 0.109375,
+          "phase": "selection_scores",
+          "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+          "started_utc": "2026-12-19T07:58:56.508039+00:00",
+          "status": "ok",
+          "wall_seconds": 0.3566946000000826
+        },
+        {
+          "attempt_id": "b0220fd407de48a584c0f2a883d03d5c",
+          "cpu_seconds": 0.421875,
+          "phase": "fusion",
+          "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+          "started_utc": "2026-12-19T07:58:56.886235+00:00",
+          "status": "ok",
+          "wall_seconds": 0.5702154999999038
+        }
+      ],
+      "protocol": null,
+      "representative": "C:\\DEV\\python\\Hochschule\\Project-V\\outputs\\study990\\runs\\telco-customer-churn\\p144\\runs\\fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3\\b0220fd407de48a584c0f2a883d03d5c",
+      "results": [
+        {
+          "metrics": {
+            "accuracy": 0.7877927608232789,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                934,
+                101
+              ],
+              [
+                198,
+                176
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7013639163630976,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.862021227503461,
+                "recall": 0.9024154589371981,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5407066052227343,
+                "recall": 0.47058823529411764,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.014415000000553846,
+          "rule": "backward_elimination",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7877927608232789,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                934,
+                101
+              ],
+              [
+                198,
+                176
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7013639163630976,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.862021227503461,
+                "recall": 0.9024154589371981,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5407066052227343,
+                "recall": 0.47058823529411764,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.012384799999381357,
+          "rule": "best_party",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7877927608232789,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                934,
+                101
+              ],
+              [
+                198,
+                176
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7013639163630976,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.862021227503461,
+                "recall": 0.9024154589371981,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5407066052227343,
+                "recall": 0.47058823529411764,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.026994599999852653,
+          "rule": "cost_aware",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.794889992902768,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                962,
+                73
+              ],
+              [
+                216,
+                158
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.695861046483402,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8694080433800271,
+                "recall": 0.9294685990338164,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5223140495867769,
+                "recall": 0.42245989304812837,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.028112599999985832,
+          "rule": "diversity_selection",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7551454932576295,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                1024,
+                11
+              ],
+              [
+                334,
+                40
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.5220323984169515,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8558295027162558,
+                "recall": 0.9893719806763285,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.18823529411764706,
+                "recall": 0.10695187165775401,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.07504280000011931,
+          "rule": "dynamic_selection",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7629524485450674,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                1011,
+                24
+              ],
+              [
+                310,
+                64
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.5676452862361182,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8582342954159593,
+                "recall": 0.9768115942028985,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.27705627705627706,
+                "recall": 0.1711229946524064,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.1421851000004608,
+          "rule": "equal_weights",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7877927608232789,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                934,
+                101
+              ],
+              [
+                198,
+                176
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7013639163630976,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.862021227503461,
+                "recall": 0.9024154589371981,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5407066052227343,
+                "recall": 0.47058823529411764,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.033416599999327445,
+          "rule": "exhaustive_selection",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7877927608232789,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                934,
+                101
+              ],
+              [
+                198,
+                176
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7013639163630976,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.862021227503461,
+                "recall": 0.9024154589371981,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5407066052227343,
+                "recall": 0.47058823529411764,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.033641899999565794,
+          "rule": "forward_selection",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7991483321504613,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                963,
+                72
+              ],
+              [
+                211,
+                163
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7035957543442597,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8718877320054323,
+                "recall": 0.9304347826086956,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.535303776683087,
+                "recall": 0.4358288770053476,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.17217340000024706,
+          "rule": "learned_weights",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.8005677785663591,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                934,
+                101
+              ],
+              [
+                180,
+                194
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7246058061558858,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8692415076779898,
+                "recall": 0.9024154589371981,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5799701046337817,
+                "recall": 0.5187165775401069,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.15563949999977922,
+          "rule": "stacking",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.794889992902768,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                962,
+                73
+              ],
+              [
+                216,
+                158
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.695861046483402,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.8694080433800271,
+                "recall": 0.9294685990338164,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5223140495867769,
+                "recall": 0.42245989304812837,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.0768142999995689,
+          "rule": "threshold",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7877927608232789,
+            "classes": [
+              "No",
+              "Yes"
+            ],
+            "confusion_matrix": [
+              [
+                934,
+                101
+              ],
+              [
+                198,
+                176
+              ]
+            ],
+            "decision": "argmax_first_in_declared_class_order",
+            "macro_f1": 0.7013639163630976,
+            "n_test": 1409,
+            "per_class": {
+              "No": {
+                "f1": 0.862021227503461,
+                "recall": 0.9024154589371981,
+                "support": 1035
+              },
+              "Yes": {
+                "f1": 0.5407066052227343,
+                "recall": 0.47058823529411764,
+                "support": 374
+              }
+            },
+            "undefined_metric_value": 0
+          },
+          "replay_host": "DESKTOP-M2DDINJ",
+          "replay_inference_seconds": 0.026031800000055227,
+          "rule": "top_k",
+          "test_cases_sha256": "57d59641406ea51383a5c9f63d72c1aceb959ac006126a4ad735097eccf320a0"
+        }
+      ],
+      "run_id": "fc22a973d6301cee270c016eebcaf280f79be181422a5bb411e8532bc8f963c3",
+      "seed": 456,
+      "selected_fusion_rule": "stacking",
+      "skipped_fusion_rules": {},
+      "split_sha256": "ed7d7fc6a927a30edee3e03f15117c22cd5b95c25b91f473c6a6958a50b80718",
+      "status": "complete",
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      },
+      "verified_copies": 1
+    }
+  }
+}
